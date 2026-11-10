@@ -81,7 +81,7 @@ export const SpeakingGymVisual: React.FC<SpeakingGymVisualProps> = ({ onOpenDeta
 
             {/* Prompt Question Box */}
             <rect x="8" y="24" width="160" height="24" rx="5" fill="#0f172a" stroke="#334155" strokeWidth="0.8" />
-            <text x="14" y="34" fontSize="6.5" fontWeight="600" fill="#94a3b8" fontFamily="sans-serif">PROMPT 01 // INTRODUCE YOURSELF</text>
+            <text x="14" y="34" fontSize="6.5" fontWeight="600" fill="#94a3b8" fontFamily="sans-serif">PROMPT: INTRODUCE YOURSELF</text>
             <text x="14" y="43" fontSize="7" fontWeight="700" fill="#38bdf8" fontFamily="sans-serif">"Tell me about your technical journey..."</text>
 
             {/* Animated Equalizer Sound Wave */}

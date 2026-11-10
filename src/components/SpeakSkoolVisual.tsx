@@ -111,7 +111,7 @@ export const SpeakSkoolVisual: React.FC<SpeakSkoolVisualProps> = ({ onOpenDetail
             {/* Dynamic Weekly Workbook Card on screen */}
             <g transform="translate(8 76)">
               <rect x="0" y="0" width="160" height="32" rx="4" fill="#0c171f" stroke="#1e3a47" strokeWidth="0.8" />
-              <text x="8" y="10" fontSize="6" fontWeight="700" fill="#34d399" fontFamily="sans-serif">WEEK 04 WORKBOOK // CORPORATE CASE DEFENSE</text>
+              <text x="8" y="10" fontSize="6" fontWeight="700" fill="#34d399" fontFamily="sans-serif">WEEK 04 WORKBOOK · CORPORATE CASE DEFENSE</text>
               <text x="8" y="19" fontSize="6.5" fontWeight="600" fill="#f1f5f9" fontFamily="sans-serif">"Pitching a strategic migration to tech leadership"</text>
               
               {/* Progress Bar */}

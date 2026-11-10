@@ -73,7 +73,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
         <div className="mb-8 pr-8">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2.5 py-0.5 rounded border border-brand-500/20">
-              01 // CASE STUDY
+              CASE STUDY
             </span>
             {project.badge && (
               <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
@@ -144,7 +144,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
             <div className="p-5 rounded-2xl bg-rose-500/[0.04] border border-rose-500/20">
               <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-xs uppercase tracking-wider mb-2 font-mono">
                 <AlertTriangle className="w-4 h-4" />
-                <span>02 // The Problem</span>
+                <span>The Problem</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 {project.problem}
@@ -154,7 +154,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
             <div className="p-5 rounded-2xl bg-emerald-500/[0.04] border border-emerald-500/20">
               <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider mb-2 font-mono">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>03 // The Engineering Solution</span>
+                <span>The Engineering Solution</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 {project.solution}
@@ -166,7 +166,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-100 dark:bg-white/[0.02] border border-slate-200 dark:border-white/10">
             <div className="flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold text-xs uppercase tracking-wider mb-3 font-mono">
               <Workflow className="w-4 h-4" />
-              <span>04 // Technical Architecture & Flow</span>
+              <span>Technical Architecture & Flow</span>
             </div>
             
             <p className="text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-200/50 dark:bg-black/30 p-3 rounded-lg border border-slate-300/40 dark:border-white/5 mb-4">

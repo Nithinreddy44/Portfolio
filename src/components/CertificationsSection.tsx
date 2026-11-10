@@ -28,7 +28,7 @@ export const CertificationsSection: React.FC = () => {
         <div className="flex flex-col items-center text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-mono font-medium mb-3">
             <Terminal className="w-3.5 h-3.5" />
-            <span>08 // INDUSTRY CERTIFICATIONS</span>
+            <span>INDUSTRY CERTIFICATIONS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight">
             Verified Credentials & <span className="gradient-text">Engineering Certifications</span>
