@@ -25,11 +25,21 @@ export const Terminal: React.FC = () => {
     }
   ]);
 
-  const terminalEndRef = useRef<HTMLDivElement>(null);
+  const logsContainerRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (logsContainerRef.current) {
+      logsContainerRef.current.scrollTo({
+        top: logsContainerRef.current.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
   }, [lines]);
 
   const handleCommand = (cmd: string) => {
@@ -64,7 +74,12 @@ export const Terminal: React.FC = () => {
               <div><strong className="text-amber-400">projects</strong> : Curated engineering case studies</div>
               <div><strong className="text-amber-400">experience</strong> : Internships & verified tracks</div>
               <div><strong className="text-amber-400">certs</strong> : Industry certifications & drive vault</div>
-              <div><strong className="text-amber-400">resume</strong> : View / Download candidate resume PDF</div>
+              <div><strong className="text-amber-400">resume</strong> : List role-targeted resumes (AI vs Software)</div>
+              <div><strong className="text-amber-400">resume ai</strong> : Open AI Engineer & GenAI resume PDF</div>
+              <div><strong className="text-amber-400">resume swe</strong> : Open Software Engineer resume PDF</div>
+              <div><strong className="text-cyan-400">speakinggym</strong> : Launch Speaking Gym live production app</div>
+              <div><strong className="text-emerald-400">speakskool</strong> : Launch SpeakSkool 1-on-1 coaching platform</div>
+              <div><strong className="text-amber-400">cutzix</strong> : Launch Cutzix (BlackBox) live platform</div>
               <div><strong className="text-amber-400">contact</strong> : Direct recruiter channels</div>
               <div><strong className="text-amber-400">github</strong> : Open GitHub profile (@Nithinreddy44)</div>
               <div><strong className="text-amber-400">clear</strong> : Reset terminal output</div>
@@ -148,15 +163,118 @@ export const Terminal: React.FC = () => {
 
       case 'resume':
       case 'cv':
-        window.open(PERSONAL_INFO.resumeUrl, '_blank');
+      case 'resumes':
+        outputContent = (
+          <div className="space-y-3 text-slate-300">
+            <div className="text-brand-400 font-bold">Role-Targeted Candidate Resumes:</div>
+            
+            <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-slate-100">1. AI Engineer & Generative AI Developer</span>
+                <span className="text-[10px] font-mono text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded border border-brand-500/20">GenAI & ML</span>
+              </div>
+              <div className="text-xs text-slate-400">Python • LLMs • RAG • Prompt Engineering • PyTorch • Embeddings</div>
+              <div className="text-xs pt-1 flex items-center gap-3">
+                <a href="/resume-ai-engineer.pdf" target="_blank" rel="noopener noreferrer" className="text-brand-300 hover:underline">
+                  ↗ Open PDF
+                </a>
+                <span className="text-slate-600">|</span>
+                <a href="/resume-ai-engineer.pdf" download="Nithin_Kumar_AI_Engineer_Resume.pdf" className="text-emerald-400 hover:underline">
+                  ↓ Direct Download
+                </a>
+              </div>
+            </div>
+
+            <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-slate-100">2. Software Engineer & Full Stack Developer</span>
+                <span className="text-[10px] font-mono text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded border border-violet-500/20">Full-Stack & Web</span>
+              </div>
+              <div className="text-xs text-slate-400">Java • Spring Boot • React.js • REST APIs • MySQL • JavaScript</div>
+              <div className="text-xs pt-1 flex items-center gap-3">
+                <a href="/resume-software-engineer.pdf" target="_blank" rel="noopener noreferrer" className="text-violet-300 hover:underline">
+                  ↗ Open PDF
+                </a>
+                <span className="text-slate-600">|</span>
+                <a href="/resume-software-engineer.pdf" download="Nithin_Kumar_Software_Engineer_Resume.pdf" className="text-emerald-400 hover:underline">
+                  ↓ Direct Download
+                </a>
+              </div>
+            </div>
+
+            <div className="text-xs text-slate-400 pt-1">
+              Tip: Type <strong className="text-amber-400">resume ai</strong> or <strong className="text-amber-400">resume swe</strong> for quick opening.
+            </div>
+          </div>
+        );
+        break;
+
+      case 'resume ai':
+      case 'resume-ai':
+      case 'ai resume':
+        window.open('/resume-ai-engineer.pdf', '_blank');
         outputContent = (
           <div className="space-y-1 text-slate-300">
-            <div className="text-brand-400 font-bold">Resume Document:</div>
-            <div className="text-emerald-400">Opening resume PDF in new tab...</div>
-            <div>• Direct Link: <a href={PERSONAL_INFO.resumeUrl} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline">/resume.pdf</a></div>
-            {PERSONAL_INFO.resumeDriveUrl && (
-              <div>• Drive Archive: <a href={PERSONAL_INFO.resumeDriveUrl} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline">Google Drive Vault</a></div>
-            )}
+            <div className="text-brand-400 font-bold">AI Engineer & Generative AI Developer Resume:</div>
+            <div className="text-emerald-400">Opening AI resume PDF in new tab...</div>
+            <div>• Direct Link: <a href="/resume-ai-engineer.pdf" target="_blank" rel="noopener noreferrer" className="text-brand-300 underline">/resume-ai-engineer.pdf</a></div>
+            <div>• Download: <a href="/resume-ai-engineer.pdf" download="Nithin_Kumar_AI_Engineer_Resume.pdf" className="text-emerald-400 underline">Nithin_Kumar_AI_Engineer_Resume.pdf</a></div>
+          </div>
+        );
+        break;
+
+      case 'resume swe':
+      case 'resume-swe':
+      case 'resume fullstack':
+      case 'swe resume':
+        window.open('/resume-software-engineer.pdf', '_blank');
+        outputContent = (
+          <div className="space-y-1 text-slate-300">
+            <div className="text-violet-400 font-bold">Software Engineer & Full Stack Developer Resume:</div>
+            <div className="text-emerald-400">Opening Software Engineer resume PDF in new tab...</div>
+            <div>• Direct Link: <a href="/resume-software-engineer.pdf" target="_blank" rel="noopener noreferrer" className="text-violet-300 underline">/resume-software-engineer.pdf</a></div>
+            <div>• Download: <a href="/resume-software-engineer.pdf" download="Nithin_Kumar_Software_Engineer_Resume.pdf" className="text-emerald-400 underline">Nithin_Kumar_Software_Engineer_Resume.pdf</a></div>
+          </div>
+        );
+        break;
+
+      case 'speakinggym':
+      case 'speaking-gym':
+      case 'speaking gym':
+        window.open('https://speaking-gym-eta.vercel.app/', '_blank');
+        outputContent = (
+          <div className="space-y-1 text-slate-300">
+            <div className="text-cyan-400 font-bold">Speaking Gym — Spoken-English &amp; Interview Platform:</div>
+            <div className="text-emerald-400">Opening live production deployment in new tab...</div>
+            <div>• URL: <a href="https://speaking-gym-eta.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">https://speaking-gym-eta.vercel.app/</a></div>
+            <div>• GitHub: <a href="https://github.com/Nithinreddy44/SpeakingGym" target="_blank" rel="noopener noreferrer" className="text-slate-300 underline">Nithinreddy44/SpeakingGym</a></div>
+          </div>
+        );
+        break;
+
+      case 'cutzix':
+      case 'blackbox':
+      case 'black-box':
+        window.open('https://black-box-peach.vercel.app/', '_blank');
+        outputContent = (
+          <div className="space-y-1 text-slate-300">
+            <div className="text-amber-400 font-bold">Cutzix (BlackBox) — Real-Time Salon &amp; Chair Booking:</div>
+            <div className="text-emerald-400">Opening live production deployment in new tab...</div>
+            <div>• URL: <a href="https://black-box-peach.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">https://black-box-peach.vercel.app/</a></div>
+          </div>
+        );
+        break;
+
+      case 'speakskool':
+      case 'speak-skool':
+      case 'speak skool':
+        window.open('https://speakskool.vercel.app/', '_blank');
+        outputContent = (
+          <div className="space-y-1 text-slate-300">
+            <div className="text-emerald-400 font-bold">SpeakSkool — 1-on-1 Communication Coaching Platform:</div>
+            <div className="text-cyan-400">Opening live production deployment in new tab...</div>
+            <div>• URL: <a href="https://speakskool.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">https://speakskool.vercel.app/</a></div>
+            <div>• Program: 2-Month Intensive Communication Coaching &amp; Diagnostic Assessment</div>
           </div>
         );
         break;
@@ -229,7 +347,7 @@ export const Terminal: React.FC = () => {
     }
   };
 
-  const commandChips = ['help', 'about', 'skills', 'projects', 'experience', 'certs', 'contact', 'clear'];
+  const commandChips = ['help', 'about', 'skills', 'projects', 'experience', 'certs', 'resume', 'contact', 'clear'];
 
   return (
     <section id="terminal" className="py-20 lg:py-28 relative">
@@ -275,13 +393,15 @@ export const Terminal: React.FC = () => {
           </div>
 
           {/* Terminal Logs View */}
-          <div className="p-4 sm:p-6 max-h-[380px] overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-300">
+          <div 
+            ref={logsContainerRef}
+            className="p-4 sm:p-6 max-h-[380px] overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-300"
+          >
             {lines.map((line) => (
               <div key={line.id} className="leading-relaxed">
                 {line.content}
               </div>
             ))}
-            <div ref={terminalEndRef} />
           </div>
 
           {/* Quick Command Chips */}

@@ -9,8 +9,11 @@ import {
   X, 
   Download, 
   Code2, 
-  ExternalLink 
+  ExternalLink,
+  Bot
 } from 'lucide-react';
+import { ResumeButtonDropdown } from './ResumeButtonDropdown';
+import { ResumeModal } from './ResumeModal';
 
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -18,6 +21,7 @@ export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
   const navLinks = [
     { href: '#hero', label: 'Home' },
@@ -85,7 +89,7 @@ export const Navbar: React.FC = () => {
           </div>
           <div className="flex flex-col">
             <span className="font-heading font-extrabold tracking-tight text-slate-900 dark:text-white text-base sm:text-lg flex items-center gap-1.5">
-              NITHIN<span className="text-brand-400">.DEV</span>
+              NITHIN <span className="text-brand-400">KUMAR</span>
             </span>
             <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest hidden sm:inline">
               AI • Full-Stack
@@ -132,17 +136,11 @@ export const Navbar: React.FC = () => {
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Download Resume Button */}
-          <a
-            href={PERSONAL_INFO.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => triggerSound('success')}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-brand-500 to-neural-600 hover:from-brand-400 hover:to-neural-500 text-white shadow-glow-cyan transition-all transform active:scale-95"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Resume</span>
-          </a>
+          {/* Download Resume Dropdown */}
+          <ResumeButtonDropdown 
+            variant="nav" 
+            onOpenModal={() => setIsResumeModalOpen(true)} 
+          />
 
           {/* Mobile Menu Toggle */}
           <button
@@ -186,22 +184,57 @@ export const Navbar: React.FC = () => {
             })}
 
             <div className="pt-4 mt-2 border-t border-slate-200 dark:border-white/10 flex flex-col gap-2">
+              <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 px-1 uppercase tracking-wider text-left">
+                Download Targeted Resume:
+              </div>
+
               <a
-                href={PERSONAL_INFO.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => triggerSound('success')}
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-500 to-neural-600 text-white shadow-glow-cyan"
+                href="/resume-ai-engineer.pdf"
+                download="Nithin_Kumar_AI_Engineer_Resume.pdf"
+                onClick={() => {
+                  triggerSound('success');
+                  setMobileMenuOpen(false);
+                }}
+                className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-left text-xs text-slate-800 dark:text-white"
               >
-                <Download className="w-4 h-4" />
-                <span>Download Resume PDF</span>
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 rounded-lg bg-brand-500/10 text-brand-500 dark:text-brand-400">
+                    <Bot className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="font-bold">AI Engineer Resume</div>
+                    <div className="text-[10px] font-mono text-brand-500 dark:text-brand-400">GenAI • RAG • PyTorch</div>
+                  </div>
+                </div>
+                <Download className="w-4 h-4 text-slate-400" />
+              </a>
+
+              <a
+                href="/resume-software-engineer.pdf"
+                download="Nithin_Kumar_Software_Engineer_Resume.pdf"
+                onClick={() => {
+                  triggerSound('success');
+                  setMobileMenuOpen(false);
+                }}
+                className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-left text-xs text-slate-800 dark:text-white"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 rounded-lg bg-violet-500/10 text-violet-500 dark:text-violet-400">
+                    <Code2 className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="font-bold">Software Engineer Resume</div>
+                    <div className="text-[10px] font-mono text-violet-500 dark:text-violet-400">Java • Spring Boot • React</div>
+                  </div>
+                </div>
+                <Download className="w-4 h-4 text-slate-400" />
               </a>
 
               <a
                 href={PERSONAL_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-200/50 dark:bg-white/[0.04] border border-slate-300/40 dark:border-white/[0.08]"
+                className="flex items-center justify-center gap-2 w-full py-2.5 mt-1 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-200/50 dark:bg-white/[0.04] border border-slate-300/40 dark:border-white/[0.08]"
               >
                 <Code2 className="w-3.5 h-3.5" />
                 <span>GitHub Profile (@Nithinreddy44)</span>
@@ -211,6 +244,12 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Role Comparison & Resume Download Modal */}
+      <ResumeModal 
+        isOpen={isResumeModalOpen} 
+        onClose={() => setIsResumeModalOpen(false)} 
+      />
     </header>
   );
 };

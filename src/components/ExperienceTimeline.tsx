@@ -8,12 +8,14 @@ import {
   ChevronUp, 
   Building2, 
   Terminal, 
-  Sparkles 
+  Sparkles,
+  ExternalLink
 } from 'lucide-react';
+import { CutzixVisual } from './CutzixVisual';
 
 export const ExperienceTimeline: React.FC = () => {
   const { triggerSound } = useSound();
-  const [expandedId, setExpandedId] = useState<string | null>('lexonit');
+  const [expandedId, setExpandedId] = useState<string | null>('cutzix-blackbox');
 
   const toggleExpand = (id: string) => {
     triggerSound('click');
@@ -22,6 +24,8 @@ export const ExperienceTimeline: React.FC = () => {
 
   const getBadgeStyle = (type: string) => {
     switch (type) {
+      case 'production':
+        return 'bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-brand-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40 shadow-sm';
       case 'active':
         return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
       case 'certified':
@@ -67,14 +71,16 @@ export const ExperienceTimeline: React.FC = () => {
                   {/* Timeline Node Dot */}
                   <div
                     className={`absolute left-2 sm:left-6 -translate-x-1/2 top-5 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
-                      exp.badgeType === 'active'
+                      exp.badgeType === 'production'
+                        ? 'border-amber-400 bg-amber-500 shadow-glow-amber'
+                        : exp.badgeType === 'active'
                         ? 'border-emerald-500 bg-emerald-500 shadow-glow-cyan'
                         : isExpanded
                         ? 'border-brand-400 bg-dark-bg'
                         : 'border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-dark-card'
                     }`}
                   >
-                    {exp.badgeType === 'active' && (
+                    {(exp.badgeType === 'production' || exp.badgeType === 'active') && (
                       <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
                     )}
                   </div>
@@ -143,9 +149,129 @@ export const ExperienceTimeline: React.FC = () => {
                       ))}
                     </div>
 
+                    {/* Live Platform Launch Pill */}
+                    {exp.liveUrl && (
+                      <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                        <a
+                          href={exp.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            triggerSound('success');
+                          }}
+                          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-brand-500/20 hover:from-amber-500/30 hover:to-brand-500/30 text-amber-700 dark:text-amber-300 border border-amber-500/40 shadow-sm transition-all transform hover:scale-[1.02] active:scale-95"
+                        >
+                          <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                          </span>
+                          <span>Live Platform: {exp.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-amber-500 dark:text-amber-300" />
+                        </a>
+                      </div>
+                    )}
+
+                    {/* Animated Feature Stickers Showcase */}
+                    {exp.stickers && exp.stickers.length > 0 && (
+                      <div className="mt-4 pt-3.5 border-t border-slate-200/70 dark:border-white/5">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-spin-slow" />
+                            <span>Animated Feature Stickers</span>
+                          </span>
+                          <span className="text-[10px] font-mono text-brand-600 dark:text-brand-400">
+                            Interactive Telemetry ✨
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {exp.stickers.map((stk, sIdx) => {
+                            const anim =
+                              stk.animation === 'spin-slow' ? 'animate-spin-slow' :
+                              stk.animation === 'wiggle' ? 'animate-wiggle' :
+                              stk.animation === 'bounce-soft' ? 'animate-bounce-soft' :
+                              stk.animation === 'float' ? 'animate-float' : 'animate-bounce-soft';
+                            return (
+                              <div
+                                key={sIdx}
+                                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold shadow-sm transition-all duration-300 transform hover:scale-110 hover:-translate-y-0.5 cursor-pointer ${stk.color || 'bg-brand-500/10 text-brand-400 border-brand-500/30'}`}
+                              >
+                                <span className={`text-base leading-none select-none ${anim}`}>
+                                  {stk.icon}
+                                </span>
+                                <span className="text-slate-900 dark:text-white text-[11px]">
+                                  {stk.label}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Animated Stakeholders & Avatars Showcase */}
+                    {exp.avatars && exp.avatars.length > 0 && (
+                      <div className="mt-3.5 p-3 rounded-xl bg-slate-200/50 dark:bg-white/[0.03] border border-slate-300/50 dark:border-white/5 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <div className="flex -space-x-2">
+                            {exp.avatars.map((av, aIdx) => (
+                              <div
+                                key={aIdx}
+                                className="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 border-2 border-white dark:border-slate-800 shadow-sm text-sm transition-transform hover:scale-125 hover:z-20 cursor-default"
+                                title={`${av.name} • ${av.role}`}
+                              >
+                                <span>{av.avatar}</span>
+                                {aIdx === 0 && (
+                                  <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 border border-white dark:border-slate-900 animate-pulse" />
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                          <div>
+                            <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                              <span>Production Avatars & Stakeholders</span>
+                              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-400">
+                                Active
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                              Architected by Nithin Kumar • Active Barbers & Real Customer Flow
+                            </div>
+                          </div>
+                        </div>
+
+                        {exp.liveUrl && (
+                          <a
+                            href={exp.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              triggerSound('success');
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 dark:text-brand-300 border border-brand-500/25 transition-all"
+                          >
+                            <span>Open Live</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
+                    )}
+
                     {/* Expandable Contributions */}
                     {isExpanded && (
                       <div className="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 animate-fadeIn">
+                        {/* Interactive Visual Showcase */}
+                        {exp.id === 'cutzix-blackbox' && (
+                          <div className="mb-6 max-w-xl mx-auto">
+                            <div className="text-[11px] font-mono text-amber-500 font-semibold mb-2 flex items-center gap-1.5">
+                              <Sparkles className="w-3.5 h-3.5" />
+                              <span>Live Station Telemetry & Booking Engine Preview:</span>
+                            </div>
+                            <CutzixVisual />
+                          </div>
+                        )}
+
                         <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2.5 flex items-center gap-1.5">
                           <Terminal className="w-3.5 h-3.5 text-brand-400" />
                           <span>Key Technical Contributions</span>

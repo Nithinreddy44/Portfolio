@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
                 N
               </div>
               <span className="font-heading font-extrabold text-lg text-slate-900 dark:text-white tracking-tight">
-                NITHIN<span className="text-brand-400">.DEV</span>
+                NITHIN <span className="text-brand-400">KUMAR</span>
               </span>
             </div>
             <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">

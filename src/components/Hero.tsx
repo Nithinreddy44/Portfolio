@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Hero3D } from './Hero3D';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useSound } from '../context/SoundContext';
 import { GithubIcon, LinkedinIcon } from './Icons';
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { ResumeButtonDropdown } from './ResumeButtonDropdown';
+import { ResumeModal } from './ResumeModal';
 
 export const Hero: React.FC = () => {
   const { triggerSound } = useSound();
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
   const techBadges = [
     { name: 'Python', color: 'text-amber-400 border-amber-400/20 bg-amber-400/5', pos: 'top-4 left-4' },
@@ -20,10 +23,12 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] pt-28 pb-16 lg:pt-36 lg:pb-24 flex items-center overflow-hidden bg-grid-pattern"
+      className="relative min-h-[92vh] pt-28 pb-16 lg:pt-36 lg:pb-24 flex items-center bg-grid-pattern z-10"
     >
-      {/* Background Radial Ambient Gradients */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-brand-600/10 via-neural-600/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+      {/* Background Radial Ambient Gradients (isolated overflow) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-brand-600/10 via-neural-600/10 to-transparent rounded-full blur-3xl" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -61,7 +66,7 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto mb-10">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto mb-10 relative z-30">
               <a
                 href="#projects"
                 onClick={() => triggerSound('click')}
@@ -71,16 +76,11 @@ export const Hero: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </a>
 
-              <a
-                href={PERSONAL_INFO.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => triggerSound('success')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-200/70 dark:bg-white/[0.05] hover:bg-slate-300/80 dark:hover:bg-white/[0.1] border border-slate-300/60 dark:border-white/[0.1] text-slate-800 dark:text-white transition-all transform hover:-translate-y-0.5 shadow-sm"
-              >
-                <Download className="w-4 h-4 text-brand-400" />
-                <span>Resume PDF</span>
-              </a>
+              {/* Role-Specific Resume Dropdown */}
+              <ResumeButtonDropdown 
+                variant="hero" 
+                onOpenModal={() => setIsResumeModalOpen(true)} 
+              />
 
               {/* Social Links */}
               <div className="flex items-center gap-2 ml-auto sm:ml-0">
@@ -147,6 +147,12 @@ export const Hero: React.FC = () => {
 
         </div>
       </div>
+
+      {/* Role Comparison & Download Modal */}
+      <ResumeModal 
+        isOpen={isResumeModalOpen} 
+        onClose={() => setIsResumeModalOpen(false)} 
+      />
     </section>
   );
 };

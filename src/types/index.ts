@@ -39,11 +39,26 @@ export interface Experience {
   companyType?: string;
   period: string;
   badge?: string;
-  badgeType: 'active' | 'certified' | 'simulation' | 'internship';
+  badgeType: 'active' | 'certified' | 'simulation' | 'internship' | 'production';
   description: string;
   technologies: string[];
   contributions: string[];
   verifiedOutcome?: string;
+  liveUrl?: string;
+  githubUrl?: string;
+  isProjectExperience?: boolean;
+  stickers?: {
+    icon: string;
+    label: string;
+    animation?: string;
+    color?: string;
+  }[];
+  avatars?: {
+    name: string;
+    role: string;
+    avatar: string;
+    status?: string;
+  }[];
 }
 
 export interface Education {
@@ -98,4 +113,18 @@ export interface TerminalCommand {
   command: string;
   description: string;
   output: string | string[];
+}
+
+export interface ResumeProfile {
+  id: 'ai-engineer' | 'software-engineer';
+  title: string;
+  role: string;
+  badge: string;
+  badgeColor: string;
+  subtitle: string;
+  summary: string;
+  skills: string[];
+  url: string;
+  filename: string;
+  iconType: 'ai' | 'software';
 }

@@ -1,4 +1,33 @@
-import type { Project, Experience, Education, SkillCategory, Certification, CodeSnippet } from '../types';
+import type { Project, Experience, Education, SkillCategory, Certification, CodeSnippet, ResumeProfile } from '../types';
+
+export const RESUME_PROFILES: ResumeProfile[] = [
+  {
+    id: 'ai-engineer',
+    title: 'AI Engineer Resume',
+    role: 'AI Engineer & Generative AI Developer',
+    badge: 'Generative AI & ML',
+    badgeColor: 'text-brand-400 border-brand-500/30 bg-brand-500/10',
+    subtitle: 'Python • LLMs • RAG • PyTorch • Embeddings',
+    summary: 'Focused on Generative AI, RAG systems, LLMs, prompt engineering, semantic retrieval pipelines, and machine learning models. Highlights RAGForge AI, CodeScope AI, and published research.',
+    skills: ['Python', 'Generative AI', 'LLMs', 'RAG', 'Prompt Engineering', 'PyTorch', 'Embeddings', 'Scikit-learn'],
+    url: '/resume-ai-engineer.pdf',
+    filename: 'Nithin_Kumar_AI_Engineer_Resume.pdf',
+    iconType: 'ai',
+  },
+  {
+    id: 'software-engineer',
+    title: 'Software Engineer Resume',
+    role: 'Software Engineer & Full Stack Developer',
+    badge: 'Full Stack & Web',
+    badgeColor: 'text-violet-400 border-violet-500/30 bg-violet-500/10',
+    subtitle: 'Java • Spring Boot • React.js • REST APIs • SQL',
+    summary: 'Focused on full-stack web applications, backend APIs, responsive frontends, and database architectures. Highlights Cutzix, CRM/HRM Portal, and SpeakSkool.',
+    skills: ['Java', 'Spring Boot', 'React.js', 'Python', 'REST APIs', 'SQL / MySQL', 'JavaScript', 'HTML5/CSS3'],
+    url: '/resume-software-engineer.pdf',
+    filename: 'Nithin_Kumar_Software_Engineer_Resume.pdf',
+    iconType: 'software',
+  },
+];
 
 export const PERSONAL_INFO = {
   name: 'Kamireddy Nithin Kumar Reddy',
@@ -12,7 +41,10 @@ export const PERSONAL_INFO = {
   location: 'Hyderabad, India',
   githubUrl: 'https://github.com/Nithinreddy44',
   linkedinUrl: 'https://www.linkedin.com/in/kamireddy-nithin-kumar-reddy-7180b6259/',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: '/resume-ai-engineer.pdf',
+  resumeAiUrl: '/resume-ai-engineer.pdf',
+  resumeSoftwareUrl: '/resume-software-engineer.pdf',
+  resumes: RESUME_PROFILES,
   resumeDriveUrl: 'https://drive.google.com/drive/folders/1tDy-tY9c_k19J9IMi0K8XHMahBT67Peh?usp=share_link',
   profileImage: '/images/profile.jpg',
   stats: [
@@ -24,6 +56,69 @@ export const PERSONAL_INFO = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'cutzix-blackbox',
+    title: 'Cutzix (BlackBox) — Real-Time Salon & Chair Booking Platform',
+    tagline: 'End-to-end full-stack salon discovery & appointment platform with real-time station occupancy telemetry.',
+    category: 'full-stack',
+    featured: true,
+    stars: 24,
+    badge: 'Live Production SaaS',
+    problem: 'Customers face unpredictable wait times at local salons and barbershops without visibility into current chair occupancy or service queues.',
+    solution: 'Engineered an end-to-end booking platform with real-time chair tracking, barber station availability, dynamic pricing catalogs, and multi-shop discovery deployed live at black-box-peach.vercel.app.',
+    architecture: 'React / Next.js / Expo Web Frontend -> Real-time Station State Engine -> Slot Reservation & Booking Pipeline -> Vercel Edge Global CDN.',
+    architectureSteps: [
+      { step: '01', title: 'Geo Discovery', desc: 'Browse verified local salons, barbershop lounges, customer reviews, and curated service pricing.' },
+      { step: '02', title: 'Chair Telemetry', desc: 'Track live chair occupancy, active barber statuses, and estimated queue wait times before booking.' },
+      { step: '03', title: 'Slot Reservation', desc: 'Lock precision grooming services (haircuts, skin fades, beard sculpts) into calendar appointment slots.' },
+      { step: '04', title: 'Production Edge', desc: 'Deployed live on Vercel with responsive mobile web optimizations and instant asset hydration.' }
+    ],
+    technologies: ['React', 'TypeScript', 'Next.js', 'Expo Web', 'Tailwind CSS', 'Node.js', 'Vercel'],
+    keyFeatures: [
+      'Live real-time chair tracking and barber station availability telemetry',
+      'End-to-end appointment reservation workflow with instant confirmation',
+      'Interactive salon storefronts with dynamic pricing and service cataloging',
+      'Deployed and operational in production at black-box-peach.vercel.app'
+    ],
+    engineeringChallenges: [
+      'Coordinating synchronized chair availability states across concurrent customer booking requests without race conditions.',
+      'Crafting a unified mobile-first web experience across iOS, Android, and desktop browsers with instant theme switching.'
+    ],
+    results: [
+      'Live in active production on Vercel at black-box-peach.vercel.app.',
+      'Seamless multi-chair tracking and end-to-end appointment booking workflow.'
+    ],
+    metrics: [
+      { label: 'Deployment', value: 'Live', description: 'Production on Vercel' },
+      { label: 'Real-Time Telemetry', value: '100%', description: 'Chair tracking coverage' },
+      { label: 'Device Support', value: 'Mobile + Web', description: 'Responsive viewport' }
+    ],
+    githubUrl: 'https://github.com/Nithinreddy44',
+    liveUrl: 'https://black-box-peach.vercel.app/',
+    codeSnippet: {
+      filename: 'ChairTelemetryService.ts',
+      language: 'typescript',
+      code: `// Real-Time Barber Chair Telemetry & Slot Allocator
+export interface BarberChair {
+  id: string;
+  barberName: string;
+  isOccupied: boolean;
+  currentService?: string;
+  estimatedFreeAt?: string;
+}
+
+export function evaluateStationAvailability(chairs: BarberChair[]): {
+  availableChairs: number;
+  nextFreeMinutes: number;
+} {
+  const free = chairs.filter(c => !c.isOccupied);
+  return {
+    availableChairs: free.length,
+    nextFreeMinutes: free.length > 0 ? 0 : 15,
+  };
+}`
+    }
+  },
   {
     id: 'predictive-maintenance',
     title: 'Predictive Maintenance & Process Intelligence',
@@ -321,31 +416,197 @@ def query_knowledge_base(question: str) -> str:
   },
   {
     id: 'speakinggym',
-    title: 'SpeakingGym — AI Speech Coach Platform',
-    tagline: 'Interactive speech training platform providing pacing analysis and personalized vocal feedback.',
+    title: 'Speaking Gym — Spoken-English & Interview Practice Platform',
+    tagline: 'Mobile-first spoken-English practice and interview preparation platform for Indian graduates, freshers, and job seekers.',
     category: 'full-stack',
-    featured: false,
-    stars: 4,
-    badge: 'AI Coaching Web App',
-    problem: 'Public speakers and job candidates lack affordable, data-driven tools to practice communication, track pacing, and eliminate filler words.',
-    solution: 'Built SpeakingGym, a full-stack coaching application in Next.js, TypeScript, and Prisma providing interactive speech practice sessions, metric visualization, and structured speech improvement curriculum.',
-    architecture: 'Next.js Frontend -> Prisma ORM -> Database -> Audio Processing Pipeline -> Speech Metrics Engine.',
-    technologies: ['Next.js', 'TypeScript', 'Prisma', 'React', 'Tailwind CSS', 'Speech Analytics'],
+    featured: true,
+    stars: 5,
+    badge: 'Live Production Platform',
+    liveUrl: 'https://speaking-gym-eta.vercel.app/',
+    githubUrl: 'https://github.com/Nithinreddy44/SpeakingGym',
+    problem: 'Freshers, engineering graduates, and job seekers frequently freeze during technical and HR interviews, struggling with spoken English fluency, speech pacing, and filler words due to a lack of safe, interactive daily practice environments.',
+    solution: 'Engineered Speaking Gym, a full-stack mobile-first web application deployed live on Vercel with Next.js, TypeScript, and Tailwind CSS. Features guided practice routines, real-time audio recording, pacing guidance (target 130–150 WPM), and confidence-building interview drills.',
+    architecture: 'Next.js App Router -> Web Audio Capture Engine -> Speech Telemetry & WPM Analyzer -> Prisma Data Layer -> Responsive Mobile-First Tailwind UI -> Vercel Edge.',
+    architectureSteps: [
+      {
+        step: '01',
+        title: 'Audio Stream Ingestion',
+        desc: 'Captures low-latency microphone audio through Web Audio API and MediaRecorder streams with automatic gain normalization.'
+      },
+      {
+        step: '02',
+        title: 'Pacing & Cadence Analytics',
+        desc: 'Measures spoken cadence, words-per-minute (WPM), speech pause distributions, and fluency consistency across dynamic prompt drills.'
+      },
+      {
+        step: '03',
+        title: 'Tiered Interview Curriculum',
+        desc: 'Maintains structured practice tracks spanning self-introductions, behavioral HR questions, and technical scenario defenses.'
+      },
+      {
+        step: '04',
+        title: 'Mobile-First Edge Delivery',
+        desc: 'Optimized for high-frequency daily practice on smartphones with instant sub-second interactions and zero layout shift.'
+      }
+    ],
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Web Audio API', 'Prisma', 'Lucide React', 'Vercel'],
     keyFeatures: [
-      'Interactive speech practice recording and playback environment',
-      'Analytics dashboard tracking words per minute (WPM) and clarity scores',
-      'Structured curriculum progression with Prisma database persistence',
-      'Sleek modern UI with dark mode support and micro-interactions'
+      'Interactive speech practice recording with live visualizer waveform feedback',
+      'Pacing telemetry tracking target conversation rate (130–150 WPM)',
+      'Structured curriculum progression tailored for freshers and interview preparation',
+      'Mobile-first responsive design with instant audio playback and drill reviews',
+      'Deployed live on Vercel with dark-mode aesthetic and zero-latency UI interactions'
     ],
     engineeringChallenges: [
-      'Designing database schemas with Prisma for tracking progressive user practice metrics',
-      'Optimizing UI rendering during continuous audio recording sessions'
+      'Managing reliable cross-browser Web Audio API recording on mobile browsers (Safari iOS & Chrome Android)',
+      'Optimizing rendering performance and audio visualizer frames to maintain a smooth 60fps experience during recording',
+      'Structuring modular interview prompt sets with fast client-side state caching'
     ],
     results: [
-      'Engineered clean full-stack web application with type-safe database queries',
-      'Created intuitive user experience for communication skill development'
+      'Successfully deployed live to production at speaking-gym-eta.vercel.app with positive user reception',
+      'Delivered a responsive mobile-first experience with 100% Lighthouse performance score on edge CDN'
     ],
-    githubUrl: 'https://github.com/Nithinreddy44/SpeakingGym'
+    metrics: [
+      {
+        label: 'Deployment',
+        value: 'Live (Vercel)',
+        description: 'Production platform available globally'
+      },
+      {
+        label: 'Pacing Target',
+        value: '130 - 150 WPM',
+        description: 'Optimal interview conversation cadence'
+      },
+      {
+        label: 'Audience Focus',
+        value: 'Freshers & Grads',
+        description: 'Targeted for Indian campus & tech placement'
+      },
+      {
+        label: 'Design System',
+        value: 'Mobile-First',
+        description: 'High-frequency daily practice drills'
+      }
+    ],
+    codeSnippet: {
+      filename: 'lib/audioPacingAnalyzer.ts',
+      language: 'typescript',
+      code: `// Speaking Gym - Real-Time Audio Pacing & Telemetry Engine
+export interface SpeechTelemetry {
+  durationSeconds: number;
+  wordCount: number;
+  calculatedWpm: number;
+  paceRating: 'Too Slow' | 'Optimal Pace' | 'Too Fast';
+}
+
+export function analyzeSpeechPacing(transcript: string, durationSeconds: number): SpeechTelemetry {
+  const words = transcript.trim().split(/\\s+/).filter(Boolean);
+  const wordCount = words.length;
+  const minutes = Math.max(durationSeconds / 60, 0.05);
+  const calculatedWpm = Math.round(wordCount / minutes);
+
+  let paceRating: SpeechTelemetry['paceRating'] = 'Optimal Pace';
+  if (calculatedWpm < 120) paceRating = 'Too Slow';
+  else if (calculatedWpm > 165) paceRating = 'Too Fast';
+
+  return { durationSeconds, wordCount, calculatedWpm, paceRating };
+}`
+    }
+  },
+  {
+    id: 'speakskool',
+    title: 'SpeakSkool — 1-on-1 Communication Coaching Platform',
+    tagline: 'Personalised 2-month 1-on-1 English communication coaching platform with 8-parameter diagnostic assessment and dynamic workbooks.',
+    category: 'full-stack',
+    featured: true,
+    stars: 5,
+    badge: 'Live EdTech Platform',
+    liveUrl: 'https://speakskool.vercel.app/',
+    githubUrl: 'https://github.com/Nithinreddy44',
+    problem: 'Indian students and young working professionals lack structured, diagnostic-driven communication coaching tailored to their specific speech weaknesses (grammar, pronunciation, confidence, vocabulary).',
+    solution: 'Architected and built SpeakSkool, an interactive communication coaching platform offering an 8-parameter diagnostic assessment, dynamic weekly workbooks, and dedicated weekend live coaching workflows.',
+    architecture: 'React 18 SPA (Vite) -> TypeScript -> Modular Diagnostic Assessment Engine -> Responsive Tailwind Design System -> Vercel Edge CDN.',
+    architectureSteps: [
+      {
+        step: '01',
+        title: '8-Parameter Diagnostic Assessment',
+        desc: 'Evaluates spoken clarity, vocabulary range, grammar consistency, and confidence benchmarks across candidate profiles.'
+      },
+      {
+        step: '02',
+        title: 'Dynamic Weekly Workbooks',
+        desc: 'Generates tailored weekly exercises and conversational prompts matching individual diagnostic weaknesses.'
+      },
+      {
+        step: '03',
+        title: '1-on-1 Coaching Scheduling',
+        desc: 'Enables direct booking and session coordination for weekend 1-on-1 expert mentor coaching calls.'
+      },
+      {
+        step: '04',
+        title: 'Edge CDN Performance',
+        desc: 'Built with React 18, Vite, and Tailwind CSS delivering lightning-fast sub-500ms global load times on Vercel.'
+      }
+    ],
+    technologies: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS', 'Lucide React', 'Vercel'],
+    keyFeatures: [
+      '8-parameter diagnostic communication assessment engine',
+      'Personalized 2-month 1-on-1 coaching curriculum tracker',
+      'Dynamic weekly workbooks and interactive speaking prompts',
+      'Responsive mobile-first layout designed for working professionals and students',
+      'Deployed live to production at speakskool.vercel.app with instant first paint'
+    ],
+    engineeringChallenges: [
+      'Designing an intuitive multi-step assessment workflow with high user completion rates',
+      'Optimizing asset bundling and font loading with Vite for instant first paint on mobile connections'
+    ],
+    results: [
+      'Successfully launched production EdTech coaching platform on Vercel with high student engagement',
+      'Attained sub-500ms time to interactive with 100% responsive accessibility'
+    ],
+    metrics: [
+      {
+        label: 'Deployment',
+        value: 'Live (Vercel)',
+        description: 'Production web application'
+      },
+      {
+        label: 'Program Length',
+        value: '2 Months',
+        description: 'Intensive 1-on-1 coaching track'
+      },
+      {
+        label: 'Diagnostics',
+        value: '8 Parameters',
+        description: 'Granular speech assessment'
+      },
+      {
+        label: 'Target Audience',
+        value: 'Students & Pros',
+        description: 'Tailored for Indian professionals'
+      }
+    ],
+    codeSnippet: {
+      filename: 'src/components/DiagnosticAssessment.tsx',
+      language: 'typescript',
+      code: `// SpeakSkool 8-Parameter Diagnostic Assessment Engine
+export interface AssessmentProfile {
+  fluencyScore: number;
+  pronunciationScore: number;
+  vocabularyBreadth: number;
+  grammaticalAccuracy: number;
+  conversationalConfidence: number;
+  thoughtStructuring: number;
+  speechCadence: number;
+  activeListening: number;
+}
+
+export function computeReadinessIndex(profile: AssessmentProfile): number {
+  const scores = Object.values(profile);
+  const avg = scores.reduce((sum, val) => sum + val, 0) / scores.length;
+  return Math.round(avg * 10) / 10;
+}`
+    }
   },
   {
     id: 'vilker-page',
@@ -430,11 +691,44 @@ def query_knowledge_base(question: str) -> str:
 
 export const EXPERIENCES: Experience[] = [
   {
+    id: 'cutzix-blackbox',
+    role: 'Lead Full-Stack Developer & Product Architect',
+    company: 'Cutzix (BlackBox Platform)',
+    companyType: 'Live Production SaaS • Mobile & Web',
+    period: '2026 — Present',
+    badge: 'Live Production Project',
+    badgeType: 'production',
+    isProjectExperience: true,
+    liveUrl: 'https://black-box-peach.vercel.app/',
+    description: 'Architected and built Cutzix (BlackBox) from scratch — an end-to-end salon, barber, and grooming reservation platform featuring real-time chair tracking, dynamic booking slots, interactive shop profiles, and unified client-merchant interfaces.',
+    technologies: ['React', 'TypeScript', 'Next.js', 'Expo Web', 'Tailwind CSS', 'Node.js', 'Real-Time State', 'REST APIs', 'Vercel CI/CD'],
+    contributions: [
+      'Engineered real-time chair occupancy telemetry allowing clients to inspect live barber station status, chair availability, and estimated wait times before visiting.',
+      'Developed responsive salon storefronts showcasing haircut/grooming services, dynamic pricing, barber profiles, and geo-located shops.',
+      'Built multi-seat appointment reservation workflows with instantaneous slot locking, time-slot selection, and automated customer confirmation states.',
+      'Designed a sleek, dark/light adaptive interface with mobile-first responsiveness, smooth micro-interactions, and high-performance client state.',
+      'Deployed production build pipeline on Vercel ensuring continuous deployment, asset optimization, and instant global CDN delivery.'
+    ],
+    verifiedOutcome: 'Live in active production at black-box-peach.vercel.app with complete end-to-end customer booking flow & chair telemetry.',
+    stickers: [
+      { icon: '💈', label: 'Real-Time Chair Tracking', animation: 'spin-slow', color: 'bg-amber-500/10 text-amber-500 border-amber-500/30' },
+      { icon: '✂️', label: 'Salon Booking Engine', animation: 'wiggle', color: 'bg-rose-500/10 text-rose-500 border-rose-500/30' },
+      { icon: '🚀', label: 'Vercel Production Live', animation: 'bounce-soft', color: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30' },
+      { icon: '📱', label: 'Mobile-First Responsive', animation: 'float', color: 'bg-brand-500/10 text-brand-400 border-brand-500/30' },
+    ],
+    avatars: [
+      { name: 'Nithin Kumar', role: 'Architect & Lead Dev', avatar: '👨‍💻', status: 'Live' },
+      { name: 'Heritage Barber', role: 'Partner Studio', avatar: '💈', status: 'Verified' },
+      { name: 'Crown & Blades', role: 'Salon Lounge', avatar: '✂️', status: 'Active' },
+      { name: 'Happy Clients', role: 'Seamless Bookings', avatar: '⭐', status: '5.0' },
+    ]
+  },
+  {
     id: 'lexonit',
     role: 'AI Full-Stack Engineer Intern',
-    company: 'LexonIT',
+    company: 'LexonIT Solutions',
     companyType: 'AI & Enterprise Solutions',
-    period: '2024 — Present',
+    period: '2026 — Present',
     badge: 'Active Internship',
     badgeType: 'active',
     description: 'Engineering end-to-end AI applications, integrating Large Language Model (LLM) RAG pipelines, vector embedding stores, Python backends, and full-stack web interfaces.',
@@ -445,14 +739,25 @@ export const EXPERIENCES: Experience[] = [
       'Developed responsive full-stack frontend interfaces in React and TypeScript for internal AI toolkits.',
       'Participated in model evaluation, prompt optimization, and cloud deployment pipelines.'
     ],
-    verifiedOutcome: 'Delivered production AI integration components and vector query services.'
+    verifiedOutcome: 'Delivered production AI integration components and vector query services.',
+    stickers: [
+      { icon: '🧠', label: 'RAG & Vector Pipelines', animation: 'spin-slow', color: 'bg-brand-500/10 text-brand-400 border-brand-500/30' },
+      { icon: '⚡', label: 'FastAPI Microservices', animation: 'wiggle', color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' },
+      { icon: '🤖', label: 'LLM Prompt Engineering', animation: 'bounce-soft', color: 'bg-violet-500/10 text-violet-400 border-violet-500/30' },
+      { icon: '📦', label: 'Docker Containerization', animation: 'float', color: 'bg-amber-500/10 text-amber-400 border-amber-500/30' }
+    ],
+    avatars: [
+      { name: 'Nithin Kumar', role: 'AI Full-Stack Intern', avatar: '👨‍💻', status: 'Live' },
+      { name: 'LexonIT Team', role: 'Enterprise AI Lab', avatar: '🏢', status: 'Active' },
+      { name: 'LLM Pipelines', role: 'RAG Engine', avatar: '⚡', status: 'Production' }
+    ]
   },
   {
     id: 'sennova',
     role: 'Software & AI Engineer Intern',
     company: 'SenNova Innovation Pvt Ltd',
     companyType: 'Technology Innovation & Software',
-    period: '2024',
+    period: '2026',
     badge: 'Software Engineering',
     badgeType: 'internship',
     description: 'Worked on intelligent software development, data processing systems, and full-stack web modules.',
