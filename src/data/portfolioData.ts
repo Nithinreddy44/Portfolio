@@ -415,6 +415,68 @@ def query_knowledge_base(question: str) -> str:
     githubUrl: 'https://github.com/Nithinreddy44/HRM-Portel'
   },
   {
+    id: 'autohiru',
+    title: 'AutoHirU — Job-Application Platform',
+    tagline: 'Multi-portal job-application platform with automated form-filling, Chrome extension sync, Cloudflare Workers, and real-time application tracking.',
+    category: 'full-stack',
+    featured: true,
+    period: '2026',
+    stars: 38,
+    badge: 'Live Deployment',
+    liveUrl: 'https://app.autohiru.workers.dev/',
+    githubUrl: 'https://github.com/Nithinreddy44/Portfolio',
+    problem: 'Applying to jobs is repetitive and slow. Candidates spend hours copying and pasting identical profile information across disparate company portals, leading to tracking disorganization and missed interview opportunities.',
+    solution: 'Engineered a multi-portal job-application platform: students build a profile and master resume once, and the Auto Apply engine and Chrome extension fill applications and track the status of each one. Ships with a student portal, a secure admin console, a referral program, and Gmail-based company-reply alerts.',
+    architecture: 'Next.js App Router -> Cloudflare Workers Edge API -> Clerk Authentication -> PostgreSQL Database -> Chrome Extension DOM Engine -> Render.',
+    architectureSteps: [
+      {
+        step: '01',
+        title: 'Master Candidate Profile',
+        desc: 'Students create a single verified master profile with education, skill tags, project highlights, and tailored resume variants.'
+      },
+      {
+        step: '02',
+        title: 'Chrome Extension Automation',
+        desc: 'Browser extension detects applicant tracking system (ATS) form fields and auto-fills answers in seconds.'
+      },
+      {
+        step: '03',
+        title: 'Edge Telemetry & Database Sync',
+        desc: 'Cloudflare Workers and PostgreSQL pipeline track application statuses, timestamps, and referral codes in real time.'
+      },
+      {
+        step: '04',
+        title: 'Email Alerts & Admin Console',
+        desc: 'Background webhooks scan for company responses and notify students immediately with interview status updates.'
+      }
+    ],
+    technologies: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Clerk',
+      'PostgreSQL',
+      'Chrome Extension',
+      'Cloudflare Workers',
+      'Render'
+    ],
+    keyFeatures: [
+      'Single-profile candidate vault: build profile and resume once, reuse everywhere',
+      'Chrome Extension autofill engine that populates complex job applications in seconds',
+      'Secure student portal, referral program, and comprehensive admin console',
+      'Real-time application tracking dashboard with Gmail company-reply alerts',
+      'High-performance Cloudflare Workers edge architecture deployed live'
+    ],
+    engineeringChallenges: [
+      'Building a robust DOM inspector in the Chrome extension that handles dynamic, obfuscated ATS input fields',
+      'Ensuring low-latency edge synchronization between Cloudflare Workers and PostgreSQL under concurrent student traffic'
+    ],
+    results: [
+      'Built from scratch in a 3-month internship, deployed live on Cloudflare Workers',
+      'Reduced average job application completion time from 15 minutes to under 10 seconds'
+    ]
+  },
+  {
     id: 'speakinggym',
     title: 'Speaking Gym — Spoken-English & Interview Practice Platform',
     tagline: 'Mobile-first spoken-English practice and interview preparation platform for Indian graduates, freshers, and job seekers.',
@@ -731,16 +793,19 @@ export const EXPERIENCES: Experience[] = [
     period: '2026 — Present',
     badge: 'Active Internship',
     badgeType: 'active',
-    description: 'Engineering end-to-end AI applications, integrating Large Language Model (LLM) RAG pipelines, vector embedding stores, Python backends, and full-stack web interfaces.',
-    technologies: ['Python', 'PyTorch', 'FastAPI', 'LangChain', 'Pinecone', 'React', 'TypeScript', 'Docker'],
+    liveUrl: 'https://app.autohiru.workers.dev/',
+    description: 'Engineering end-to-end AI applications, integrating Large Language Model (LLM) RAG pipelines, vector embedding stores, Python backends, and full-stack web interfaces. Built AutoHirU job-application platform deployed live on Cloudflare Workers.',
+    technologies: ['Python', 'PyTorch', 'FastAPI', 'LangChain', 'Pinecone', 'Next.js', 'TypeScript', 'Cloudflare Workers', 'Docker'],
     contributions: [
+      'Architected and built AutoHirU (app.autohiru.workers.dev), a multi-portal job-application platform with Chrome extension and Cloudflare Workers.',
       'Engineered RAG document ingestion workflows connecting vector embeddings (Pinecone/ChromaDB) to LLM endpoints.',
       'Constructed RESTful API endpoints in FastAPI with asynchronous request queues and structured JSON schemas.',
       'Developed responsive full-stack frontend interfaces in React and TypeScript for internal AI toolkits.',
       'Participated in model evaluation, prompt optimization, and cloud deployment pipelines.'
     ],
-    verifiedOutcome: 'Delivered production AI integration components and vector query services.',
+    verifiedOutcome: 'Delivered AutoHirU live production platform (app.autohiru.workers.dev) and enterprise AI vector query services.',
     stickers: [
+      { icon: '🚀', label: 'AutoHirU Platform', animation: 'bounce-soft', color: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30' },
       { icon: '🧠', label: 'RAG & Vector Pipelines', animation: 'spin-slow', color: 'bg-brand-500/10 text-brand-400 border-brand-500/30' },
       { icon: '⚡', label: 'FastAPI Microservices', animation: 'wiggle', color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' },
       { icon: '🤖', label: 'LLM Prompt Engineering', animation: 'bounce-soft', color: 'bg-violet-500/10 text-violet-400 border-violet-500/30' },

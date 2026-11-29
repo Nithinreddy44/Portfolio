@@ -238,6 +238,20 @@ export const Terminal: React.FC = () => {
         );
         break;
 
+      case 'autohiru':
+      case 'auto-hiru':
+      case 'auto hiru':
+        window.open('https://app.autohiru.workers.dev/', '_blank');
+        outputContent = (
+          <div className="space-y-1 text-slate-300">
+            <div className="text-emerald-400 font-bold">AutoHirU — Multi-Portal Job-Application Platform:</div>
+            <div className="text-cyan-400">Opening live production deployment in new tab...</div>
+            <div>• URL: <a href="https://app.autohiru.workers.dev/" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">https://app.autohiru.workers.dev/</a></div>
+            <div>• Platform: Next.js, TypeScript, Tailwind, Clerk, PostgreSQL, Chrome Extension, Cloudflare Workers</div>
+          </div>
+        );
+        break;
+
       case 'speakinggym':
       case 'speaking-gym':
       case 'speaking gym':

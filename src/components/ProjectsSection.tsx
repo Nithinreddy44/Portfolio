@@ -12,6 +12,7 @@ import {
 import { CutzixVisual } from './CutzixVisual';
 import { SpeakingGymVisual } from './SpeakingGymVisual';
 import { SpeakSkoolVisual } from './SpeakSkoolVisual';
+import { AutoHirUVisual } from './AutoHirUVisual';
 
 export const ProjectsSection: React.FC = () => {
   const { triggerSound } = useSound();
@@ -26,20 +27,22 @@ export const ProjectsSection: React.FC = () => {
     { id: 'data', label: 'Data & Analytics' }
   ];
 
+  const autohiruProject = PROJECTS.find(p => p.id === 'autohiru') || PROJECTS[0];
   const speakingGymProject = PROJECTS.find(p => p.id === 'speakinggym') || PROJECTS[0];
   const speakSkoolProject = PROJECTS.find(p => p.id === 'speakskool') || PROJECTS[1];
   const cutzixProject = PROJECTS.find(p => p.id === 'cutzix-blackbox') || PROJECTS[0];
-  const otherProjects = PROJECTS.filter(p => p.id !== 'speakinggym' && p.id !== 'speakskool' && p.id !== 'cutzix-blackbox');
+  const otherProjects = PROJECTS.filter(p => p.id !== 'speakinggym' && p.id !== 'speakskool' && p.id !== 'cutzix-blackbox' && p.id !== 'autohiru');
 
   const filteredProjects = activeCategory === 'all'
     ? otherProjects
     : otherProjects.filter(p => p.category === activeCategory);
 
   // Category visibility logic for flagship showcase cards
+  const showAutoHirU = activeCategory === 'all' || activeCategory === 'full-stack';
   const showSpeakingGym = activeCategory === 'all' || activeCategory === 'full-stack' || activeCategory === 'ai-ml';
   const showSpeakSkool = activeCategory === 'all' || activeCategory === 'full-stack';
   const showCutzix = activeCategory === 'all' || activeCategory === 'full-stack';
-  const hasVisibleFlagships = showSpeakingGym || showSpeakSkool || showCutzix;
+  const hasVisibleFlagships = showAutoHirU || showSpeakingGym || showSpeakSkool || showCutzix;
 
   const handleCategoryChange = (catId: string) => {
     triggerSound('tab');
@@ -93,6 +96,84 @@ export const ProjectsSection: React.FC = () => {
         {hasVisibleFlagships && (
           <div className="space-y-12 mb-16">
             
+            {/* Flagship: AutoHirU Job-Application Platform */}
+            {showAutoHirU && (
+              <div className="relative glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-12 shadow-2xl transition-all duration-300 hover:border-emerald-500/40 text-left">
+                {/* Background neon laser lines */}
+                <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20 dark:opacity-30">
+                  <div className="absolute top-1/4 -left-20 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent rotate-[-12deg]" />
+                  <div className="absolute bottom-1/3 -right-20 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent rotate-[-12deg]" />
+                </div>
+
+                {/* Visual Column (Left) */}
+                <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/60 dark:bg-black/30 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/10 relative z-10">
+                  <AutoHirUVisual onOpenDetails={() => handleOpenModal(autohiruProject)} />
+                </div>
+
+                {/* Content Column (Right) */}
+                <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between relative z-10">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                      <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                        FULL-STACK · LEXON IT INTERNSHIP
+                      </span>
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>Live Deployment</span>
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight mb-3">
+                      AutoHirU — Job-Application Platform
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3.5">
+                      A multi-portal job-application platform: students build a profile and resume once, and the Auto Apply engine and Chrome extension fill applications and track the status of each one. Ships with a student portal, a secure admin console, a referral program, and Gmail-based company-reply alerts.
+                    </p>
+
+                    <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 mb-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <strong className="text-slate-900 dark:text-white">Real-world problem:</strong> Applying to jobs is repetitive. AutoHirU automates form-filling, tailors the resume to each job description, and keeps every application tracked in one place.
+                    </div>
+
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25 mb-5">
+                      <span className="text-emerald-400">✦</span>
+                      <span>Built from scratch in a 3-month internship, deployed live</span>
+                    </div>
+
+                    {/* Tech Tags */}
+                    <div className="flex flex-wrap gap-1.5 mb-6">
+                      {['Next.js', 'TypeScript', 'Tailwind', 'Clerk', 'PostgreSQL', 'Chrome Extension', 'Cloudflare Workers', 'Render'].map(tag => (
+                        <span key={tag} className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-white/5">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200 dark:border-white/10">
+                    <a
+                      href="https://app.autohiru.workers.dev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => triggerSound('success')}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white shadow-glow-cyan transition-all transform active:scale-95"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+
+                    <button
+                      onClick={() => handleOpenModal(autohiruProject)}
+                      className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-white/5 hover:bg-slate-300/80 dark:hover:bg-white/10 text-slate-800 dark:text-white border border-slate-300/50 dark:border-white/10 transition-colors"
+                    >
+                      Details
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Flagship 01: Speaking Gym Showcase Split Card */}
             {showSpeakingGym && (
               <div className="relative glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-12 shadow-2xl transition-all duration-300 hover:border-cyan-500/40 text-left">

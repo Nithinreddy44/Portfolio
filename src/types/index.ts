@@ -25,6 +25,8 @@ export interface Project {
   githubUrl: string;
   liveUrl?: string;
   badge?: string;
+  period?: string;
+  highlight?: string;
   codeSnippet?: {
     filename: string;
     language: string;
