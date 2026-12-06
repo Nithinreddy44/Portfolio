@@ -9,7 +9,7 @@ import {
   Terminal 
 } from 'lucide-react';
 
-export const EngineeringPlayground: React.FC = () => {
+export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { triggerSound } = useSound();
   const [activeTab, setActiveTab] = useState<'telemetry' | 'rag' | 'codescope'>('telemetry');
 
@@ -110,6 +110,271 @@ export const EngineeringPlayground: React.FC = () => {
   };
 
   const currentAudit = fileAudits[selectedFile];
+
+  if (embedded) {
+    return (
+      <div className="w-full">
+        {/* Demo Selector Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+          <button
+            type="button"
+            onClick={() => {
+              triggerSound('tab');
+              setActiveTab('telemetry');
+            }}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'telemetry'
+                ? 'bg-brand-500 text-white shadow-glow-cyan'
+                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/10'
+            }`}
+          >
+            <Activity className="w-4 h-4" />
+            <span>Sensor Failure Simulator</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              triggerSound('tab');
+              setActiveTab('rag');
+            }}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'rag'
+                ? 'bg-brand-500 text-white shadow-glow-cyan'
+                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/10'
+            }`}
+          >
+            <Workflow className="w-4 h-4" />
+            <span>RAG Retrieval Visualizer</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              triggerSound('tab');
+              setActiveTab('codescope');
+            }}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'codescope'
+                ? 'bg-brand-500 text-white shadow-glow-cyan'
+                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/10'
+            }`}
+          >
+            <ShieldCheck className="w-4 h-4" />
+            <span>CodeScope Audit Engine</span>
+          </button>
+        </div>
+
+        <div className="max-w-4xl mx-auto">
+          {activeTab === 'telemetry' && (
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 dark:border-white/10 gap-3">
+                <div>
+                  <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                    <Activity className="w-5 h-5 text-brand-400" />
+                    <span>Real-Time Sensor Telemetry &amp; Anomaly Classifier</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Adjust continuous telemetry sliders to test XGBoost failure risk classification.
+                  </p>
+                </div>
+                <div className={`px-3 py-1 rounded-full text-xs font-mono font-bold border ${statusColor}`}>
+                  {status}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-6">
+                <div className="space-y-6">
+                  <div>
+                    <div className="flex justify-between items-center text-xs font-mono mb-2">
+                      <label htmlFor="lab-temp-slider" className="text-slate-700 dark:text-slate-300 font-semibold">Sensor Temperature</label>
+                      <span className="font-bold text-brand-500 dark:text-brand-400">{temperature}°C</span>
+                    </div>
+                    <input
+                      id="lab-temp-slider"
+                      type="range"
+                      min="30"
+                      max="110"
+                      value={temperature}
+                      onChange={(e) => {
+                        triggerSound('hover');
+                        setTemperature(Number(e.target.value));
+                      }}
+                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-500"
+                    />
+                    <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+                      <span>30°C (Idle)</span>
+                      <span>70°C (Nominal)</span>
+                      <span>110°C (Overheat)</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between items-center text-xs font-mono mb-2">
+                      <label htmlFor="lab-vib-slider" className="text-slate-700 dark:text-slate-300 font-semibold">Vibration Frequency</label>
+                      <span className="font-bold text-neural-500 dark:text-neural-300">{vibration} Hz</span>
+                    </div>
+                    <input
+                      id="lab-vib-slider"
+                      type="range"
+                      min="10"
+                      max="100"
+                      value={vibration}
+                      onChange={(e) => {
+                        triggerSound('hover');
+                        setVibration(Number(e.target.value));
+                      }}
+                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-neural-500"
+                    />
+                    <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+                      <span>10 Hz (Smooth)</span>
+                      <span>50 Hz (Standard)</span>
+                      <span>100 Hz (Severe)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-center p-6 rounded-2xl bg-slate-100 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 text-center">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    Model Predicted Failure Risk
+                  </span>
+                  <div className="text-4xl sm:text-5xl font-heading font-extrabold my-2 gradient-text">
+                    {compositeRisk}%
+                  </div>
+                  <div className="w-full bg-slate-300 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden my-2">
+                    <div
+                      className={`h-full transition-all duration-200 ${
+                        compositeRisk > 75 ? 'bg-rose-500' : compositeRisk > 45 ? 'bg-amber-500' : 'bg-emerald-500'
+                      }`}
+                      style={{ width: `${compositeRisk}%` }}
+                    />
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                    Based on XGBoost model calibrated on 5,000 dataset rows (96.24% recall).
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'rag' && (
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+              <div className="pb-5 border-b border-slate-200 dark:border-white/10">
+                <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                  <Workflow className="w-5 h-5 text-brand-400" />
+                  <span>Enterprise RAG Pipeline Execution Flow</span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Simulate live vector embedding retrieval and context-grounded LLM synthesis.
+                </p>
+              </div>
+              <div className="my-6">
+                <label htmlFor="lab-rag-input" className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 block mb-2">
+                  Input Natural Language Query:
+                </label>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    id="lab-rag-input"
+                    type="text"
+                    value={ragPrompt}
+                    onChange={(e) => setRagPrompt(e.target.value)}
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs sm:text-sm text-slate-900 dark:text-white focus:border-brand-400"
+                  />
+                  <button
+                    type="button"
+                    onClick={runRagSimulation}
+                    disabled={isRagRunning}
+                    className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-500 to-neural-600 hover:from-brand-400 hover:to-neural-500 text-white shadow-glow-cyan transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>{isRagRunning ? 'Executing Pipeline...' : 'Run RAG Flow'}</span>
+                  </button>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-6">
+                {[
+                  { s: 1, t: '1. Embed Query', sub: 'text-embedding-3-small', cls: 'bg-brand-500/15 border-brand-500/40 text-brand-300' },
+                  { s: 2, t: '2. Pinecone Search', sub: 'Cosine metric k=4', cls: 'bg-neural-500/15 border-neural-500/40 text-neural-300' },
+                  { s: 3, t: '3. Augment Context', sub: 'Prompt Injection', cls: 'bg-violet-500/15 border-violet-500/40 text-violet-300' },
+                  { s: 4, t: '4. LLM Synthesis', sub: 'Grounded Response', cls: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' },
+                ].map((st) => (
+                  <div key={st.s} className={`p-3 rounded-xl border text-xs font-mono transition-all ${ragStep >= st.s ? `${st.cls} font-bold` : 'bg-white/[0.02] border-white/5 text-slate-500'}`}>
+                    <div className="text-[10px] text-slate-400">Step {st.s}</div>
+                    <div>{st.t}</div>
+                    <div className="text-[9px] text-slate-400 font-normal">{st.sub}</div>
+                  </div>
+                ))}
+              </div>
+              {ragResult && (
+                <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 font-mono text-xs text-slate-200 animate-fadeIn">
+                  <div className="flex items-center gap-2 text-emerald-400 font-bold text-[11px] mb-1">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Grounded RAG Response Generated:</span>
+                  </div>
+                  <p className="leading-relaxed text-slate-100">{ragResult}</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'codescope' && (
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+              <div className="pb-5 border-b border-slate-200 dark:border-white/10">
+                <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-brand-400" />
+                  <span>CodeScope — AST Codebase &amp; Security Scanner</span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Select a repository module to test automated domain, architecture, and vulnerability detection.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 my-6">
+                {(['backend', 'frontend', 'model'] as const).map((k) => (
+                  <button
+                    type="button"
+                    key={k}
+                    onClick={() => {
+                      triggerSound('click');
+                      setSelectedFile(k);
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                      selectedFile === k ? 'bg-brand-500 text-white font-bold' : 'bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    {fileAudits[k].filename}
+                  </button>
+                ))}
+              </div>
+              <div className="space-y-4 font-mono text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5">
+                    <span className="text-[10px] text-slate-400 block">Classified Domain:</span>
+                    <span className="font-bold text-slate-900 dark:text-white mt-1 block">{currentAudit.domain}</span>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5">
+                    <span className="text-[10px] text-slate-400 block">Architecture Pattern:</span>
+                    <span className="font-bold text-brand-400 mt-1 block">{currentAudit.architecture}</span>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5">
+                    <span className="text-[10px] text-slate-400 block">Security Audit Score:</span>
+                    <span className="font-bold text-emerald-400 mt-1 block">{currentAudit.securityScore}</span>
+                  </div>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                  <span className="text-[11px] text-slate-400 font-bold block mb-2">Security Findings &amp; Static AST Rules:</span>
+                  <ul className="space-y-1.5">
+                    {currentAudit.findings.map((f, idx) => (
+                      <li key={idx} className="text-slate-200">{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <section id="playground" className="py-20 lg:py-28 relative bg-slate-100/40 dark:bg-dark-surface/40">

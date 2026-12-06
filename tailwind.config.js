@@ -40,11 +40,11 @@ export default {
           600: '#9333ea',
         },
         dark: {
-          bg: '#05070d',
-          surface: '#090d16',
-          card: '#0d1322',
-          cardHover: '#131b30',
-          border: 'rgba(255, 255, 255, 0.08)',
+          bg: '#05060a',
+          surface: '#080a10',
+          card: '#0c101b',
+          cardHover: '#111726',
+          border: 'rgba(255, 255, 255, 0.07)',
           borderGlow: 'rgba(56, 189, 248, 0.25)',
         },
         light: {
@@ -74,8 +74,18 @@ export default {
         'spin-slow': 'spin 20s linear infinite',
         'bounce-soft': 'bounceSoft 3s ease-in-out infinite',
         'wiggle': 'wiggle 2.5s ease-in-out infinite',
+        'fadeIn': 'fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'gradient-x': 'gradientX 8s ease infinite',
       },
       keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0', transform: 'translateY(6px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        gradientX: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' },

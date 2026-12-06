@@ -1,16 +1,16 @@
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { SoundProvider } from './context/SoundContext';
+import { LoadingScreen } from './components/LoadingScreen';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
-import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { ProjectsSection } from './components/ProjectsSection';
-import { CodeInspector } from './components/CodeInspector';
 import { SkillsSection } from './components/SkillsSection';
-import { EngineeringPlayground } from './components/EngineeringPlayground';
-import { Terminal } from './components/Terminal';
+import { ExperienceTimeline } from './components/ExperienceTimeline';
+import { EngineeringStudio } from './components/EngineeringStudio';
 import { CertificationsSection } from './components/CertificationsSection';
 import { GithubSection } from './components/GithubSection';
 import { ContactSection } from './components/ContactSection';
@@ -20,34 +20,40 @@ function App() {
   return (
     <ThemeProvider>
       <SoundProvider>
-        <div className="min-h-screen bg-slate-50 dark:bg-dark-bg text-slate-900 dark:text-slate-100 transition-colors duration-300 relative selection:bg-brand-500/30 selection:text-brand-300">
-          {/* Custom Cursor for Desktop */}
-          <CustomCursor />
+        <MotionConfig reducedMotion="user">
+          <div className="min-h-screen bg-slate-50 dark:bg-dark-bg text-slate-900 dark:text-slate-100 transition-colors duration-300 relative selection:bg-brand-500/30 selection:text-brand-300 overflow-x-clip">
+            {/* Subtle film grain overlay preventing dark radial banding */}
+            <div className="fixed inset-0 bg-noise pointer-events-none z-0" aria-hidden="true" />
 
-          {/* Scroll Progress Bar */}
-          <ScrollProgress />
+            {/* Editorial Initial Load Reveal */}
+            <LoadingScreen />
 
-          {/* Fixed Sticky Header Navigation */}
-          <Navbar />
+            {/* Interactive Custom Cursor (Desktop fine pointers only) */}
+            <CustomCursor />
 
-          {/* Main Content Sections */}
-          <main id="main-content" tabIndex={-1}>
-            <Hero />
-            <About />
-            <ExperienceTimeline />
-            <ProjectsSection />
-            <CodeInspector />
-            <SkillsSection />
-            <EngineeringPlayground />
-            <Terminal />
-            <CertificationsSection />
-            <GithubSection />
-            <ContactSection />
-          </main>
+            {/* Scroll Progress Hairline */}
+            <ScrollProgress />
 
-          {/* Footer */}
-          <Footer />
-        </div>
+            {/* Fixed Sticky Header Navigation */}
+            <Navbar />
+
+            {/* Main Content Flow */}
+            <main id="main-content" tabIndex={-1} className="relative z-10">
+              <Hero />
+              <About />
+              <ProjectsSection />
+              <SkillsSection />
+              <ExperienceTimeline />
+              <EngineeringStudio />
+              <CertificationsSection />
+              <GithubSection />
+              <ContactSection />
+            </main>
+
+            {/* Footer */}
+            <Footer />
+          </div>
+        </MotionConfig>
       </SoundProvider>
     </ThemeProvider>
   );

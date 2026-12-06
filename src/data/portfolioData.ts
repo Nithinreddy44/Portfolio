@@ -424,7 +424,7 @@ def query_knowledge_base(question: str) -> str:
     stars: 38,
     badge: 'Live Deployment',
     liveUrl: 'https://app.autohiru.workers.dev/',
-    githubUrl: 'https://github.com/Nithinreddy44/Portfolio',
+    githubUrl: 'https://github.com/Nithinreddy44',
     problem: 'Applying to jobs is repetitive and slow. Candidates spend hours copying and pasting identical profile information across disparate company portals, leading to tracking disorganization and missed interview opportunities.',
     solution: 'Engineered a multi-portal job-application platform: students build a profile and master resume once, and the Auto Apply engine and Chrome extension fill applications and track the status of each one. Ships with a student portal, a secure admin console, a referral program, and Gmail-based company-reply alerts.',
     architecture: 'Next.js App Router -> Cloudflare Workers Edge API -> Clerk Authentication -> PostgreSQL Database -> Chrome Extension DOM Engine -> Render.',
@@ -794,14 +794,14 @@ export const EXPERIENCES: Experience[] = [
     badge: 'Active Internship',
     badgeType: 'active',
     liveUrl: 'https://app.autohiru.workers.dev/',
-    description: 'Engineering end-to-end AI applications, integrating Large Language Model (LLM) RAG pipelines, vector embedding stores, Python backends, and full-stack web interfaces. Built AutoHirU job-application platform deployed live on Cloudflare Workers.',
-    technologies: ['Python', 'PyTorch', 'FastAPI', 'LangChain', 'Pinecone', 'Next.js', 'TypeScript', 'Cloudflare Workers', 'Docker'],
+    description: 'Engineering end-to-end full-stack & AI web applications—spanning frontend UI implementation, backend REST/FastAPI integrations, RAG pipelines, testing, debugging, and live cloud deployment improvements.',
+    technologies: ['Python', 'PyTorch', 'FastAPI', 'LangChain', 'Pinecone', 'React', 'Next.js', 'TypeScript', 'Cloudflare Workers', 'Docker'],
     contributions: [
-      'Architected and built AutoHirU (app.autohiru.workers.dev), a multi-portal job-application platform with Chrome extension and Cloudflare Workers.',
+      'Architected and shipped full-stack features for AutoHirU (app.autohiru.workers.dev) and Cutzix Barber Management SaaS with frontend UI implementation, API integrations, and production deployments.',
       'Engineered RAG document ingestion workflows connecting vector embeddings (Pinecone/ChromaDB) to LLM endpoints.',
       'Constructed RESTful API endpoints in FastAPI with asynchronous request queues and structured JSON schemas.',
-      'Developed responsive full-stack frontend interfaces in React and TypeScript for internal AI toolkits.',
-      'Participated in model evaluation, prompt optimization, and cloud deployment pipelines.'
+      'Executed thorough API/UI testing, bug triage, performance debugging, and edge deployment improvements.',
+      'Developed responsive full-stack interfaces in React, Next.js, and TypeScript with continuous CI/CD workflows.'
     ],
     verifiedOutcome: 'Delivered AutoHirU live production platform (app.autohiru.workers.dev) and enterprise AI vector query services.',
     stickers: [
@@ -938,78 +938,72 @@ export const EDUCATION: Education = {
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: 'programming',
-    name: 'Core Programming',
-    icon: 'Terminal',
-    description: 'Foundation programming languages used for systems, backend services, and machine learning.',
-    skills: [
-      { name: 'Python', category: 'Language', proficiency: 'Production', context: 'FastAPI, PyTorch, Scikit-Learn, Pandas, NumPy, Async IO', tags: ['Backend', 'AI/ML', 'Scripting'] },
-      { name: 'Java', category: 'Language', proficiency: 'Advanced', context: 'Spring Boot, OOP, Microservices, JDBC, JPA', tags: ['Enterprise', 'Backend'] },
-      { name: 'JavaScript / TypeScript', category: 'Language', proficiency: 'Production', context: 'ES6+, TypeScript types, Next.js, Node.js, React', tags: ['Full-Stack', 'Frontend'] },
-      { name: 'SQL', category: 'Language', proficiency: 'Advanced', context: 'MySQL 8.0, PostgreSQL, Window Functions, Complex Joins, CTEs', tags: ['Databases', 'Analytics'] },
-      { name: 'C / C++', category: 'Language', proficiency: 'Proficient', context: 'Data structures, Algorithms, Memory basics', tags: ['Systems'] }
-    ]
-  },
-  {
-    id: 'ai-ml',
-    name: 'AI, ML & Deep Learning',
-    icon: 'Brain',
-    description: 'Machine learning algorithms, deep neural network architectures, LLMs, and RAG systems.',
-    skills: [
-      { name: 'PyTorch', category: 'AI/ML', proficiency: 'Advanced', context: 'Autoencoders, CNNs, Custom Loss Functions, Tensor operations', tags: ['Deep Learning', 'Neural Nets'] },
-      { name: 'Scikit-Learn', category: 'AI/ML', proficiency: 'Production', context: 'XGBoost, Random Forest, Logistic Regression, Pipeline, Feature Scaling', tags: ['Classification', 'Regression'] },
-      { name: 'RAG & Vector Embeddings', category: 'GenAI', proficiency: 'Advanced', context: 'Pinecone, ChromaDB, Document Chunking, Semantic Search', tags: ['LLMs', 'Information Retrieval'] },
-      { name: 'LangChain & OpenAI API', category: 'GenAI', proficiency: 'Advanced', context: 'Prompt engineering, Agent orchestration, RetrievalQA chains', tags: ['Generative AI', 'Agents'] },
-      { name: 'TensorFlow / Keras', category: 'AI/ML', proficiency: 'Proficient', context: 'Neural network training, Image classification baseline models', tags: ['Computer Vision'] }
-    ]
-  },
-  {
-    id: 'fullstack-web',
-    name: 'Frontend & Full-Stack',
+    id: 'frontend',
+    name: 'Frontend',
     icon: 'Layers',
-    description: 'Modern web application frameworks, component architectures, and responsive UI engineering.',
+    description: 'Modern UI engineering, design systems, interactive motion, and responsive architectures.',
     skills: [
-      { name: 'React.js', category: 'Frontend', proficiency: 'Production', context: 'Hooks, Context API, Custom Hooks, State Management, Vite', tags: ['SPA', 'Components'] },
-      { name: 'Next.js', category: 'Full-Stack', proficiency: 'Production', context: 'App Router, Server Actions, SSR, API Routes, TypeScript', tags: ['SSR', 'Modern Web'] },
-      { name: 'Tailwind CSS', category: 'Styling', proficiency: 'Production', context: 'Responsive design, Custom themes, Glassmorphism, Modern CSS', tags: ['UI/UX', 'CSS3'] },
-      { name: 'Three.js / WebGL', category: 'Graphics', proficiency: 'Proficient', context: 'Particle constellations, 3D geometric visualizers, Shaders', tags: ['3D Web', 'Motion'] },
-      { name: 'HTML5 & Semantic Web', category: 'Frontend', proficiency: 'Production', context: 'Accessible DOM hierarchy, SEO optimization, ARIA standards', tags: ['Accessibility', 'SEO'] }
+      { name: 'React.js', category: 'Frontend', proficiency: 'Production', context: 'Hooks, Context API, component composition, Vite & SPA architecture', tags: ['UI', 'Components'] },
+      { name: 'Next.js', category: 'Full-Stack', proficiency: 'Production', context: 'App Router, SSR, Server Actions, route handlers & Edge delivery', tags: ['SSR', 'App Router'] },
+      { name: 'TypeScript', category: 'Language', proficiency: 'Production', context: 'Strict static typing, discriminated unions, end-to-end API contracts', tags: ['Type Safety'] },
+      { name: 'JavaScript', category: 'Language', proficiency: 'Production', context: 'ES6+, async workflows, Web Audio API, DOM & browser APIs', tags: ['ES6+', 'Web APIs'] },
+      { name: 'Tailwind CSS', category: 'Styling', proficiency: 'Production', context: 'Responsive design tokens, glassmorphism, fluid grids & dark UI', tags: ['Design System'] },
+      { name: 'HTML & CSS', category: 'Core Web', proficiency: 'Production', context: 'Semantic landmarks, accessibility (WCAG), Grid/Flexbox & Three.js motion', tags: ['Semantic', 'CSS3'] }
     ]
   },
   {
-    id: 'backend-apis',
-    name: 'Backend & Cloud APIs',
+    id: 'backend',
+    name: 'Backend',
     icon: 'Server',
-    description: 'Server frameworks, RESTful API engineering, authentication, and microservice architectures.',
+    description: 'High-throughput APIs, service orchestration, authentication, and server architectures.',
     skills: [
-      { name: 'FastAPI', category: 'Backend', proficiency: 'Production', context: 'Async endpoints, Pydantic validation, OpenAPI docs, ML model serving', tags: ['Python', 'High Performance'] },
-      { name: 'Spring Boot', category: 'Backend', proficiency: 'Advanced', context: 'Java microservices, REST controllers, Dependency injection, JPA', tags: ['Enterprise Java'] },
-      { name: 'Node.js', category: 'Backend', proficiency: 'Advanced', context: 'Express, REST API routing, File streaming, Middleware', tags: ['JavaScript'] },
-      { name: 'REST API Design', category: 'Architecture', proficiency: 'Production', context: 'Status codes, JSON schema design, Rate limiting, Error formats', tags: ['API Design'] }
+      { name: 'Python', category: 'Language', proficiency: 'Production', context: 'Async services, AI backends, data processing, scripting & CLI tooling', tags: ['Core', 'AI Backend'] },
+      { name: 'FastAPI', category: 'Framework', proficiency: 'Production', context: 'Async endpoints, Pydantic validation, OpenAPI docs & ML model serving', tags: ['Async API', 'Python'] },
+      { name: 'Node.js', category: 'Runtime', proficiency: 'Advanced', context: 'REST routing, middleware pipelines, Cloudflare Workers & backend APIs', tags: ['Server', 'Runtime'] },
+      { name: 'REST APIs', category: 'Architecture', proficiency: 'Production', context: 'Resource schemas, status contracts, auth guards, webhooks & rate limits', tags: ['HTTP', 'Contracts'] },
+      { name: 'SQLAlchemy', category: 'ORM', proficiency: 'Advanced', context: 'Relational model mapping, transactional sessions & typed queries', tags: ['Python', 'ORM'] },
+      { name: 'Java & Spring Boot', category: 'Enterprise', proficiency: 'Advanced', context: 'Certified Infosys track: Spring Data JPA, REST controllers & OOP', tags: ['Microservices'] }
     ]
   },
   {
-    id: 'data-engineering',
-    name: 'Data & Analytics',
+    id: 'ai-data',
+    name: 'AI & Data',
+    icon: 'Brain',
+    description: 'Generative AI systems, LLM orchestration, RAG retrieval, and ML/data pipelines.',
+    skills: [
+      { name: 'Generative AI & LLMs', category: 'GenAI', proficiency: 'Production', context: 'Agentic workflows, structured output synthesis & production copilots', tags: ['LLM', 'GenAI'] },
+      { name: 'OpenAI API', category: 'GenAI', proficiency: 'Production', context: 'Chat completions, embeddings, tool calling & conversational agents', tags: ['API', 'Agents'] },
+      { name: 'RAG', category: 'Architecture', proficiency: 'Production', context: 'Document chunking, semantic cosine retrieval & grounded QA (RAGForge AI)', tags: ['LangChain', 'Embeddings'] },
+      { name: 'Prompt Engineering', category: 'GenAI', proficiency: 'Advanced', context: 'Deterministic system prompts, multi-turn chains & hallucination reduction', tags: ['Synthesis'] },
+      { name: 'NumPy & Pandas', category: 'Data Science', proficiency: 'Production', context: 'Sensor telemetry imputation (5,000+ rows), EDA & vectorized pipelines', tags: ['Analytics'] },
+      { name: 'PyTorch & Scikit-Learn', category: 'ML / DL', proficiency: 'Advanced', context: 'Autoencoders, XGBoost (96.24% Recall), Random Forest & anomaly detection', tags: ['Deep Learning'] }
+    ]
+  },
+  {
+    id: 'database-cloud',
+    name: 'Database & Cloud',
     icon: 'Database',
-    description: 'Data manipulation, statistical analysis, data cleaning, and business intelligence dashboards.',
+    description: 'Relational & NoSQL data modeling, vector storage, containerization, and cloud hosting.',
     skills: [
-      { name: 'Pandas & NumPy', category: 'Data', proficiency: 'Production', context: 'Dataset cleaning, Missing value imputation, Array computations', tags: ['Data Science'] },
-      { name: 'MySQL & PostgreSQL', category: 'Databases', proficiency: 'Advanced', context: 'Schema design, Indexing, Relational integrity, Transactions', tags: ['SQL'] },
-      { name: 'Pinecone & ChromaDB', category: 'Vector DBs', proficiency: 'Advanced', context: 'Vector similarity search, Cosine metric indexing, Embeddings', tags: ['RAG'] },
-      { name: 'Power BI & Tableau', category: 'BI', proficiency: 'Proficient', context: 'DAX measures, Interactive KPIs, AI visual summaries', tags: ['Dashboards'] }
+      { name: 'SQL & MySQL', category: 'Relational DB', proficiency: 'Production', context: 'Oracle SQL certified: schema design, window functions, CTEs & indexing', tags: ['Oracle SQL', 'PostgreSQL'] },
+      { name: 'MongoDB', category: 'NoSQL DB', proficiency: 'Advanced', context: 'Document schemas, aggregation pipelines & flexible application storage', tags: ['NoSQL', 'Atlas'] },
+      { name: 'AWS', category: 'Cloud', proficiency: 'Proficient', context: 'AWS Generative AI certified: cloud AI deployment & DevOps fundamentals', tags: ['Cloud AI'] },
+      { name: 'Vercel', category: 'Deployment', proficiency: 'Production', context: 'Zero-downtime edge CDN builds for Cutzix, Speaking Gym, SpeakSkool', tags: ['Edge CDN', 'CI/CD'] },
+      { name: 'Docker', category: 'Containers', proficiency: 'Advanced', context: 'Reproducible multi-service containers for Python APIs & ML workloads', tags: ['Containers'] },
+      { name: 'Vector DBs (Pinecone)', category: 'Vector Store', proficiency: 'Advanced', context: 'Pinecone & ChromaDB dense embedding indexing for RAG applications', tags: ['Embeddings'] }
     ]
   },
   {
-    id: 'tools-devops',
-    name: 'DevOps & Workflow Tools',
+    id: 'tools',
+    name: 'Tools',
     icon: 'Cpu',
-    description: 'Developer utilities, containerization, version control, and Unix operating environments.',
+    description: 'Daily software engineering workflow, API debugging, design prototyping, and VCS.',
     skills: [
-      { name: 'Git & GitHub', category: 'VCS', proficiency: 'Production', context: 'Branching, PRs, Versioning, CI workflows, Open source', tags: ['Collaboration'] },
-      { name: 'Docker', category: 'Containers', proficiency: 'Proficient', context: 'Containerizing Python & Node apps, Dockerfile optimization', tags: ['Deployment'] },
-      { name: 'Linux / Unix CLI', category: 'OS', proficiency: 'Advanced', context: 'Bash/Zsh scripting, Process management, Server administration', tags: ['Terminal'] },
-      { name: 'VS Code & IDE Tooling', category: 'Tools', proficiency: 'Production', context: 'Debugging, Linting, Typecheck workflows, Extensions', tags: ['Productivity'] }
+      { name: 'Git', category: 'Version Control', proficiency: 'Production', context: 'Feature branching, clean commit hygiene, rebasing & release tagging', tags: ['VCS'] },
+      { name: 'GitHub', category: 'Collaboration', proficiency: 'Production', context: '25+ repositories, pull requests, issue tracking & CI automation', tags: ['Open Source'] },
+      { name: 'Postman', category: 'API Testing', proficiency: 'Production', context: 'Endpoint collections, payload schema verification & automated API checks', tags: ['Debugging'] },
+      { name: 'Figma', category: 'UI/UX Design', proficiency: 'Advanced', context: 'Interactive wireframes, component tokens & responsive design handoff', tags: ['Prototyping'] },
+      { name: 'VS Code', category: 'IDE', proficiency: 'Production', context: 'TypeScript diagnostics, Python debugging, linting & productivity workflows', tags: ['Dev Environment'] }
     ]
   }
 ];

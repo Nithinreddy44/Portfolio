@@ -2,6 +2,7 @@ import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useSound } from '../context/SoundContext';
 import { GithubIcon } from './Icons';
+import { Reveal, SpotlightCard } from './MotionPrimitives';
 import { 
   ExternalLink, 
   Star, 
@@ -71,25 +72,27 @@ export const GithubSection: React.FC = () => {
   ];
 
   return (
-    <section id="github" className="py-20 lg:py-28 relative">
+    <section id="github" className="py-20 lg:py-28 relative overflow-x-clip">
+      <div className="hairline-divider max-w-6xl mx-auto mb-16" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-mono font-medium mb-3">
+        <Reveal className="flex flex-col items-center text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-mono font-medium mb-4">
             <GithubIcon className="w-3.5 h-3.5" />
-            <span>OPEN SOURCE & CODE ACTIVITY</span>
+            <span>OPEN SOURCE &amp; CODE ACTIVITY</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-slate-900 dark:text-white tracking-[-0.025em]">
             Open Source <span className="gradient-text">GitHub Repositories</span>
           </h2>
           <p className="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
             Explore public source code repositories, commits, and machine learning models on GitHub.
           </p>
-        </div>
+        </Reveal>
 
         {/* GitHub Stats Summary Bar */}
-        <div className="glass-card rounded-2xl p-6 sm:p-8 mb-10 border border-slate-200 dark:border-white/5 text-left">
+        <Reveal delay={0.05}>
+          <SpotlightCard className="rounded-3xl p-6 sm:p-8 mb-10 text-left">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-white/5">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-bold text-2xl shadow-glow-cyan">
@@ -138,49 +141,53 @@ export const GithubSection: React.FC = () => {
               ))}
             </div>
           </div>
-        </div>
+        </SpotlightCard>
+        </Reveal>
 
         {/* Repositories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
           {featuredRepos.map((repo, idx) => (
-            <a
-              key={idx}
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => triggerSound('click')}
-              className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-white/5 hover:border-brand-400/40 transition-all duration-200 flex flex-col justify-between group hover:-translate-y-1"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-2 text-brand-500 dark:text-brand-400">
-                    <FolderGit2 className="w-4 h-4" />
-                    <span className="font-mono text-xs font-semibold group-hover:underline line-clamp-1">
-                      {repo.name}
-                    </span>
+            <Reveal key={idx} delay={Math.min(idx * 0.04, 0.2)} className="flex">
+              <SpotlightCard className="rounded-2xl w-full flex">
+                <a
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => triggerSound('click')}
+                  className="p-5 sm:p-6 flex flex-col justify-between group w-full relative z-10"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="flex items-center gap-2 text-brand-500 dark:text-brand-400">
+                        <FolderGit2 className="w-4 h-4" />
+                        <span className="font-mono text-xs font-semibold group-hover:underline line-clamp-1">
+                          {repo.name}
+                        </span>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-400 transition-colors flex-shrink-0" />
+                    </div>
+
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 line-clamp-2 leading-relaxed">
+                      {repo.desc}
+                    </p>
                   </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-400 transition-colors flex-shrink-0" />
-                </div>
 
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 line-clamp-2 leading-relaxed">
-                  {repo.desc}
-                </p>
-              </div>
+                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/5 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                    <div className="flex items-center gap-1.5">
+                      <span className={`w-2 h-2 rounded-full ${repo.langColor}`} />
+                      <span>{repo.lang}</span>
+                    </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/5 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
-                <div className="flex items-center gap-1.5">
-                  <span className={`w-2 h-2 rounded-full ${repo.langColor}`} />
-                  <span>{repo.lang}</span>
-                </div>
-
-                {repo.stars > 0 && (
-                  <div className="flex items-center gap-1">
-                    <Star className="w-3 h-3 text-amber-400 fill-current" />
-                    <span>{repo.stars}</span>
+                    {repo.stars > 0 && (
+                      <div className="flex items-center gap-1">
+                        <Star className="w-3 h-3 text-amber-400 fill-current" />
+                        <span>{repo.stars}</span>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            </a>
+                </a>
+              </SpotlightCard>
+            </Reveal>
           ))}
         </div>
 

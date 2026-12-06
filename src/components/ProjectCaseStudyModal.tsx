@@ -195,7 +195,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
           {/* 04 — Technologies */}
           <div>
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2.5">
-              05 // Technology Stack
+              Technology Stack
             </span>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((t, idx) => (
@@ -212,7 +212,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
           {/* 05 — Key Implementation Features */}
           <div>
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-3">
-              06 // Key Engineering Features
+              Key Engineering Features
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {project.keyFeatures.map((feat, fIdx) => (
@@ -227,7 +227,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
           {/* 06 — Engineering Challenges & Overcoming */}
           <div>
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-3">
-              07 // Engineering Challenges
+              Engineering Challenges
             </span>
             <ul className="space-y-2">
               {project.engineeringChallenges.map((ch, cIdx) => (
@@ -262,15 +262,16 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
         {/* Modal Footer */}
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
           <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-            Repository: github.com/Nithinreddy44/{project.id}
+            Source: {project.githubUrl.replace(/^https?:\/\//, '')}
           </div>
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => {
                 triggerSound('click');
                 onClose();
               }}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-white/20 transition-colors"
+              className="min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-white hover:bg-slate-300 dark:hover:bg-white/20 transition-colors"
             >
               Close
             </button>
@@ -279,7 +280,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => triggerSound('click')}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-500 to-neural-600 text-white shadow-glow-cyan"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-500 to-neural-600 text-white shadow-glow-cyan"
             >
               <span>View on GitHub</span>
               <ExternalLink className="w-3.5 h-3.5" />

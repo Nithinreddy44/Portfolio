@@ -74,13 +74,14 @@ export const ResumeButtonDropdown: React.FC<ResumeButtonDropdownProps> = ({
         </button>
       ) : (
         <button
+          type="button"
           onClick={toggleDropdown}
           aria-expanded={isOpen}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-200/70 dark:bg-white/[0.05] hover:bg-slate-300/80 dark:hover:bg-white/[0.1] border border-slate-300/60 dark:border-white/[0.1] text-slate-800 dark:text-white transition-all transform hover:-translate-y-0.5 shadow-sm"
+          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold text-sm bg-slate-200/70 dark:bg-white/[0.05] hover:bg-slate-300/80 dark:hover:bg-white/[0.1] border border-slate-300/60 dark:border-white/[0.1] text-slate-800 dark:text-white transition-all shadow-sm whitespace-nowrap"
         >
           <Download className="w-4 h-4 text-brand-400" />
           <span>Download Resume</span>
-          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-brand-500/20 text-brand-400 border border-brand-500/30">
+          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-brand-500/20 text-brand-400 border border-brand-500/30 hidden sm:inline">
             2 Roles
           </span>
           <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />

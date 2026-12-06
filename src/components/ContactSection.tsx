@@ -2,123 +2,145 @@ import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useSound } from '../context/SoundContext';
 import { LinkedinIcon, GithubIcon } from './Icons';
+import { MagneticWrapper, Reveal } from './MotionPrimitives';
 import confetti from 'canvas-confetti';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Send, 
-  CheckCircle2, 
-  Download, 
-  Copy, 
-  Check, 
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  CheckCircle2,
+  Download,
+  Copy,
+  Check,
   ExternalLink,
   Bot,
-  Code2 
+  Code2,
+  Sparkles,
 } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
   const { triggerSound } = useSound();
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [touched, setTouched] = useState<{ name?: boolean; email?: boolean; message?: boolean }>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [emailCopied, setEmailCopied] = useState(false);
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const errors = {
+    name: touched.name && !formData.name.trim() ? 'Please enter your name or company.' : '',
+    email: touched.email && !emailRegex.test(formData.email.trim()) ? 'Please enter a valid email address.' : '',
+    message: touched.message && formData.message.trim().length < 5 ? 'Please include a short message (at least 5 characters).' : '',
+  };
 
   const handleCopyEmail = () => {
     triggerSound('success');
     navigator.clipboard.writeText(PERSONAL_INFO.email);
     setEmailCopied(true);
-    setTimeout(() => setEmailCopied(false), 2000);
+    setTimeout(() => setEmailCopied(false), 2200);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setTouched({ name: true, email: true, message: true });
+
+    if (!formData.name.trim() || !emailRegex.test(formData.email.trim()) || formData.message.trim().length < 5) {
+      return;
+    }
+
     triggerSound('click');
     setStatus('sending');
 
-    // Simulate reliable dispatch with mailto fallback
     setTimeout(() => {
       setStatus('success');
       triggerSound('success');
 
-      // Trigger celebratory confetti
       try {
-        confetti({
-          particleCount: 70,
-          spread: 60,
-          origin: { y: 0.7 }
-        });
-      } catch {}
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          confetti({
+            particleCount: 65,
+            spread: 58,
+            origin: { y: 0.72 },
+          });
+        }
+      } catch {
+        // Ignore confetti failures
+      }
 
-      // Open email client safely with pre-filled content
-      const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=Opportunity Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.email)}`;
+      const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=Opportunity Inquiry from ${encodeURIComponent(
+        formData.name
+      )}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.email)}`;
       window.location.href = mailtoUrl;
 
-      // Reset form
       setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setStatus('idle'), 4000);
-    }, 600);
+      setTouched({});
+      setTimeout(() => setStatus('idle'), 4500);
+    }, 550);
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 relative bg-slate-100/50 dark:bg-dark-surface/50">
+    <section id="contact" className="py-24 lg:py-32 relative bg-slate-100/50 dark:bg-dark-surface/50 overflow-x-clip">
+      <div className="hairline-divider max-w-6xl mx-auto mb-20" aria-hidden="true" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-mono font-medium mb-3">
-            <Mail className="w-3.5 h-3.5" />
+
+        {/* Editorial Header */}
+        <Reveal className="flex flex-col items-center text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-mono font-medium mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
             <span>GET IN TOUCH</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight">
-            Let's Build <span className="gradient-text">Something Meaningful</span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-slate-900 dark:text-white tracking-[-0.025em] max-w-3xl leading-[1.1]">
+            Have an idea? <span className="gradient-text">Let's build something great.</span>
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
-            I'm actively open to opportunities in software engineering, full-stack development, AI engineering, and technical team roles.
+          <p className="mt-4 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
+            Open to Software Engineering, AI Engineering, and Full-Stack roles—or collaborating on high-impact digital products.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-6xl mx-auto">
-          
-          {/* LEFT: Contact Details & Direct Actions */}
-          <div className="lg:col-span-5 flex flex-col gap-6 text-left">
-            <div className="glass-card rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-white/5 space-y-6">
+
+          {/* LEFT: Contact Channels, Resumes & Socials */}
+          <Reveal delay={0.08} className="lg:col-span-5 flex flex-col gap-6 text-left">
+            <div className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-white/[0.08] space-y-6">
               <h3 className="font-heading font-bold text-xl text-slate-900 dark:text-white">
-                Direct Contact Channels
+                Direct Channels
               </h3>
 
-              {/* Email Item with Quick Copy */}
+              {/* Email Item with Accessible Quick Copy */}
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-xl bg-brand-500/10 text-brand-500 dark:text-brand-400 border border-brand-500/20 flex-shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Email Address</div>
+                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Email</div>
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="font-mono text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-400 truncate block mt-0.5"
+                    className="font-mono text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-400 truncate block mt-0.5 animated-underline w-fit max-w-full"
                   >
                     {PERSONAL_INFO.email}
                   </a>
                   <button
+                    type="button"
                     onClick={handleCopyEmail}
-                    className="mt-1.5 inline-flex items-center gap-1 text-xs text-brand-600 dark:text-brand-400 hover:underline"
+                    className="mt-2 min-h-[32px] inline-flex items-center gap-1.5 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline"
                   >
                     {emailCopied ? (
                       <>
-                        <Check className="w-3 h-3 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
                         <span className="text-emerald-400">Copied to clipboard</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3 h-3" />
-                        <span>Copy Email</span>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy email</span>
                       </>
                     )}
                   </button>
                 </div>
               </div>
 
-              {/* Phone Item */}
+              {/* Phone */}
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20 flex-shrink-0">
                   <Phone className="w-5 h-5" />
@@ -147,18 +169,18 @@ export const ContactSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Role-Targeted Resume Downloads */}
-              <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-2.5">
+              {/* Targeted Resume Downloads */}
+              <div className="pt-5 border-t border-slate-200 dark:border-white/[0.08] space-y-3">
                 <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Download Targeted Resume:
+                  Download Resume:
                 </div>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <a
                     href="/resume-ai-engineer.pdf"
                     download="Nithin_Kumar_AI_Engineer_Resume.pdf"
                     onClick={() => triggerSound('success')}
-                    className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-left transition-all hover:border-brand-500/40 group shadow-sm"
+                    className="min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.09] border border-slate-200 dark:border-white/[0.08] text-left transition-all hover:border-brand-500/40 group"
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="p-1.5 rounded-lg bg-brand-500/10 text-brand-500 dark:text-brand-400">
@@ -166,7 +188,7 @@ export const ContactSection: React.FC = () => {
                       </div>
                       <div>
                         <div className="text-xs font-bold text-slate-900 dark:text-white leading-tight">AI Engineer</div>
-                        <div className="text-[10px] font-mono text-brand-600 dark:text-brand-400">GenAI, RAG, Python</div>
+                        <div className="text-[10px] font-mono text-brand-600 dark:text-brand-400">GenAI · RAG · Python</div>
                       </div>
                     </div>
                     <Download className="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-400 transition-colors" />
@@ -176,15 +198,15 @@ export const ContactSection: React.FC = () => {
                     href="/resume-software-engineer.pdf"
                     download="Nithin_Kumar_Software_Engineer_Resume.pdf"
                     onClick={() => triggerSound('success')}
-                    className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-left transition-all hover:border-violet-500/40 group shadow-sm"
+                    className="min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.09] border border-slate-200 dark:border-white/[0.08] text-left transition-all hover:border-violet-500/40 group"
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="p-1.5 rounded-lg bg-violet-500/10 text-violet-500 dark:text-violet-400">
                         <Code2 className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-slate-900 dark:text-white leading-tight">Software Engineer</div>
-                        <div className="text-[10px] font-mono text-violet-600 dark:text-violet-400">Full Stack & Java</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white leading-tight">Software Eng.</div>
+                        <div className="text-[10px] font-mono text-violet-600 dark:text-violet-400">Full Stack · Java</div>
                       </div>
                     </div>
                     <Download className="w-3.5 h-3.5 text-slate-400 group-hover:text-violet-400 transition-colors" />
@@ -193,109 +215,157 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Social Network Buttons */}
+            {/* Magnetic Social Cards */}
             <div className="grid grid-cols-2 gap-3">
-              <a
-                href={PERSONAL_INFO.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => triggerSound('click')}
-                className="flex items-center justify-center gap-2 p-3.5 rounded-xl glass-card text-xs font-semibold text-slate-800 dark:text-white hover:border-brand-400/50 transition-all"
-              >
-                <LinkedinIcon className="w-4 h-4 text-brand-400" />
-                <span>LinkedIn</span>
-                <ExternalLink className="w-3 h-3 text-slate-400" />
-              </a>
+              <MagneticWrapper strength={0.18} className="w-full">
+                <a
+                  href={PERSONAL_INFO.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => triggerSound('click')}
+                  className="min-h-[48px] flex items-center justify-center gap-2 p-3.5 rounded-2xl glass-card text-xs font-semibold text-slate-800 dark:text-white hover:border-brand-400/50 transition-all w-full"
+                >
+                  <LinkedinIcon className="w-4 h-4 text-brand-400" />
+                  <span>LinkedIn</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                </a>
+              </MagneticWrapper>
 
-              <a
-                href={PERSONAL_INFO.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => triggerSound('click')}
-                className="flex items-center justify-center gap-2 p-3.5 rounded-xl glass-card text-xs font-semibold text-slate-800 dark:text-white hover:border-brand-400/50 transition-all"
-              >
-                <GithubIcon className="w-4 h-4 text-slate-400" />
-                <span>GitHub</span>
-                <ExternalLink className="w-3 h-3 text-slate-400" />
-              </a>
+              <MagneticWrapper strength={0.18} className="w-full">
+                <a
+                  href={PERSONAL_INFO.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => triggerSound('click')}
+                  className="min-h-[48px] flex items-center justify-center gap-2 p-3.5 rounded-2xl glass-card text-xs font-semibold text-slate-800 dark:text-white hover:border-brand-400/50 transition-all w-full"
+                >
+                  <GithubIcon className="w-4 h-4 text-slate-400" />
+                  <span>GitHub</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                </a>
+              </MagneticWrapper>
             </div>
-          </div>
+          </Reveal>
 
-          {/* RIGHT: Recruiter Inquiry Form */}
-          <div className="lg:col-span-7">
-            <div className="glass-card rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-white/5 text-left">
-              <h3 className="font-heading font-bold text-xl text-slate-900 dark:text-white mb-2">
+          {/* RIGHT: Accessible Contact Form */}
+          <Reveal delay={0.14} className="lg:col-span-7">
+            <div className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-white/[0.08] text-left">
+              <h3 id="contact-form-title" className="font-heading font-bold text-xl text-slate-900 dark:text-white mb-2">
                 Send a Direct Message
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
-                Fill out the form below to initiate contact or schedule a technical interview.
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">
+                Fill out the form below to discuss a role, freelance build, or engineering collaboration.
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} noValidate aria-labelledby="contact-form-title" className="space-y-5">
                 <div>
-                  <label className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
-                    Your Name / Company *
+                  <label htmlFor="contact-name" className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 block mb-2">
+                    Your Name / Company <span className="text-rose-400" aria-hidden="true">*</span>
                   </label>
                   <input
+                    id="contact-name"
+                    name="name"
                     type="text"
                     required
+                    autoComplete="name"
+                    enterKeyHint="next"
                     value={formData.name}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                    onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Technical Recruiter @ Company"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-400"
+                    className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-300 dark:border-white/[0.1] text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-brand-400 transition-colors"
                   />
+                  {errors.name && (
+                    <p id="contact-name-error" className="text-xs text-rose-400 mt-1.5 font-mono" role="alert">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div>
-                  <label className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
-                    Your Work Email *
+                  <label htmlFor="contact-email" className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 block mb-2">
+                    Your Email <span className="text-rose-400" aria-hidden="true">*</span>
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
                     type="email"
                     required
+                    autoComplete="email"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
                     value={formData.email}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                    onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@company.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-400"
+                    className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-300 dark:border-white/[0.1] text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-brand-400 transition-colors"
                   />
+                  {errors.email && (
+                    <p id="contact-email-error" className="text-xs text-rose-400 mt-1.5 font-mono" role="alert">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
 
                 <div>
-                  <label className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
-                    Project / Role Details *
+                  <label htmlFor="contact-message" className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 block mb-2">
+                    Project / Role Details <span className="text-rose-400" aria-hidden="true">*</span>
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
                     rows={4}
+                    enterKeyHint="done"
                     value={formData.message}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                    onBlur={() => setTouched((prev) => ({ ...prev, message: true }))}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Describe your open opportunity or technical project inquiry..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-400 resize-none"
+                    placeholder="Tell me about your team, role, or project..."
+                    className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-300 dark:border-white/[0.1] text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-brand-400 transition-colors"
                   />
+                  {errors.message && (
+                    <p id="contact-message-error" className="text-xs text-rose-400 mt-1.5 font-mono" role="alert">
+                      {errors.message}
+                    </p>
+                  )}
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="w-full py-3.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-brand-500 to-neural-600 hover:from-brand-400 hover:to-neural-500 text-white shadow-glow-cyan transition-all flex items-center justify-center gap-2 disabled:opacity-60"
-                >
-                  {status === 'sending' ? (
-                    <span>Sending Inquiry...</span>
-                  ) : status === 'success' ? (
-                    <>
-                      <CheckCircle2 className="w-4 h-4 text-white" />
-                      <span>Message Dispatched!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Dispatch Inquiry</span>
-                    </>
-                  )}
-                </button>
+                <MagneticWrapper strength={0.12} className="w-full">
+                  <button
+                    type="submit"
+                    disabled={status === 'sending'}
+                    className="w-full min-h-[48px] py-3.5 px-6 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-500 to-neural-600 hover:from-brand-400 hover:to-neural-500 text-white shadow-glow-cyan transition-all flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.99]"
+                  >
+                    {status === 'sending' ? (
+                      <span>Preparing Message...</span>
+                    ) : status === 'success' ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 text-white" />
+                        <span>Opening Email Client...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>Send Message</span>
+                      </>
+                    )}
+                  </button>
+                </MagneticWrapper>
+
+                <div role="status" aria-live="polite" className="text-xs font-mono text-emerald-500 dark:text-emerald-400 min-h-[18px]">
+                  {status === 'success' ? 'Your inquiry is ready in your email client.' : ''}
+                </div>
               </form>
             </div>
-          </div>
+          </Reveal>
 
         </div>
 
