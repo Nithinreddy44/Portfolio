@@ -14,6 +14,14 @@ export const GithubSection: React.FC = () => {
 
   const featuredRepos = [
     {
+      name: 'Tripora',
+      desc: 'AI-powered travel planning platform with 3D destination discovery, MapLibre maps & FastAPI backend.',
+      lang: 'Next.js / FastAPI / 3D',
+      langColor: 'bg-sky-400',
+      stars: 0,
+      url: 'https://github.com/Nithinreddy44/Tripora'
+    },
+    {
       name: 'Predictive-Maintenance-and-Process-Intelligence-by-Infosys',
       desc: 'Machine learning failure prediction & sensor telemetry analytics engine.',
       lang: 'Python / ML',

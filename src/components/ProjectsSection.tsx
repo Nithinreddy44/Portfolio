@@ -14,6 +14,7 @@ import { CutzixVisual } from './CutzixVisual';
 import { SpeakingGymVisual } from './SpeakingGymVisual';
 import { SpeakSkoolVisual } from './SpeakSkoolVisual';
 import { AutoHirUVisual } from './AutoHirUVisual';
+import { TriporaVisual } from './TriporaVisual';
 import { ProjectCardVisual } from './ProjectCardVisual';
 
 export const ProjectsSection: React.FC = () => {
@@ -29,12 +30,13 @@ export const ProjectsSection: React.FC = () => {
     { id: 'data', label: 'Data & Analytics' },
   ];
 
+  const triporaProject = PROJECTS.find((p) => p.id === 'tripora') || PROJECTS[0];
   const cutzixProject = PROJECTS.find((p) => p.id === 'cutzix-blackbox') || PROJECTS[0];
   const autohiruProject = PROJECTS.find((p) => p.id === 'autohiru') || PROJECTS[0];
   const speakingGymProject = PROJECTS.find((p) => p.id === 'speakinggym') || PROJECTS[0];
   const speakSkoolProject = PROJECTS.find((p) => p.id === 'speakskool') || PROJECTS[0];
 
-  const flagshipIds = new Set(['cutzix-blackbox', 'autohiru', 'speakinggym', 'speakskool']);
+  const flagshipIds = new Set(['tripora', 'cutzix-blackbox', 'autohiru', 'speakinggym', 'speakskool']);
   const otherProjects = PROJECTS.filter((p) => !flagshipIds.has(p.id));
 
   const filteredProjects =
@@ -42,11 +44,16 @@ export const ProjectsSection: React.FC = () => {
       ? otherProjects
       : otherProjects.filter((p) => p.category === activeCategory);
 
+  const showTripora =
+    activeCategory === 'all' ||
+    activeCategory === 'ai-ml' ||
+    activeCategory === 'full-stack' ||
+    activeCategory === 'systems';
   const showCutzix = activeCategory === 'all' || activeCategory === 'full-stack';
   const showAutoHirU = activeCategory === 'all' || activeCategory === 'full-stack';
   const showSpeakingGym = activeCategory === 'all' || activeCategory === 'full-stack' || activeCategory === 'ai-ml';
   const showSpeakSkool = activeCategory === 'all' || activeCategory === 'full-stack';
-  const hasVisibleFlagships = showCutzix || showAutoHirU || showSpeakingGym || showSpeakSkool;
+  const hasVisibleFlagships = showTripora || showCutzix || showAutoHirU || showSpeakingGym || showSpeakSkool;
 
   const handleCategoryChange = (catId: string) => {
     triggerSound('tab');
@@ -112,7 +119,90 @@ export const ProjectsSection: React.FC = () => {
         {hasVisibleFlagships && (
           <div className="space-y-10 lg:space-y-14 mb-16">
 
-            {/* Flagship 1: CUTZIX – Barber Management Platform (Visual Left) */}
+            {/* Flagship 1: TRIPORA — AI Travel Discovery, Planning & 3D Platform (Visual Left) */}
+            {showTripora && (
+              <Reveal>
+                <article
+                  data-cursor="project"
+                  data-cursor-text="Explore"
+                  className="relative glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 shadow-2xl transition-all duration-500 hover:border-sky-500/40 text-left group"
+                >
+                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/[0.08] relative z-10 overflow-hidden">
+                    <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                      <TriporaVisual onOpenDetails={() => handleOpenModal(triporaProject)} />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-sky-600 dark:text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">
+                          AI · 3D · FULL-STACK MONOREPO
+                        </span>
+                        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span>Live Platform</span>
+                        </span>
+                      </div>
+
+                      <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight mb-3">
+                        TRIPORA — AI Travel Planning &amp; 3D Discovery
+                      </h3>
+
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        AI-powered travel planning platform featuring interactive 3D destination discovery, personalized RAG itinerary synthesis, MapLibre GL maps, budget estimation, weather insights, and transit info.
+                      </p>
+
+                      <div className="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] mb-5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <strong className="text-slate-900 dark:text-white">Engineering Highlight:</strong> Full-stack monorepo pairing a Next.js App Router + React Three Fiber 3D globe frontend with a FastAPI async backend, SQLAlchemy ORM, and RBAC Admin Control Center.
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5 mb-6">
+                        {['Next.js', 'React 19', 'TypeScript', 'FastAPI', 'Three.js / R3F', 'MapLibre GL', 'RAG / AI', 'PostgreSQL', 'Vercel'].map((tag) => (
+                          <span key={tag} className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-white/[0.06]">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-slate-200 dark:border-white/[0.08]">
+                      <a
+                        href="https://tripora-snowy-nu.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => triggerSound('success')}
+                        className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-glow-cyan transition-all active:scale-95"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+
+                      <a
+                        href="https://github.com/Nithinreddy44/Tripora"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => triggerSound('click')}
+                        className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-white/[0.05] hover:bg-slate-300/80 dark:hover:bg-white/[0.1] text-slate-800 dark:text-white border border-slate-300/50 dark:border-white/[0.1] transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" />
+                        <span>GitHub</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => handleOpenModal(triporaProject)}
+                        className="min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-white/[0.05] hover:bg-slate-300/80 dark:hover:bg-white/[0.1] text-slate-800 dark:text-white border border-slate-300/50 dark:border-white/[0.1] transition-colors"
+                      >
+                        Case Study
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            )}
+
+            {/* Flagship 2: CUTZIX – Barber Management Platform (Content Left, Visual Right) */}
             {showCutzix && (
               <Reveal>
                 <article
@@ -120,13 +210,13 @@ export const ProjectsSection: React.FC = () => {
                   data-cursor-text="Explore"
                   className="relative glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 shadow-2xl transition-all duration-500 hover:border-amber-500/40 text-left group"
                 >
-                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/[0.08] relative z-10 overflow-hidden">
+                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-l border-slate-200 dark:border-white/[0.08] relative z-10 order-1 lg:order-2 overflow-hidden">
                     <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
                       <CutzixVisual onOpenDetails={() => handleOpenModal(cutzixProject)} />
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10">
+                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10 order-2 lg:order-1">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-3">
                         <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-amber-600 dark:text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
@@ -184,7 +274,7 @@ export const ProjectsSection: React.FC = () => {
               </Reveal>
             )}
 
-            {/* Flagship 2: AutoHirU (Alternating: Content Left, Visual Right on Desktop) */}
+            {/* Flagship 3: AutoHirU (Visual Left, Content Right on Desktop) */}
             {showAutoHirU && (
               <Reveal delay={0.05}>
                 <article
@@ -192,13 +282,13 @@ export const ProjectsSection: React.FC = () => {
                   data-cursor-text="Explore"
                   className="relative glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 shadow-2xl transition-all duration-500 hover:border-emerald-500/40 text-left group"
                 >
-                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-l border-slate-200 dark:border-white/[0.08] relative z-10 order-1 lg:order-2 overflow-hidden">
+                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/[0.08] relative z-10 overflow-hidden">
                     <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
                       <AutoHirUVisual onOpenDetails={() => handleOpenModal(autohiruProject)} />
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10 order-2 lg:order-1">
+                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-3">
                         <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
@@ -256,7 +346,7 @@ export const ProjectsSection: React.FC = () => {
               </Reveal>
             )}
 
-            {/* Flagship 3: Speaking Gym (Visual Left) */}
+            {/* Flagship 4: Speaking Gym (Content Left, Visual Right) */}
             {showSpeakingGym && (
               <Reveal delay={0.05}>
                 <article
@@ -264,13 +354,13 @@ export const ProjectsSection: React.FC = () => {
                   data-cursor-text="Explore"
                   className="relative glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 shadow-2xl transition-all duration-500 hover:border-cyan-500/40 text-left group"
                 >
-                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/[0.08] relative z-10 overflow-hidden">
+                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-l border-slate-200 dark:border-white/[0.08] relative z-10 order-1 lg:order-2 overflow-hidden">
                     <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
                       <SpeakingGymVisual onOpenDetails={() => handleOpenModal(speakingGymProject)} />
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10">
+                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10 order-2 lg:order-1">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-3">
                         <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
@@ -339,7 +429,7 @@ export const ProjectsSection: React.FC = () => {
               </Reveal>
             )}
 
-            {/* Flagship 4: SpeakSkool (Alternating: Content Left, Visual Right) */}
+            {/* Flagship 5: SpeakSkool (Visual Left, Content Right) */}
             {showSpeakSkool && (
               <Reveal delay={0.05}>
                 <article
@@ -347,13 +437,13 @@ export const ProjectsSection: React.FC = () => {
                   data-cursor-text="Explore"
                   className="relative glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 shadow-2xl transition-all duration-500 hover:border-emerald-500/40 text-left group"
                 >
-                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-l border-slate-200 dark:border-white/[0.08] relative z-10 order-1 lg:order-2 overflow-hidden">
+                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 dark:bg-black/35 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/[0.08] relative z-10 overflow-hidden">
                     <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
                       <SpeakSkoolVisual onOpenDetails={() => handleOpenModal(speakSkoolProject)} />
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10 order-2 lg:order-1">
+                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative z-10">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-3">
                         <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">

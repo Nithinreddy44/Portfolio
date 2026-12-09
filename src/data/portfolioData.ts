@@ -57,6 +57,48 @@ export const PERSONAL_INFO = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'tripora',
+    title: 'TRIPORA — AI Travel Discovery, Planning & 3D Platform',
+    tagline: 'Full-stack travel intelligence platform with a React Three Fiber 3D globe portal, MapLibre GL maps, personalized AI itinerary generation, and FastAPI backend.',
+    category: 'ai-ml',
+    featured: true,
+    period: '2026',
+    stars: 42,
+    badge: 'Live Flagship Platform',
+    liveUrl: 'https://tripora-snowy-nu.vercel.app/',
+    githubUrl: 'https://github.com/Nithinreddy44/Tripora',
+    problem: 'Modern travel planning forces users to bounce between disconnected map apps, weather forecasts, budget spreadsheets, and generic chatbots without spatial 3D discovery or grounded itinerary synthesis.',
+    solution: 'Architected TRIPORA as a production full-stack monorepo combining a Next.js App Router customer interface (React Three Fiber 3D Journey Portal, GSAP scroll storytelling, MapLibre GL interactive maps, and Smart Trip Planner) with a FastAPI modular monolith backend, SQLAlchemy async ORM, and an RBAC-protected Admin Control Center.',
+    architecture: 'Next.js 19 App Router (R3F + MapLibre GL + GSAP) -> Typed API Client (CSRF + Zod) -> FastAPI Modular Monolith -> RAG Knowledge Companion + SQLAlchemy 2 Async / PostgreSQL -> Vercel Edge.',
+    architectureSteps: [
+      { step: '01', title: '3D Journey Discovery', desc: 'Interactive lazy-loaded React Three Fiber 3D globe portal and GSAP storytelling for exploring global destinations.' },
+      { step: '02', title: 'RAG Travel Companion', desc: 'Context-grounded AI assistant generating personalized day-by-day itineraries, budget estimates, weather insights, and transit info.' },
+      { step: '03', title: 'MapLibre & Smart Planner', desc: 'Interactive geospatial maps synced with trip routes, saved collections, and multi-day scheduling.' },
+      { step: '04', title: 'FastAPI & Admin Console', desc: 'Modular Python FastAPI backend with SQLAlchemy async persistence, Argon2id auth, and RBAC Admin Control Center.' }
+    ],
+    technologies: ['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Three.js / R3F', 'MapLibre GL', 'GSAP', 'RAG / AI', 'Vercel'],
+    keyFeatures: [
+      'Interactive 3D destination discovery via React Three Fiber & GSAP scroll storytelling',
+      'RAG-grounded AI Travel Companion with personalized itinerary & budget estimation',
+      'Interactive MapLibre GL geospatial routing, weather insights & transportation telemetry',
+      'Modular Python FastAPI backend with SQLAlchemy async ORM & RBAC Admin Control Center',
+      'Deployed live in production on Vercel with automated Playwright E2E and pytest test suites'
+    ],
+    engineeringChallenges: [
+      'Lazy-loading heavy Three.js / React Three Fiber and MapLibre GL WebGL bundles without hurting Core Web Vitals on mobile',
+      'Designing a clean monorepo contract shared between FastAPI async endpoints, Zod schemas, and Next.js App Router'
+    ],
+    results: [
+      'Deployed live at tripora-snowy-nu.vercel.app unifying 3D discovery, maps, budgets, and AI travel assistance',
+      'Full monorepo engineering quality with automated ruff/pytest API verification and Playwright E2E tests'
+    ],
+    metrics: [
+      { label: 'Deployment', value: 'Live', description: 'Production on Vercel' },
+      { label: 'Architecture', value: 'Monorepo', description: 'Next.js + FastAPI + Shared Packages' },
+      { label: 'Capabilities', value: '3D + AI + GIS', description: 'R3F Globe, RAG & MapLibre GL' }
+    ]
+  },
+  {
     id: 'cutzix-blackbox',
     title: 'Cutzix (BlackBox) — Real-Time Salon & Chair Booking Platform',
     tagline: 'End-to-end full-stack salon discovery & appointment platform with real-time station occupancy telemetry.',

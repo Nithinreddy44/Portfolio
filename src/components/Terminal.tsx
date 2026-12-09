@@ -238,6 +238,19 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
         );
         break;
 
+      case 'tripora':
+        window.open('https://tripora-snowy-nu.vercel.app/', '_blank');
+        outputContent = (
+          <div className="space-y-1 text-slate-300">
+            <div className="text-sky-400 font-bold">TRIPORA — AI Travel Discovery, Planning &amp; 3D Platform:</div>
+            <div className="text-emerald-400">Opening live production deployment in new tab...</div>
+            <div>• Live URL: <a href="https://tripora-snowy-nu.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-sky-300 underline">https://tripora-snowy-nu.vercel.app/</a></div>
+            <div>• GitHub: <a href="https://github.com/Nithinreddy44/Tripora" target="_blank" rel="noopener noreferrer" className="text-slate-300 underline">Nithinreddy44/Tripora</a></div>
+            <div>• Stack: Next.js, React 19, TypeScript, FastAPI, Three.js / R3F, MapLibre GL, RAG AI, PostgreSQL</div>
+          </div>
+        );
+        break;
+
       case 'autohiru':
       case 'auto-hiru':
       case 'auto hiru':
