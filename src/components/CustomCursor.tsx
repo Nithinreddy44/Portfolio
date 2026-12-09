@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { useTheme } from '../context/ThemeContext';
 
 type CursorVariant = 'default' | 'pointer' | 'project' | 'text';
 
 export const CustomCursor: React.FC = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const shouldReduceMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(() =>
     typeof window !== 'undefined'
@@ -17,9 +20,8 @@ export const CustomCursor: React.FC = () => {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // Inner dot tracks closely; outer ring follows with smooth spring inertia
-  const ringX = useSpring(mouseX, { stiffness: 280, damping: 26, mass: 0.4 });
-  const ringY = useSpring(mouseY, { stiffness: 280, damping: 26, mass: 0.4 });
+  const ringX = useSpring(mouseX, { stiffness: 300, damping: 28, mass: 0.35 });
+  const ringY = useSpring(mouseY, { stiffness: 300, damping: 28, mass: 0.35 });
 
   useEffect(() => {
     const checkDesktopFinePointer = () => {
@@ -60,7 +62,7 @@ export const CustomCursor: React.FC = () => {
         return;
       }
 
-      const textBlock = target.closest('h1, h2');
+      const textBlock = target.closest('h1, h2, [data-cursor="heading"]');
       if (textBlock) {
         setVariant('text');
         return;
@@ -84,10 +86,10 @@ export const CustomCursor: React.FC = () => {
 
   const isProject = variant === 'project';
   const isPointer = variant === 'pointer';
+  const isHeading = variant === 'text';
 
   return (
     <>
-      {/* Outer Follower Ring / Project Explore Pill */}
       <motion.div
         aria-hidden="true"
         className="fixed top-0 left-0 pointer-events-none z-[90] flex items-center justify-center rounded-full"
@@ -96,40 +98,48 @@ export const CustomCursor: React.FC = () => {
           y: ringY,
           translateX: '-50%',
           translateY: '-50%',
+          filter: isHeading ? 'blur(10px)' : 'none',
         }}
         animate={{
-          width: isProject ? 74 : isPointer ? 42 : 28,
-          height: isProject ? 34 : isPointer ? 42 : 28,
-          backgroundColor: isProject
-            ? 'rgba(56, 189, 248, 0.92)'
+          width: isHeading ? 82 : isProject ? 74 : isPointer ? 40 : 26,
+          height: isHeading ? 82 : isProject ? 32 : isPointer ? 40 : 26,
+          backgroundColor: isHeading
+            ? (isDark ? 'rgba(209, 254, 23, 0.24)' : 'rgba(79, 70, 229, 0.2)')
+            : isProject
+            ? (isDark ? '#d1fe17' : '#4f46e5')
             : isPointer
-            ? 'rgba(56, 189, 248, 0.14)'
-            : 'rgba(56, 189, 248, 0)',
-          borderColor: isProject
-            ? 'rgba(255, 255, 255, 0.5)'
+            ? (isDark ? 'rgba(209, 254, 23, 0.14)' : 'rgba(79, 70, 229, 0.12)')
+            : 'rgba(255, 255, 255, 0)',
+          borderColor: isHeading
+            ? 'rgba(255, 255, 255, 0)'
+            : isProject
+            ? (isDark ? '#d1fe17' : '#6366f1')
             : isPointer
-            ? 'rgba(56, 189, 248, 0.7)'
-            : 'rgba(148, 163, 184, 0.35)',
+            ? (isDark ? 'rgba(209, 254, 23, 0.72)' : 'rgba(99, 102, 241, 0.7)')
+            : 'rgba(161, 161, 170, 0.4)',
         }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
+        transition={{ duration: 0.16, ease: 'easeOut' }}
       >
         <div
           className={`w-full h-full rounded-full border flex items-center justify-center ${
-            isProject ? 'border-white/30 shadow-glow-cyan' : 'border-inherit'
+            isProject
+              ? isDark
+                ? 'border-[#d1fe17] shadow-[0_0_24px_-4px_rgba(209,254,23,0.45)]'
+                : 'border-indigo-400/80 shadow-glow-indigo'
+              : 'border-inherit'
           }`}
         >
           {isProject && (
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-950 select-none">
+            <span className={`text-[10px] font-mono font-bold uppercase tracking-wider select-none ${isDark ? 'text-zinc-950' : 'text-white'}`}>
               {cursorLabel}
             </span>
           )}
         </div>
       </motion.div>
 
-      {/* Precision Inner Dot */}
       <motion.div
         aria-hidden="true"
-        className="fixed top-0 left-0 pointer-events-none z-[90] rounded-full bg-brand-400"
+        className={`fixed top-0 left-0 pointer-events-none z-[90] rounded-full ${isDark ? 'bg-[#d1fe17]' : 'bg-indigo-600'}`}
         style={{
           x: mouseX,
           y: mouseY,
@@ -137,11 +147,11 @@ export const CustomCursor: React.FC = () => {
           translateY: '-50%',
         }}
         animate={{
-          width: isProject ? 0 : 6,
-          height: isProject ? 0 : 6,
+          width: isProject ? 0 : 5,
+          height: isProject ? 0 : 5,
           opacity: isProject ? 0 : isPointer ? 0.5 : 1,
         }}
-        transition={{ duration: 0.12 }}
+        transition={{ duration: 0.1 }}
       />
     </>
   );

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useSound } from '../context/SoundContext';
 import { LinkedinIcon, GithubIcon } from './Icons';
-import { MagneticWrapper, Reveal } from './MotionPrimitives';
+import { MagneticWrapper, Reveal, CursorHeading } from './MotionPrimitives';
 import confetti from 'canvas-confetti';
 import {
   Mail,
@@ -79,21 +79,19 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 lg:py-32 relative bg-slate-100/50 dark:bg-dark-surface/50 overflow-x-clip">
-      <div className="hairline-divider max-w-6xl mx-auto mb-20" aria-hidden="true" />
-
+    <section id="contact" className="py-10 lg:py-14 relative bg-zinc-50/70 dark:bg-[#0d0d11] overflow-x-clip border-t border-zinc-200/70 dark:border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Editorial Header */}
-        <Reveal className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-mono font-medium mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
+        <Reveal className="flex flex-col items-center text-center mb-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 text-xs font-mono font-medium mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-[#d1fe17]" />
             <span>GET IN TOUCH</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-slate-900 dark:text-white tracking-[-0.025em] max-w-3xl leading-[1.1]">
+          <CursorHeading as="h2" className="text-3xl sm:text-5xl font-bold font-heading text-zinc-950 dark:text-white tracking-[-0.03em] max-w-3xl leading-[1.08]">
             Have an idea? <span className="gradient-text">Let's build something great.</span>
-          </h2>
-          <p className="mt-4 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
+          </CursorHeading>
+          <p className="mt-4 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-2xl">
             Open to Software Engineering, AI Engineering, and Full-Stack roles—or collaborating on high-impact digital products.
           </p>
         </Reveal>
@@ -102,33 +100,33 @@ export const ContactSection: React.FC = () => {
 
           {/* LEFT: Contact Channels, Resumes & Socials */}
           <Reveal delay={0.08} className="lg:col-span-5 flex flex-col gap-6 text-left">
-            <div className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-white/[0.08] space-y-6">
-              <h3 className="font-heading font-bold text-xl text-slate-900 dark:text-white">
+            <div className="glass-card rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-white/[0.08] space-y-6">
+              <h3 className="font-heading font-bold text-xl text-zinc-950 dark:text-white">
                 Direct Channels
               </h3>
 
               {/* Email Item with Accessible Quick Copy */}
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-brand-500/10 text-brand-500 dark:text-brand-400 border border-brand-500/20 flex-shrink-0">
+                <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-600 dark:bg-[#d1fe17]/10 dark:text-[#d1fe17] border border-indigo-500/20 dark:border-[#d1fe17]/20 flex-shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Email</div>
+                  <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Email</div>
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="font-mono text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-400 truncate block mt-0.5 animated-underline w-fit max-w-full"
+                    className="font-mono text-sm font-semibold text-zinc-950 dark:text-white hover:text-zinc-700 dark:hover:text-[#d1fe17] truncate block mt-0.5 animated-underline w-fit max-w-full"
                   >
                     {PERSONAL_INFO.email}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="mt-2 min-h-[32px] inline-flex items-center gap-1.5 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline"
+                    className="mt-2 min-h-[32px] inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-[#d1fe17] hover:underline"
                   >
                     {emailCopied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-400">Copied to clipboard</span>
+                        <Check className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
+                        <span className="text-emerald-600 dark:text-emerald-400">Copied to clipboard</span>
                       </>
                     ) : (
                       <>
@@ -142,14 +140,14 @@ export const ContactSection: React.FC = () => {
 
               {/* Phone */}
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20 flex-shrink-0">
+                <div className="p-3 rounded-xl bg-zinc-100 dark:bg-white/[0.05] text-zinc-900 dark:text-zinc-200 border border-zinc-200 dark:border-white/[0.08] flex-shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Phone / WhatsApp</div>
+                  <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Phone / WhatsApp</div>
                   <a
                     href={`tel:${PERSONAL_INFO.phone.replace(/[^0-9+]/g, '')}`}
-                    className="font-mono text-sm font-semibold text-slate-900 dark:text-white hover:text-emerald-400 block mt-0.5"
+                    className="font-mono text-sm font-semibold text-zinc-950 dark:text-white hover:text-zinc-700 dark:hover:text-[#d1fe17] block mt-0.5"
                   >
                     {PERSONAL_INFO.phone}
                   </a>
@@ -158,7 +156,7 @@ export const ContactSection: React.FC = () => {
 
               {/* Location */}
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-rose-500/10 text-rose-500 dark:text-rose-400 border border-rose-500/20 flex-shrink-0">
+                <div className="p-3 rounded-xl bg-zinc-100 dark:bg-white/[0.05] text-zinc-900 dark:text-zinc-200 border border-zinc-200 dark:border-white/[0.08] flex-shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -342,13 +340,13 @@ export const ContactSection: React.FC = () => {
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="w-full min-h-[48px] py-3.5 px-6 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-500 to-neural-600 hover:from-brand-400 hover:to-neural-500 text-white shadow-glow-cyan transition-all flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.99]"
+                    className="w-full min-h-[48px] py-3.5 px-6 rounded-full text-sm font-semibold bg-gradient-to-b from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white dark:from-white dark:to-zinc-200 dark:hover:from-[#d1fe17] dark:hover:to-[#bfe810] dark:text-zinc-950 shadow-glow-indigo dark:shadow-[inset_0_1px_0_#ffffff,0_10px_26px_-6px_rgba(209,254,23,0.35)] transition-all flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.99]"
                   >
                     {status === 'sending' ? (
                       <span>Preparing Message...</span>
                     ) : status === 'success' ? (
                       <>
-                        <CheckCircle2 className="w-4 h-4 text-white" />
+                        <CheckCircle2 className="w-4 h-4" />
                         <span>Opening Email Client...</span>
                       </>
                     ) : (

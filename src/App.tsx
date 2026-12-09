@@ -1,7 +1,6 @@
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { SoundProvider } from './context/SoundContext';
-import { LoadingScreen } from './components/LoadingScreen';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
@@ -10,9 +9,7 @@ import { About } from './components/About';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
-import { EngineeringStudio } from './components/EngineeringStudio';
 import { CertificationsSection } from './components/CertificationsSection';
-import { GithubSection } from './components/GithubSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
@@ -25,9 +22,7 @@ function App() {
             {/* Subtle film grain overlay preventing dark radial banding */}
             <div className="fixed inset-0 bg-noise pointer-events-none z-0" aria-hidden="true" />
 
-            {/* Editorial Initial Load Reveal */}
-            <LoadingScreen />
-
+            {/* Editorial Ambient Grain & Cursor */}
             {/* Interactive Custom Cursor (Desktop fine pointers only) */}
             <CustomCursor />
 
@@ -44,9 +39,7 @@ function App() {
               <ProjectsSection />
               <SkillsSection />
               <ExperienceTimeline />
-              <EngineeringStudio />
               <CertificationsSection />
-              <GithubSection />
               <ContactSection />
             </main>
 

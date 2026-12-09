@@ -72,11 +72,11 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
         {/* Modal Header */}
         <div className="mb-8 pr-8">
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2.5 py-0.5 rounded border border-brand-500/20">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-[#d1fe17] bg-indigo-500/10 dark:bg-[#d1fe17]/10 px-2.5 py-0.5 rounded border border-indigo-500/25 dark:border-[#d1fe17]/25">
               CASE STUDY
             </span>
             {project.badge && (
-              <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.1]">
                 {project.badge}
               </span>
             )}
@@ -108,7 +108,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => triggerSound('click')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-brand-500 text-white hover:bg-brand-400 transition-all shadow-glow-cyan"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-b from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white dark:from-white dark:to-zinc-200 dark:hover:from-[#d1fe17] dark:hover:to-[#bfe810] dark:text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] dark:shadow-[inset_0_1px_0_#ffffff,0_8px_20px_-6px_rgba(209,254,23,0.3)] transition-all"
               >
                 <span>Live Interactive Demo</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
                   {project.codeSnippet.language}
                 </span>
               </div>
-              <div className="p-4 rounded-xl bg-slate-950 font-mono text-xs text-slate-200 overflow-x-auto border border-white/10 max-h-72">
+              <div className="p-4 rounded-xl bg-[#0b0b0f] font-mono text-xs text-zinc-200 overflow-x-auto border border-white/10 max-h-72">
                 <pre><code>{project.codeSnippet.code}</code></pre>
               </div>
             </div>
@@ -280,7 +280,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => triggerSound('click')}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-500 to-neural-600 text-white shadow-glow-cyan"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-semibold bg-gradient-to-b from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white dark:from-white dark:to-zinc-200 dark:hover:from-[#d1fe17] dark:hover:to-[#bfe810] dark:text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] dark:shadow-[inset_0_1px_0_#ffffff,0_8px_20px_-6px_rgba(209,254,23,0.3)] transition-all"
             >
               <span>View on GitHub</span>
               <ExternalLink className="w-3.5 h-3.5" />

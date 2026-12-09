@@ -245,16 +245,19 @@ export const AnimatedStatValue: React.FC<AnimatedStatValueProps> = ({
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
+  enableTilt?: boolean;
 }
 
 /**
- * Linear/Raycast-inspired Bento surface card with cursor-following radial spotlight sheen.
- * Updates CSS custom properties directly on the DOM node with zero React re-renders.
+ * Linear/Raycast-inspired 3D Bento surface card with cursor-following radial spotlight sheen
+ * and gentle hardware-composited 3D perspective tilt on fine pointers.
  */
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
+  enableTilt = true,
   onMouseMove,
+  onMouseLeave,
   ...rest
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -262,20 +265,74 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (cardRef.current) {
       const rect = cardRef.current.getBoundingClientRect();
-      cardRef.current.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-      cardRef.current.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      cardRef.current.style.setProperty('--spot-x', `${x}px`);
+      cardRef.current.style.setProperty('--spot-y', `${y}px`);
+      if (enableTilt && rect.width > 0 && rect.height > 0) {
+        const nx = (x / rect.width - 0.5) * 2;
+        const ny = (y / rect.height - 0.5) * 2;
+        cardRef.current.style.setProperty('--tilt-x', `${(nx * 2.8).toFixed(2)}deg`);
+        cardRef.current.style.setProperty('--tilt-y', `${(-ny * 2.2).toFixed(2)}deg`);
+      }
     }
     onMouseMove?.(e);
+  };
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (cardRef.current) {
+      cardRef.current.style.setProperty('--tilt-x', '0deg');
+      cardRef.current.style.setProperty('--tilt-y', '0deg');
+    }
+    onMouseLeave?.(e);
   };
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`glass-card spotlight-surface ${className}`}
+      onMouseLeave={handleMouseLeave}
+      className={`glass-card spotlight-surface ${enableTilt ? 'tilt-3d' : ''} ${className}`}
       {...rest}
     >
       {children}
     </div>
+  );
+};
+
+interface CursorHeadingProps {
+  as?: 'h1' | 'h2' | 'h3';
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Interactive heading wrapper that tracks cursor coordinates to illuminate
+ * a colored background spotlight halo directly behind the hovered text.
+ */
+export const CursorHeading: React.FC<CursorHeadingProps> = ({
+  as: Tag = 'h2',
+  children,
+  className = '',
+}) => {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLHeadingElement>) => {
+    if (!headingRef.current) return;
+    const rect = headingRef.current.getBoundingClientRect();
+    headingRef.current.style.setProperty('--hx', `${e.clientX - rect.left}px`);
+    headingRef.current.style.setProperty('--hy', `${e.clientY - rect.top}px`);
+  };
+
+  return (
+    <Tag
+      ref={headingRef}
+      data-cursor="heading"
+      onMouseMove={handleMouseMove}
+      className={`heading-cursor-wrap ${className}`}
+    >
+      <span aria-hidden="true" className="heading-cursor-aura" />
+      <span className="relative z-10">{children}</span>
+    </Tag>
   );
 };

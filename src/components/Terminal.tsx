@@ -347,7 +347,7 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
         break;
 
       case 'sudo':
-        outputContent = <div className="text-amber-400">User is not in the sudoers file. This incident will be reported to Kamireddy Nithin Kumar Reddy.</div>;
+        outputContent = <div className="text-amber-400">User is not in the sudoers file. This incident will be reported to Kamireddy Nithin Kumar.</div>;
         break;
 
       default:
@@ -377,8 +377,8 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
   const commandChips = ['help', 'about', 'skills', 'projects', 'experience', 'certs', 'resume', 'contact', 'clear'];
 
   const terminalShell = (
-    <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-white/10 shadow-2xl bg-slate-950 text-left font-mono">
-      <div className="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-white/10">
+    <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-white/10 shadow-2xl bg-[#0b0b0f] text-left font-mono">
+      <div className="flex items-center justify-between px-4 py-3 bg-[#111116] border-b border-white/10">
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-rose-500/80" />
           <span className="w-3 h-3 rounded-full bg-amber-500/80" />
@@ -409,7 +409,7 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
           </div>
         ))}
       </div>
-      <div className="px-4 py-2 bg-slate-900/60 border-t border-white/5 flex flex-wrap gap-1.5">
+      <div className="px-4 py-2 bg-[#0e0e13] border-t border-white/5 flex flex-wrap gap-1.5">
         <span className="text-[11px] text-slate-500 py-1 mr-1">Quick Run:</span>
         {commandChips.map((chip) => (
           <button
@@ -422,7 +422,7 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
           </button>
         ))}
       </div>
-      <div className="p-4 bg-slate-900 border-t border-white/10 flex items-center gap-2">
+      <div className="p-4 bg-[#111116] border-t border-white/10 flex items-center gap-2">
         <span className="text-brand-400 font-bold text-xs sm:text-sm flex-shrink-0">
           nithin@portfolio:~$
         </span>
@@ -441,7 +441,7 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
         <button
           type="button"
           onClick={() => handleCommand(inputVal)}
-          className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded bg-brand-500/20 text-brand-300 hover:bg-brand-500/30 shrink-0"
+          className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:hover:bg-[#d1fe17]/25 shrink-0"
           aria-label="Run command"
         >
           <CornerDownLeft className="w-3.5 h-3.5" />
@@ -471,10 +471,10 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
         </div>
 
         {/* Terminal Box Shell */}
-        <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-white/10 shadow-2xl bg-slate-950 text-left font-mono">
+        <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-white/10 shadow-2xl bg-[#0b0b0f] text-left font-mono">
           
           {/* Header Bar */}
-          <div className="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-white/10">
+          <div className="flex items-center justify-between px-4 py-3 bg-[#111116] border-b border-white/10">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-rose-500/80" />
               <span className="w-3 h-3 rounded-full bg-amber-500/80" />
@@ -508,7 +508,7 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
           </div>
 
           {/* Quick Command Chips */}
-          <div className="px-4 py-2 bg-slate-900/60 border-t border-white/5 flex flex-wrap gap-1.5">
+          <div className="px-4 py-2 bg-[#0e0e13] border-t border-white/5 flex flex-wrap gap-1.5">
             <span className="text-[11px] text-slate-500 py-1 mr-1">Quick Run:</span>
             {commandChips.map((chip) => (
               <button
@@ -522,7 +522,7 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
           </div>
 
           {/* Input Prompt Row */}
-          <div className="p-4 bg-slate-900 border-t border-white/10 flex items-center gap-2">
+          <div className="p-4 bg-[#111116] border-t border-white/10 flex items-center gap-2">
             <span className="text-brand-400 font-bold text-xs sm:text-sm flex-shrink-0">
               nithin@portfolio:~$
             </span>
@@ -541,7 +541,7 @@ export const Terminal: React.FC<{ embedded?: boolean }> = ({ embedded = false })
             <button
               type="button"
               onClick={() => handleCommand(inputVal)}
-              className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded bg-brand-500/20 text-brand-300 hover:bg-brand-500/30 shrink-0"
+              className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:hover:bg-[#d1fe17]/25 shrink-0"
               aria-label="Run command"
             >
               <CornerDownLeft className="w-3.5 h-3.5" />

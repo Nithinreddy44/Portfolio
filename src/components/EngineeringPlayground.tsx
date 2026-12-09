@@ -124,8 +124,8 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
             }}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'telemetry'
-                ? 'bg-brand-500 text-white shadow-glow-cyan'
-                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/10'
+                ? 'bg-indigo-600 text-white shadow-glow-indigo dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)]'
+                : 'bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.08]'
             }`}
           >
             <Activity className="w-4 h-4" />
@@ -140,8 +140,8 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
             }}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'rag'
-                ? 'bg-brand-500 text-white shadow-glow-cyan'
-                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/10'
+                ? 'bg-indigo-600 text-white shadow-glow-indigo dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)]'
+                : 'bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.08]'
             }`}
           >
             <Workflow className="w-4 h-4" />
@@ -156,8 +156,8 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
             }}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'codescope'
-                ? 'bg-brand-500 text-white shadow-glow-cyan'
-                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/10'
+                ? 'bg-indigo-600 text-white shadow-glow-indigo dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)]'
+                : 'bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.08]'
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
@@ -167,7 +167,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
 
         <div className="max-w-4xl mx-auto">
           {activeTab === 'telemetry' && (
-            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-white/[0.08] shadow-xl text-left animate-fadeIn">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 dark:border-white/10 gap-3">
                 <div>
                   <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
@@ -200,7 +200,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                         triggerSound('hover');
                         setTemperature(Number(e.target.value));
                       }}
-                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-500"
+                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500 dark:accent-[#d1fe17]"
                     />
                     <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
                       <span>30°C (Idle)</span>
@@ -224,7 +224,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                         triggerSound('hover');
                         setVibration(Number(e.target.value));
                       }}
-                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-neural-500"
+                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-zinc-400"
                     />
                     <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
                       <span>10 Hz (Smooth)</span>
@@ -258,7 +258,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
           )}
 
           {activeTab === 'rag' && (
-            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-white/[0.08] shadow-xl text-left animate-fadeIn">
               <div className="pb-5 border-b border-slate-200 dark:border-white/10">
                 <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
                   <Workflow className="w-5 h-5 text-brand-400" />
@@ -284,7 +284,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                     type="button"
                     onClick={runRagSimulation}
                     disabled={isRagRunning}
-                    className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-500 to-neural-600 hover:from-brand-400 hover:to-neural-500 text-white shadow-glow-cyan transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-b from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white dark:from-white dark:to-zinc-200 dark:hover:from-[#d1fe17] dark:hover:to-[#bfe810] dark:text-zinc-950 shadow-glow-indigo dark:shadow-[inset_0_1px_0_#ffffff,0_8px_22px_-6px_rgba(209,254,23,0.3)] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>{isRagRunning ? 'Executing Pipeline...' : 'Run RAG Flow'}</span>
@@ -306,7 +306,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                 ))}
               </div>
               {ragResult && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 font-mono text-xs text-slate-200 animate-fadeIn">
+                <div className="p-4 rounded-xl bg-[#0b0b0f] border border-indigo-500/30 font-mono text-xs text-slate-200 animate-fadeIn">
                   <div className="flex items-center gap-2 text-emerald-400 font-bold text-[11px] mb-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Grounded RAG Response Generated:</span>
@@ -318,7 +318,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
           )}
 
           {activeTab === 'codescope' && (
-            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-white/[0.08] shadow-xl text-left animate-fadeIn">
               <div className="pb-5 border-b border-slate-200 dark:border-white/10">
                 <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-brand-400" />
@@ -338,7 +338,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                       setSelectedFile(k);
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
-                      selectedFile === k ? 'bg-brand-500 text-white font-bold' : 'bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300'
+                      selectedFile === k ? 'bg-indigo-600 text-white dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 font-bold' : 'bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     {fileAudits[k].filename}
@@ -360,7 +360,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                     <span className="font-bold text-emerald-400 mt-1 block">{currentAudit.securityScore}</span>
                   </div>
                 </div>
-                <div className="p-4 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                <div className="p-4 rounded-xl bg-[#0b0b0f] border border-zinc-800 dark:border-white/10 text-slate-300">
                   <span className="text-[11px] text-slate-400 font-bold block mb-2">Security Findings &amp; Static AST Rules:</span>
                   <ul className="space-y-1.5">
                     {currentAudit.findings.map((f, idx) => (
@@ -403,8 +403,8 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
             }}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'telemetry'
-                ? 'bg-brand-500 text-white shadow-glow-cyan'
-                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/5'
+                ? 'bg-indigo-600 text-white shadow-glow-indigo dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)]'
+                : 'bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.08]'
             }`}
           >
             <Activity className="w-4 h-4" />
@@ -418,8 +418,8 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
             }}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'rag'
-                ? 'bg-brand-500 text-white shadow-glow-cyan'
-                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/5'
+                ? 'bg-indigo-600 text-white shadow-glow-indigo dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)]'
+                : 'bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.08]'
             }`}
           >
             <Workflow className="w-4 h-4" />
@@ -433,8 +433,8 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
             }}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'codescope'
-                ? 'bg-brand-500 text-white shadow-glow-cyan'
-                : 'bg-slate-200/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.08] border border-slate-300/40 dark:border-white/5'
+                ? 'bg-indigo-600 text-white shadow-glow-indigo dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)]'
+                : 'bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.08]'
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
@@ -447,7 +447,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
           
           {/* DEMO 1: Telemetry Sensor Anomaly Sandbox */}
           {activeTab === 'telemetry' && (
-            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-white/[0.08] shadow-xl text-left animate-fadeIn">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 dark:border-white/10 gap-3">
                 <div>
                   <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
@@ -482,7 +482,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                         triggerSound('hover');
                         setTemperature(Number(e.target.value));
                       }}
-                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-500"
+                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500 dark:accent-[#d1fe17]"
                     />
                     <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
                       <span>30°C (Idle)</span>
@@ -506,7 +506,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                         triggerSound('hover');
                         setVibration(Number(e.target.value));
                       }}
-                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-neural-500"
+                      className="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-zinc-400"
                     />
                     <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
                       <span>10 Hz (Smooth)</span>
@@ -548,7 +548,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
 
           {/* DEMO 2: Enterprise RAG Flow Visualizer */}
           {activeTab === 'rag' && (
-            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-white/[0.08] shadow-xl text-left animate-fadeIn">
               <div className="pb-5 border-b border-slate-200 dark:border-white/10">
                 <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
                   <Workflow className="w-5 h-5 text-brand-400" />
@@ -574,7 +574,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                   <button
                     onClick={runRagSimulation}
                     disabled={isRagRunning}
-                    className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-500 to-neural-600 hover:from-brand-400 hover:to-neural-500 text-white shadow-glow-cyan transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-b from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white dark:from-white dark:to-zinc-200 dark:hover:from-[#d1fe17] dark:hover:to-[#bfe810] dark:text-zinc-950 shadow-glow-indigo dark:shadow-[inset_0_1px_0_#ffffff,0_8px_22px_-6px_rgba(209,254,23,0.3)] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>{isRagRunning ? 'Executing Pipeline...' : 'Run RAG Flow'}</span>
@@ -619,7 +619,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
 
               {/* Response Output Box */}
               {ragResult && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 font-mono text-xs text-slate-200 animate-fadeIn">
+                <div className="p-4 rounded-xl bg-[#0b0b0f] border border-indigo-500/30 font-mono text-xs text-slate-200 animate-fadeIn">
                   <div className="flex items-center gap-2 text-emerald-400 font-bold text-[11px] mb-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Grounded RAG Response Generated:</span>
@@ -632,7 +632,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
 
           {/* DEMO 3: CodeScope Security & Architecture Audit */}
           {activeTab === 'codescope' && (
-            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-brand-500/20 shadow-xl text-left animate-fadeIn">
+            <div className="glass-card p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-white/[0.08] shadow-xl text-left animate-fadeIn">
               <div className="pb-5 border-b border-slate-200 dark:border-white/10">
                 <h3 className="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-brand-400" />
@@ -652,7 +652,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
                     selectedFile === 'backend'
-                      ? 'bg-brand-500 text-white font-bold'
+                      ? 'bg-indigo-600 text-white dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 font-bold'
                       : 'bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300'
                   }`}
                 >
@@ -666,7 +666,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
                     selectedFile === 'frontend'
-                      ? 'bg-brand-500 text-white font-bold'
+                      ? 'bg-indigo-600 text-white dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 font-bold'
                       : 'bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300'
                   }`}
                 >
@@ -680,7 +680,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
                     selectedFile === 'model'
-                      ? 'bg-brand-500 text-white font-bold'
+                      ? 'bg-indigo-600 text-white dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/45 font-bold'
                       : 'bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300'
                   }`}
                 >
@@ -707,7 +707,7 @@ export const EngineeringPlayground: React.FC<{ embedded?: boolean }> = ({ embedd
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-950 border border-white/10 text-slate-300">
+                <div className="p-4 rounded-xl bg-[#0b0b0f] border border-zinc-800 dark:border-white/10 text-slate-300">
                   <span className="text-[11px] text-slate-400 font-bold block mb-2">
                     Security Findings & Static AST Rules:
                   </span>

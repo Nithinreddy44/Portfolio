@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Activity, Code2, Terminal as TerminalIcon, Sparkles } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
-import { Reveal } from './MotionPrimitives';
+import { Reveal, CursorHeading } from './MotionPrimitives';
 import { EngineeringPlayground } from './EngineeringPlayground';
 import { CodeInspector } from './CodeInspector';
 import { Terminal } from './Terminal';
@@ -22,20 +22,20 @@ export const EngineeringStudio: React.FC = () => {
   return (
     <section
       id="playground"
-      className="py-20 lg:py-28 relative overflow-x-clip"
+      className="py-10 lg:py-12 relative overflow-x-clip"
     >
-      <div className="hairline-divider max-w-6xl mx-auto mb-16" aria-hidden="true" />
+      <div className="hairline-divider max-w-6xl mx-auto mb-6" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col items-center text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-mono font-medium mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
+        <Reveal className="flex flex-col items-center text-center mb-7">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 text-xs font-mono font-medium mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-[#d1fe17]" />
             <span>INTERACTIVE ENGINEERING STUDIO</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-slate-900 dark:text-white tracking-[-0.025em]">
+          <CursorHeading as="h2" className="text-3xl sm:text-5xl font-bold font-heading text-zinc-950 dark:text-white tracking-[-0.03em]">
             Explore the <span className="gradient-text">Live Engineering Lab</span>
-          </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
+          </CursorHeading>
+          <p className="mt-3 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-2xl">
             Run interactive ML telemetry heuristics, inspect verified Python/SQL source modules, or query portfolio artifacts directly from the shell.
           </p>
         </Reveal>
@@ -44,7 +44,7 @@ export const EngineeringStudio: React.FC = () => {
         <div
           role="tablist"
           aria-label="Engineering studio workspace views"
-          className="flex flex-wrap items-center justify-center gap-2 mb-10 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-white/[0.03] border border-slate-300/50 dark:border-white/[0.08] w-fit mx-auto"
+          className="flex flex-wrap items-center justify-center gap-2 mb-10 p-1.5 rounded-full bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08] w-fit mx-auto"
         >
           {modes.map((mode) => {
             const Icon = mode.icon;
@@ -59,17 +59,17 @@ export const EngineeringStudio: React.FC = () => {
                   triggerSound('tab');
                   setActiveMode(mode.id);
                 }}
-                className={`relative min-h-[42px] inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+                className={`relative min-h-[42px] inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
                   isActive
-                    ? 'text-white'
-                    : 'text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'text-white dark:text-[#d1fe17]'
+                    : 'text-zinc-700 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="studio-active-tab"
                     transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-500 to-neural-600 shadow-glow-cyan -z-0"
+                    className="absolute inset-0 rounded-full bg-indigo-600 dark:bg-[#d1fe17]/15 dark:border dark:border-[#d1fe17]/45 shadow-glow-indigo dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)] -z-0"
                   />
                 )}
                 <Icon className="w-4 h-4 relative z-10" />

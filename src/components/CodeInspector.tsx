@@ -29,8 +29,8 @@ export const CodeInspector: React.FC<{ embedded?: boolean }> = ({ embedded = fal
   };
 
   const editorShell = (
-    <div className="max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-white/10 shadow-2xl bg-slate-950 text-left">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-white/10 gap-3">
+    <div className="max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-white/10 shadow-2xl bg-[#0b0b0f] text-left">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between px-4 py-3 bg-[#111116] border-b border-white/10 gap-3">
         <div className="flex items-center gap-3 overflow-x-auto pb-1 sm:pb-0">
           <div className="flex items-center gap-1.5 mr-2 flex-shrink-0">
             <span className="w-3 h-3 rounded-full bg-rose-500/80" />
@@ -47,7 +47,7 @@ export const CodeInspector: React.FC<{ embedded?: boolean }> = ({ embedded = fal
                   onClick={() => handleTabClick(snip.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center gap-2 transition-all ${
                     isActive
-                      ? 'bg-brand-500/20 text-brand-300 border border-brand-500/40 shadow-sm'
+                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border-[#d1fe17]/35 shadow-sm'
                       : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
                   }`}
                 >
@@ -79,7 +79,7 @@ export const CodeInspector: React.FC<{ embedded?: boolean }> = ({ embedded = fal
           </button>
         </div>
       </div>
-      <div className="px-5 py-2.5 bg-slate-900/50 border-b border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+      <div className="px-5 py-2.5 bg-[#0e0e13] border-b border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
         <span><strong className="text-slate-300">File:</strong> {activeSnippet.filename}</span>
         <span className="text-slate-400 hidden sm:inline">{activeSnippet.summary}</span>
       </div>
@@ -117,10 +117,10 @@ export const CodeInspector: React.FC<{ embedded?: boolean }> = ({ embedded = fal
         </div>
 
         {/* Code Box Shell */}
-        <div className="max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-white/10 shadow-2xl bg-slate-950 text-left">
+        <div className="max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-300 dark:border-white/10 shadow-2xl bg-[#0b0b0f] text-left">
           
           {/* Top Bar: macOS Dots & Tabs */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-white/10 gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between px-4 py-3 bg-[#111116] border-b border-white/10 gap-3">
             
             {/* Window Controls & Tabs */}
             <div className="flex items-center gap-3 overflow-x-auto pb-1 sm:pb-0">
@@ -139,7 +139,7 @@ export const CodeInspector: React.FC<{ embedded?: boolean }> = ({ embedded = fal
                       onClick={() => handleTabClick(snip.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center gap-2 transition-all ${
                         isActive
-                          ? 'bg-brand-500/20 text-brand-300 border border-brand-500/40 shadow-sm'
+                          ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border-[#d1fe17]/35 shadow-sm'
                           : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
                       }`}
                     >
@@ -179,7 +179,7 @@ export const CodeInspector: React.FC<{ embedded?: boolean }> = ({ embedded = fal
           </div>
 
           {/* Subheader: Description */}
-          <div className="px-5 py-2.5 bg-slate-900/50 border-b border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+          <div className="px-5 py-2.5 bg-[#0e0e13] border-b border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
             <span>
               <strong className="text-slate-300">File:</strong> {activeSnippet.filename}
             </span>

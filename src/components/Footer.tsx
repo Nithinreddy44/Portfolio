@@ -14,22 +14,22 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="py-12 border-t border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-dark-bg transition-colors">
+    <footer className="py-8 border-t border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#09090b] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-white/[0.06]">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-5 pb-5 border-b border-zinc-200 dark:border-white/[0.06]">
 
           {/* Brand */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-500 to-neural-600 flex items-center justify-center font-mono font-bold text-white text-xs shadow-glow-cyan">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 dark:bg-none dark:bg-[#d1fe17]/15 dark:border dark:border-[#d1fe17]/45 flex items-center justify-center font-mono font-bold text-white dark:text-[#d1fe17] text-xs shadow-glow-indigo dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)]">
                 NK
               </div>
-              <span className="font-heading font-extrabold text-lg text-slate-900 dark:text-white tracking-tight">
-                NITHIN <span className="text-brand-400">KUMAR REDDY</span>
+              <span className="font-heading font-bold text-lg text-zinc-950 dark:text-white tracking-tight">
+                KAMIREDDY <span className="text-indigo-600 dark:text-[#d1fe17]">NITHIN KUMAR</span>
               </span>
             </div>
-            <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1.5">
+            <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-1.5">
               Software Engineer · AI Engineer · Full-Stack Developer · Hyderabad, India
             </p>
           </div>
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => triggerSound('click')}
-                className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl bg-slate-200 dark:bg-white/[0.05] border border-slate-300/40 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-brand-400 dark:hover:text-brand-300 hover:border-brand-400/40 transition-all"
+                className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl bg-zinc-200/70 dark:bg-white/[0.05] border border-zinc-300/40 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-[#d1fe17] hover:border-indigo-400/50 dark:hover:border-[#d1fe17]/40 transition-all"
                 aria-label="GitHub Profile"
               >
                 <GithubIcon className="w-4 h-4" />
@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => triggerSound('click')}
-                className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl bg-slate-200 dark:bg-white/[0.05] border border-slate-300/40 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-brand-400 dark:hover:text-brand-300 hover:border-brand-400/40 transition-all"
+                className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl bg-zinc-200/70 dark:bg-white/[0.05] border border-zinc-300/40 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-[#d1fe17] hover:border-indigo-400/50 dark:hover:border-[#d1fe17]/40 transition-all"
                 aria-label="LinkedIn Profile"
               >
                 <LinkedinIcon className="w-4 h-4" />
@@ -66,8 +66,8 @@ export const Footer: React.FC = () => {
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 onClick={() => triggerSound('click')}
-                className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl bg-slate-200 dark:bg-white/[0.05] border border-slate-300/40 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-brand-400 dark:hover:text-brand-300 hover:border-brand-400/40 transition-all"
-                aria-label="Email Nithin Kumar Reddy"
+                className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl bg-zinc-200/70 dark:bg-white/[0.05] border border-zinc-300/40 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-[#d1fe17] hover:border-indigo-400/50 dark:hover:border-[#d1fe17]/40 transition-all"
+                aria-label="Email Kamireddy Nithin Kumar"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -77,7 +77,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl bg-slate-200 dark:bg-white/[0.05] border border-slate-300/40 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-brand-400/40 transition-all ml-1"
+                className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl bg-zinc-200/70 dark:bg-white/[0.05] border border-zinc-300/40 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-[#d1fe17] hover:border-indigo-400/50 dark:hover:border-[#d1fe17]/40 transition-all ml-1"
                 aria-label="Scroll back to top"
               >
                 <ArrowUp className="w-4 h-4" />
@@ -88,9 +88,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Footer Signature & Stack Note */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 font-mono">
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
           <div>
-            Designed &amp; Built by <span className="text-slate-800 dark:text-slate-200 font-semibold">Nithin Kumar Reddy.</span>
+            Designed &amp; Built by <span className="text-zinc-950 dark:text-white font-semibold">Kamireddy Nithin Kumar.</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span>© 2026 · React, TypeScript, Framer Motion &amp; Three.js</span>

@@ -129,7 +129,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                     href={profile.url}
                     download={profile.filename}
                     onClick={() => triggerSound('success')}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-500 to-neural-600 hover:from-brand-400 hover:to-neural-500 text-white shadow-glow-cyan transition-all transform active:scale-95 text-center"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-b from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white dark:from-white dark:to-zinc-200 dark:hover:from-[#d1fe17] dark:hover:to-[#bfe810] dark:text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_8px_20px_-4px_rgba(79,70,229,0.5)] dark:shadow-[inset_0_1px_0_#ffffff,0_8px_22px_-6px_rgba(209,254,23,0.3)] transition-all transform active:scale-95 text-center"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download PDF</span>

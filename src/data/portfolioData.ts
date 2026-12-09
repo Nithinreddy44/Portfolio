@@ -30,7 +30,7 @@ export const RESUME_PROFILES: ResumeProfile[] = [
 ];
 
 export const PERSONAL_INFO = {
-  name: 'Kamireddy Nithin Kumar Reddy',
+  name: 'Kamireddy Nithin Kumar',
   displayName: 'Nithin Kumar',
   role: 'AI Engineer • Full-Stack Developer • Software Engineer',
   tagline: 'Building intelligent software, AI-powered applications, and scalable digital products.',
@@ -49,9 +49,9 @@ export const PERSONAL_INFO = {
   profileImage: '/images/profile.jpg',
   stats: [
     { label: 'GitHub Repositories', value: '25+' },
-    { label: 'Live Deployments', value: '5+' },
+    { label: 'Live Deployments', value: '11' },
     { label: 'Telemetry Rows Analyzed', value: '5,000+' },
-    { label: 'Published Research Papers', value: '4' }
+    { label: 'Published Research Papers', value: '9' }
   ]
 };
 
@@ -201,6 +201,7 @@ export function evaluateStationAvailability(chairs: BarberChair[]): {
       { label: 'Telemetry Rows', value: '5,000', description: 'Sensor records cleaned & evaluated' },
       { label: 'Machines Monitored', value: '25', description: 'Distinct physical manufacturing nodes' }
     ],
+    liveUrl: 'https://infosysdashboard.netlify.app/',
     githubUrl: 'https://github.com/Nithinreddy44/Predictive-Maintenance-and-Process-Intelligence-by-Infosys',
     codeSnippet: {
       filename: 'predictive_maintenance_analysis.py',
@@ -277,6 +278,7 @@ print(f"XGBoost F1-Score: {f1_score(y_test, y_pred):.4f}")`
       { label: 'Detector Modules', value: '5', description: 'Specialized diagnostic engines' },
       { label: 'Languages Supported', value: '6+', description: 'Multi-language token parsing' }
     ],
+    liveUrl: 'https://codescopeais.netlify.app/',
     githubUrl: 'https://github.com/Nithinreddy44/CodeScope',
     codeSnippet: {
       filename: 'engine.py',
@@ -307,91 +309,37 @@ async def run_full_codebase_audit(project_path: str, progress_cb=None):
     }
   },
   {
-    id: 'ragforge-ai',
-    title: 'RAGForge AI – Retrieval-Augmented Generation Application',
-    tagline: 'Enterprise RAG application combining document retrieval, contextual semantic search, and LLM generation.',
-    category: 'ai-ml',
-    featured: true,
-    stars: 10,
-    badge: 'RAG | Python | LLM',
-    problem: 'Standard language model queries lack domain context, proprietary knowledge bases, and produce hallucinations on specialized enterprise data.',
-    solution: 'Built a Retrieval-Augmented Generation application combining document retrieval, contextual information and language-model generation for knowledge-based question answering. Applied embeddings, semantic retrieval, prompt engineering and LLM-based generation to improve contextual response relevance.',
-    architecture: 'Document Ingestion -> Chunking & OpenAI Embeddings -> Vector Store (ChromaDB / Pinecone) -> Top-K Semantic Retrieval -> Prompt Augmentation -> LLM Answer Synthesis.',
-    architectureSteps: [
-      { step: '01', title: 'Document Chunking', desc: 'Ingests PDFs, Markdown, and TXT files with recursive token-aware chunking.' },
-      { step: '02', title: 'Semantic Embeddings', desc: 'Computes high-dimensional vector representations stored in index.' },
-      { step: '03', title: 'Contextual Retrieval', desc: 'Extracts relevant context chunks via cosine similarity scoring.' },
-      { step: '04', title: 'LLM Generation', desc: 'Synthesizes accurate answers backed with direct source citations.' }
-    ],
-    technologies: ['Python', 'RAG', 'LangChain', 'OpenAI API', 'Vector Embeddings', 'ChromaDB', 'FastAPI'],
-    keyFeatures: [
-      'Document retrieval pipeline combining contextual information with language-model generation',
-      'Advanced prompt engineering and semantic retrieval for high response relevance',
-      'Fast query response times with cached vector embeddings',
-      'Modular Python backend with structured REST API endpoints'
-    ],
-    engineeringChallenges: [
-      'Tuning chunk size and overlap to preserve critical semantic context',
-      'Optimizing retrieval latency for large multi-document knowledge stores'
-    ],
-    results: [
-      'High retrieval precision for specialized knowledge-based question answering',
-      'Zero hallucination on domain-specific test evaluation prompts'
-    ],
-    metrics: [
-      { label: 'Retrieval Method', value: 'Cosine Similarity', description: 'Vector distance metric' },
-      { label: 'Context Chunks', value: 'Top-4', description: 'Optimal context injection' }
-    ],
-    githubUrl: 'https://github.com/Nithinreddy44',
-    codeSnippet: {
-      filename: 'ragforge_pipeline.py',
-      language: 'python',
-      code: `from langchain.chains import RetrievalQA
-from langchain.chat_models import ChatOpenAI
-from langchain.embeddings import OpenAIEmbeddings
-from langchain.vectorstores import Chroma
-
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-vector_db = Chroma(persist_directory="./db", embedding_function=embeddings)
-
-qa_chain = RetrievalQA.from_chain_type(
-    llm=ChatOpenAI(model_name="gpt-4o", temperature=0.2),
-    chain_type="stuff",
-    retriever=vector_db.as_retriever(search_kwargs={"k": 4})
-)
-
-def query_knowledge_base(question: str) -> str:
-    response = qa_chain.run(question)
-    return response`
-    }
-  },
-  {
-    id: 'ai-chatbot-web',
-    title: 'AI Chatbot Web Application',
-    tagline: 'Real-time conversational web chatbot supporting dynamic streaming responses and API integration.',
+    id: 'meta-ads-portal',
+    title: 'Meta Lead Center — Ads & Webhook Platform',
+    tagline: 'Real-time Meta Ads lead ingestion engine with webhook orchestration, pipeline tracking, and analytics dashboard.',
     category: 'full-stack',
     featured: true,
-    stars: 7,
-    badge: 'Python | AI | REST API | React',
-    problem: 'Users require real-time interactive conversational assistants with responsive streaming output and persistent message history.',
-    solution: 'Developed and deployed a responsive AI chatbot supporting real-time user interaction through API-based response generation. Integrated frontend and backend/API services to support conversational workflows, dynamic responses and reliable user interaction.',
-    architecture: 'React Frontend -> REST API Gateway -> Python Backend / AI Service -> Dynamic Response Stream -> Client UI.',
-    technologies: ['React', 'Python', 'REST APIs', 'FastAPI', 'JavaScript', 'Tailwind CSS'],
+    stars: 9,
+    badge: 'Next.js | Webhooks | SaaS',
+    problem: 'Marketing and sales teams lose high-intent Meta Ads leads when campaign webhook payloads are delayed or scattered across ad accounts.',
+    solution: 'Built Meta Lead Center with Next.js and TypeScript to capture instant Meta Lead Gen webhook events, validate payloads, track campaign conversions, and unify incoming CRM leads.',
+    architecture: 'Meta Graph Webhooks -> Next.js API Route Handlers -> Payload Verification & Normalization -> Lead Pipeline Store -> Real-Time Dashboard.',
+    architectureSteps: [
+      { step: '01', title: 'Webhook Verification', desc: 'Validates Meta Graph API challenge tokens and incoming webhook signatures in real time.' },
+      { step: '02', title: 'Lead Normalization', desc: 'Extracts campaign, form, and contact fields into strongly typed TypeScript schemas.' },
+      { step: '03', title: 'Pipeline Tracking', desc: 'Organizes captured leads by campaign status, source channel, and follow-up readiness.' },
+      { step: '04', title: 'Analytics Dashboard', desc: 'Presents conversion velocity and real-time ingestion telemetry for sales teams.' }
+    ],
+    technologies: ['Next.js', 'TypeScript', 'React', 'Meta Graph Webhooks', 'Tailwind CSS', 'Vercel'],
     keyFeatures: [
-      'Responsive full-stack AI chatbot with real-time API response generation',
-      'Seamless frontend and backend integration supporting dynamic conversational workflows',
-      'Clean modern UI with message markdown rendering and code syntax highlighting',
-      'Reliable error handling and graceful fallback states'
+      'Real-time Meta Lead Gen webhook ingestion with signature validation',
+      'Clean campaign-to-lead attribution table and live status filtering',
+      'Built in TypeScript with App Router API endpoints and edge Vercel hosting'
     ],
     engineeringChallenges: [
-      'Managing asynchronous message state and optimistic UI updates',
-      'Structuring secure and scalable RESTful API contracts between React and Python'
+      'Ensuring idempotent webhook ingestion so duplicate retries never create duplicate leads',
+      'Designing responsive lead inspection views for fast sales follow-up'
     ],
     results: [
-      'Shipped responsive chatbot with sub-second response streaming',
-      'High user satisfaction with intuitive and modern chat interface'
+      'Deployed live on Vercel with instant lead ingestion and campaign filtering UI'
     ],
-    githubUrl: 'https://github.com/Nithinreddy44'
+    liveUrl: 'https://meta-ads-orcin.vercel.app',
+    githubUrl: 'https://github.com/Nithinreddy44/Meta-ads'
   },
   {
     id: 'ai-agent-for-call',
@@ -426,6 +374,7 @@ def query_knowledge_base(question: str) -> str:
       'Achieved responsive conversational turn-taking interface in Next.js',
       'Fully modular agent architecture ready for VoIP / WebRTC telephony integration'
     ],
+    liveUrl: 'https://ai-agent-for-call.vercel.app',
     githubUrl: 'https://github.com/Nithinreddy44/Ai-agent-for-call'
   },
   {
@@ -454,6 +403,7 @@ def query_knowledge_base(question: str) -> str:
       'Built a production-grade enterprise dashboard interface with zero layout shift',
       'Modular architecture enabling rapid extension with PostgreSQL/Prisma backends'
     ],
+    liveUrl: 'https://hrm-portel-website.vercel.app/',
     githubUrl: 'https://github.com/Nithinreddy44/HRM-Portel'
   },
   {
@@ -713,60 +663,6 @@ export function computeReadinessIndex(profile: AssessmentProfile): number {
     }
   },
   {
-    id: 'vilker-page',
-    title: 'Vilker — 3D Motion Landing Experience',
-    tagline: 'High-performance interactive mobile & web showcase utilizing Three.js and fluid gestures.',
-    category: 'systems',
-    featured: false,
-    stars: 3,
-    badge: 'Motion & 3D Engineering',
-    problem: 'Standard marketing pages suffer from high bounce rates due to static layouts and lack of engaging technical product demonstrations.',
-    solution: 'Created Vilker landing experience utilizing React Native / Expo, Three.js, React Native Skia, and Reanimated 3 to deliver 60fps hardware-accelerated animations and interactive 3D assets.',
-    architecture: 'Three.js / Canvas WebGL Renderer -> Skia 2D Graphics Engine -> Reanimated 3 Gesture Hooks -> Responsive Web/Mobile Shell.',
-    technologies: ['React Native', 'Expo', 'TypeScript', 'Three.js', 'React Native Skia', 'Reanimated 3'],
-    keyFeatures: [
-      'Hardware-accelerated 3D object rendering with cursor/touch interaction',
-      'Skia-powered vector graphics and fluid layout transitions',
-      'Cross-platform codebase running seamlessly on Web, iOS, and Android'
-    ],
-    engineeringChallenges: [
-      'Optimizing WebGL shaders and memory allocations for low-power mobile devices',
-      'Maintaining consistent 60fps frame rates during continuous gesture drags'
-    ],
-    results: [
-      'Delivered ultra-smooth interactive showcase with zero frame drops',
-      'Demonstrated advanced mastery of motion design and 3D web technologies'
-    ],
-    githubUrl: 'https://github.com/Nithinreddy44/vilker-page'
-  },
-  {
-    id: 'industrial-sensor-anomaly',
-    title: 'Industrial Sensor PyTorch Anomaly Detector',
-    tagline: 'Deep learning autoencoder neural network for real-time manufacturing sensor defect detection.',
-    category: 'ai-ml',
-    featured: false,
-    stars: 5,
-    badge: 'Daikibo Factory AI',
-    problem: 'Manufacturing lines generate continuous multi-sensor streams where subtle equipment degradation is obscured by background noise.',
-    solution: 'Developed an unsupervised PyTorch Autoencoder network that learns normal sensor telemetry distributions and flags anomalies based on Mean Squared Error (MSE) reconstruction threshold violations.',
-    architecture: 'Sensor Telemetry -> MinMax Scaler -> PyTorch Encoder (Linear -> ReLU) -> Latent Space (16 dims) -> Decoder -> MSE Loss Reconstruction Thresholding.',
-    technologies: ['PyTorch', 'Python', 'Scikit-Learn', 'NumPy', 'Docker', 'Matplotlib'],
-    keyFeatures: [
-      'Multi-layer Autoencoder architecture with dimensional compression (64 -> 32 -> 16 -> 32 -> 64)',
-      'Automated noise thresholding with Dynamic MSE anomaly scoring',
-      'Dockerized model packaging for edge gateway deployment'
-    ],
-    engineeringChallenges: [
-      'Determining optimal reconstruction loss threshold to avoid false positive alarms',
-      'Handling multi-sensor synchronization across temperature, vibration, and pressure signals'
-    ],
-    results: [
-      'Successfully identified anomalous sensor drift before simulated component failure',
-      'Engineered clean PyTorch training pipeline with cross-validation and checkpoints'
-    ],
-    githubUrl: 'https://github.com/Nithinreddy44'
-  },
-  {
     id: 'expense-tracker',
     title: 'Expense & Cashflow Analytics Suite',
     tagline: 'Full-stack financial tracking application with interactive spending breakdown and budgeting.',
@@ -789,6 +685,7 @@ export function computeReadinessIndex(profile: AssessmentProfile): number {
     results: [
       'Delivered clean, highly functional financial tool with zero external framework overhead'
     ],
+    liveUrl: 'https://expense-tracker-psi-steel.vercel.app',
     githubUrl: 'https://github.com/Nithinreddy44/Expense-tracker'
   }
 ];
@@ -885,9 +782,9 @@ export const EDUCATION: Education = {
   period: '2022 — 2026',
   focus: 'Artificial Intelligence, Machine Learning, RAG Systems, Full-Stack Development & Software Engineering',
   highlights: [
-    'Saveetha School of Engineering, Chennai (2026) — B.E. / B.Tech. Computer Science Engineering • CGPA: 8.5/10',
+    'Saveetha School of Engineering, Chennai (2026) — B.E. / B.Tech. Computer Science Engineering • CGPA: 8.3/10',
     'Narayana Junior College (2022) — Intermediate (MPC) • 89.3%',
-    'Published 4 research papers focused on classification accuracy and machine learning model performance.',
+    'Published 9 research papers focused on classification accuracy and machine learning model performance.',
     'Received Best Performance Award for technical project work involving AI, IoT, robotics, and intelligent systems.',
     'Selected for Infosys Springboard Virtual Internship 7.0 – Batch 1.'
   ]
@@ -952,15 +849,22 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'tools',
-    name: 'Tools',
+    name: 'Tools & DevOps Ecosystem',
     icon: 'Cpu',
-    description: 'Daily software engineering workflow, API debugging, design prototyping, and VCS.',
+    description: 'Daily engineering toolchain for version control, edge deployments, auth, ORMs, API debugging, and browser automation.',
     skills: [
       { name: 'Git', category: 'Version Control', proficiency: 'Production', context: 'Feature branching, clean commit hygiene, rebasing & release tagging', tags: ['VCS'] },
       { name: 'GitHub', category: 'Collaboration', proficiency: 'Production', context: '25+ repositories, pull requests, issue tracking & CI automation', tags: ['Open Source'] },
+      { name: 'VS Code', category: 'IDE', proficiency: 'Production', context: 'TypeScript diagnostics, Python debugging, linting & productivity workflows', tags: ['Dev Environment'] },
       { name: 'Postman', category: 'API Testing', proficiency: 'Production', context: 'Endpoint collections, payload schema verification & automated API checks', tags: ['Debugging'] },
       { name: 'Figma', category: 'UI/UX Design', proficiency: 'Advanced', context: 'Interactive wireframes, component tokens & responsive design handoff', tags: ['Prototyping'] },
-      { name: 'VS Code', category: 'IDE', proficiency: 'Production', context: 'TypeScript diagnostics, Python debugging, linting & productivity workflows', tags: ['Dev Environment'] }
+      { name: 'Vite', category: 'Build Tooling', proficiency: 'Production', context: 'High-speed HMR, optimized Rollup bundling & SPA edge builds (SpeakSkool, Portfolio)', tags: ['Frontend Tooling'] },
+      { name: 'Cloudflare Workers', category: 'Edge Runtime', proficiency: 'Production', context: 'Serverless edge API routing and Auto Apply backend orchestration (AutoHirU)', tags: ['Edge', 'Serverless'] },
+      { name: 'Render', category: 'Cloud Hosting', proficiency: 'Production', context: 'Managed Python & Node.js service hosting, logs & environment pipelines (AutoHirU)', tags: ['Deployment'] },
+      { name: 'Clerk Auth', category: 'Authentication', proficiency: 'Production', context: 'Multi-portal identity, session security & RBAC access guards (AutoHirU)', tags: ['Security', 'Auth'] },
+      { name: 'Prisma ORM', category: 'Database Tooling', proficiency: 'Advanced', context: 'Type-safe schema migrations & PostgreSQL query generation (Speaking Gym)', tags: ['ORM', 'PostgreSQL'] },
+      { name: 'Chrome Extensions API', category: 'Browser Automation', proficiency: 'Production', context: 'Manifest DOM automation scripts for single-click application autofill (AutoHirU)', tags: ['Browser API'] },
+      { name: 'Linux & CLI', category: 'Systems', proficiency: 'Production', context: 'Unix shell scripting, process monitoring, SSH deployments & build pipelines', tags: ['Shell', 'DevOps'] }
     ]
   }
 ];
@@ -976,18 +880,6 @@ export const CERTIFICATIONS: Certification[] = [
     description: 'Completed enterprise AI simulation covering machine learning data preparation, telemetry anomaly diagnosis, and strategic model synthesis.',
     skills: ['Data Analytics', 'Machine Learning', 'Data Preprocessing', 'Statistical Modeling', 'Tableau'],
     driveUrl: 'https://drive.google.com/file/d/168c0cjdxsLC2ZREW4CA_coDYVKbDJb5C/view?usp=sharing',
-    featured: true
-  },
-  {
-    id: 'professional-cert',
-    title: 'Professional Engineering & Technical Certification',
-    issuer: 'Professional Certification Authority',
-    issueDate: '2024',
-    category: 'Professional Track',
-    badge: 'Professional Credential',
-    description: 'Verified professional engineering credential validating technical domain proficiency, core software engineering principles, and applied solutions.',
-    skills: ['Software Engineering', 'System Architecture', 'Technical Computing', 'Problem Solving'],
-    driveUrl: 'https://drive.google.com/file/d/1vQyY40sU9nHFOmbqNZ9YxE-FikxuHuAs/view?usp=sharing',
     featured: true
   },
   {
