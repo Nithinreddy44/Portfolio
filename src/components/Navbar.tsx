@@ -31,6 +31,7 @@ export const Navbar: React.FC = () => {
     { href: '#skills', label: 'Skills' },
     { href: '#experience', label: 'Experience' },
     { href: '#playground', label: 'Lab' },
+    { href: '#certifications', label: 'Certifications' },
     { href: '#contact', label: 'Contact' },
   ];
 
@@ -58,7 +59,7 @@ export const Navbar: React.FC = () => {
         if (el && el.offsetTop <= scrollPos) {
           const id = sections[i];
           if (id === 'code-suite' || id === 'terminal') setActiveSection('playground');
-          else if (id === 'certifications' || id === 'github') setActiveSection('experience');
+          else if (id === 'certifications' || id === 'github') setActiveSection('certifications');
           else setActiveSection(id);
           break;
         }
@@ -143,7 +144,7 @@ export const Navbar: React.FC = () => {
                   handleNavClick(link.href);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 ${
+                className={`relative px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 whitespace-nowrap ${
                   isActive
                     ? 'text-slate-900 dark:text-white font-semibold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'

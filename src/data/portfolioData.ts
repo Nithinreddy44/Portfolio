@@ -49,9 +49,9 @@ export const PERSONAL_INFO = {
   profileImage: '/images/profile.jpg',
   stats: [
     { label: 'GitHub Repositories', value: '25+' },
-    { label: 'Verified Internships & Sim.', value: '6+' },
+    { label: 'Live Deployments', value: '5+' },
     { label: 'Telemetry Rows Analyzed', value: '5,000+' },
-    { label: 'Industrial Models Trained', value: '3+' }
+    { label: 'Published Research Papers', value: '4' }
   ]
 };
 
@@ -875,91 +875,6 @@ export const EXPERIENCES: Experience[] = [
       'Built modular user interface components adhering to clean architecture standards.'
     ],
     verifiedOutcome: 'Implemented scalable API modules and automated testing workflows.'
-  },
-  {
-    id: 'vectra',
-    role: 'Software Engineer Intern',
-    company: 'Vectra Technosoft',
-    companyType: 'Software Development & IT Services',
-    period: '2023 — 2024',
-    badge: 'Backend & APIs',
-    badgeType: 'internship',
-    description: 'Contributed to software engineering workflows, backend API integration, and database query optimization.',
-    technologies: ['Java', 'SQL', 'JavaScript', 'HTML/CSS', 'Git', 'Linux'],
-    contributions: [
-      'Assisted in designing relational database schemas and writing optimized SQL queries for high-volume transactions.',
-      'Developed and tested backend REST API endpoints for web application services.',
-      'Participated in code reviews, bug fixes, and version control management using Git.'
-    ],
-    verifiedOutcome: 'Optimized query execution times and contributed to robust backend services.'
-  },
-  {
-    id: 'cavin',
-    role: 'Web Development & Software Engineering Intern',
-    company: 'Cavin Infotech',
-    companyType: 'Web & Digital Engineering',
-    period: '2023',
-    badge: 'Web Systems',
-    badgeType: 'internship',
-    description: 'Engineered responsive web client architectures, component libraries, and frontend interactivity.',
-    technologies: ['JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'UI/UX Design'],
-    contributions: [
-      'Developed cross-browser responsive web pages ensuring mobile-first compatibility.',
-      'Implemented dynamic client-side scripting and form validation routines.',
-      'Optimized asset loading times and UI component performance.'
-    ],
-    verifiedOutcome: 'Shipped clean, responsive web layouts with zero visual regressions.'
-  },
-  {
-    id: 'infosys',
-    role: 'Spring Boot & Java Developer Intern',
-    company: 'Infosys',
-    companyType: 'Enterprise IT & Global Tech',
-    period: 'Certified Internship Program',
-    badge: 'Certified Track',
-    badgeType: 'certified',
-    description: 'Architected enterprise Java Spring Boot microservices, REST APIs, database schemas, and AI application integration during the certified Infosys program.',
-    technologies: ['Java', 'Spring Boot', 'REST APIs', 'MySQL', 'Python', 'Predictive Analytics'],
-    contributions: [
-      'Built enterprise Spring Boot microservices with Spring Data JPA and MySQL integration.',
-      'Engineered the "Predictive Maintenance & Process Intelligence" telemetry project with 5,000 sensor records.',
-      'Implemented robust exception handling, logging filters, and secure API contracts.'
-    ],
-    verifiedOutcome: 'Completed certified Java Spring Boot development track with distinction.'
-  },
-  {
-    id: 'tata-simulation',
-    role: 'GenAI Powered Analytics Simulation',
-    company: 'TATA / Forage',
-    companyType: 'AI Simulation',
-    period: 'Completed Simulation',
-    badge: 'GenAI Simulation',
-    badgeType: 'simulation',
-    description: 'Designed Generative AI workflows, prompt optimization strategies, automated insight generation, and executive AI summaries.',
-    technologies: ['Generative AI', 'Prompt Engineering', 'Python', 'Pandas', 'Data Synthesis'],
-    contributions: [
-      'Synthesized complex enterprise business datasets into automated natural language executive briefings.',
-      'Engineered multi-turn prompt chains ensuring deterministic analysis outputs without hallucinations.',
-      'Evaluated predictive trends and presented AI-driven strategic recommendations.'
-    ],
-    verifiedOutcome: 'Awarded TATA GenAI Analytics credentials for data synthesis.'
-  },
-  {
-    id: 'deloitte-simulation',
-    role: 'AI & Data Analytics Simulation',
-    company: 'Deloitte / Forage',
-    companyType: 'Data Science Simulation',
-    period: 'Completed Simulation',
-    badge: 'Data Simulation',
-    badgeType: 'simulation',
-    description: 'Analyzed enterprise big data, built data pre-processing pipelines, evaluated statistical models, and generated strategic AI recommendations.',
-    technologies: ['Data Analytics', 'Machine Learning', 'Statistical Modeling', 'Tableau', 'SQL'],
-    contributions: [
-      'Cleaned and transformed heterogeneous enterprise datasets for machine learning modeling.',
-      'Performed exploratory data analysis (EDA) identifying critical business conversion drivers.',
-      'Formulated actionable data-driven strategies for executive stakeholder presentations.'
-    ],
-    verifiedOutcome: 'Completed Deloitte Data & AI Analytics program.'
   }
 ];
 
