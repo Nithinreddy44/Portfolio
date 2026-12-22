@@ -15,7 +15,7 @@ export const ScrollProgress: React.FC = () => {
       aria-hidden="true"
     >
       <motion.div
-        className="h-full bg-indigo-600 dark:bg-indigo-400 origin-left"
+        className="h-full bg-gradient-to-r from-indigo-600 to-sky-500 dark:from-[#d1fe17] dark:to-[#e2ff66] origin-left"
         style={{ scaleX }}
       />
     </div>

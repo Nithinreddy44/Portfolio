@@ -12,8 +12,8 @@
     --text-secondary: #a1a1aa;
     --text-muted: #71717a;
     --border-color: rgba(255, 255, 255, 0.08);
-    --border-glow: rgba(99, 102, 241, 0.42);
-    --accent-primary: #6366f1;
+    --border-glow: rgba(209, 254, 23, 0.38);
+    --accent-volt: #d1fe17;
   }
 
   html.light {
@@ -110,7 +110,7 @@ html.light ::-webkit-scrollbar-thumb {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.65);
+  background: rgba(209, 254, 23, 0.65);
 }
 
 /* Higgsfield Studio Minimalist Glass & Matte Bento Surfaces */
@@ -155,12 +155,12 @@ html.light .glass-card {
 }
 
 .glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.45);
+  border-color: rgba(209, 254, 23, 0.36);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
     inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 24px 48px -18px rgba(99, 102, 241, 0.22),
-    0 12px 24px -8px rgba(0, 0, 0, 0.7);
+    0 28px 58px -18px rgba(209, 254, 23, 0.16),
+    0 12px 24px -8px rgba(0, 0, 0, 0.75);
 }
 
 html.light .glass-card:hover {
@@ -199,8 +199,8 @@ html.light .glass-card:hover {
   transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   background: radial-gradient(
     220px circle at var(--hx, 50%) var(--hy, 50%),
-    rgba(99, 102, 241, 0.22),
-    rgba(99, 102, 241, 0.08) 48%,
+    rgba(209, 254, 23, 0.32),
+    rgba(209, 254, 23, 0.1) 48%,
     transparent 76%
   );
 }
@@ -208,8 +208,8 @@ html.light .glass-card:hover {
 html.light .heading-cursor-aura {
   background: radial-gradient(
     220px circle at var(--hx, 50%) var(--hy, 50%),
-    rgba(79, 70, 229, 0.18),
-    rgba(79, 70, 229, 0.06) 50%,
+    rgba(79, 70, 229, 0.24),
+    rgba(56, 189, 248, 0.14) 50%,
     transparent 78%
   );
 }
@@ -235,7 +235,7 @@ html.light .heading-cursor-aura {
   transition: opacity 0.3s ease;
   background: radial-gradient(
     380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(99, 102, 241, 0.08),
+    rgba(209, 254, 23, 0.08),
     rgba(255, 255, 255, 0.02) 45%,
     transparent 75%
   );
@@ -261,9 +261,9 @@ html.light .spotlight-surface::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
-/* Unified Single Accent Typography */
+/* Minimalist Higgsfield Accent & High-Contrast Typography */
 .gradient-text {
-  background: linear-gradient(110deg, #ffffff 0%, #a5b4fc 55%, #6366f1 100%);
+  background: linear-gradient(110deg, #fafafa 0%, #d1fe17 55%, #e2ff66 100%);
   background-size: 180% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -271,7 +271,7 @@ html.light .spotlight-surface::before {
 }
 
 html.light .gradient-text {
-  background: linear-gradient(110deg, #09090b 0%, #4f46e5 70%);
+  background: linear-gradient(110deg, #0f172a 0%, #4f46e5 55%, #0284c7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -357,7 +357,7 @@ html.light .hairline-divider {
 
 /* Accessible Focus Indicators */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid #d1fe17;
   outline-offset: 2px;
 }
 
