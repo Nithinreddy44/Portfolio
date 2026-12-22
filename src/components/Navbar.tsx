@@ -1,38 +1,22 @@
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
-import { useSound } from '../context/SoundContext';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import {
-  Sun,
-  Moon,
-  Menu,
-  X,
-  Download,
-  Code2,
-  ExternalLink,
-  Bot,
-} from 'lucide-react';
-import { ResumeButtonDropdown } from './ResumeButtonDropdown';
-
-const ResumeModal = lazy(() => import('./ResumeModal').then((m) => ({ default: m.ResumeModal })));
+import { Sun, Moon, Menu, X, Download } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
-  const { triggerSound } = useSound();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
   const navLinks = [
     { href: '#hero', label: 'Home' },
     { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Skills' },
     { href: '#projects', label: 'Projects' },
+    { href: '#skills', label: 'Skills' },
     { href: '#experience', label: 'Experience' },
-    { href: '#education', label: 'Education' },
-    { href: '#certifications', label: 'Certifications' },
+    { href: '#certification', label: 'Certification' },
     { href: '#contact', label: 'Contact' },
   ];
 
@@ -43,11 +27,10 @@ export const Navbar: React.FC = () => {
       const sections = [
         'hero',
         'about',
-        'skills',
         'projects',
+        'skills',
         'experience',
-        'education',
-        'certifications',
+        'certification',
         'contact',
       ];
       const scrollPos = window.scrollY + 150;
@@ -77,7 +60,6 @@ export const Navbar: React.FC = () => {
   }, [mobileMenuOpen]);
 
   const handleNavClick = (href: string) => {
-    triggerSound('tab');
     setMobileMenuOpen(false);
     const target = document.querySelector(href);
     if (target) {
@@ -89,7 +71,7 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'glass-panel py-3 border-b border-zinc-200/40 dark:border-white/[0.07]'
+          ? 'glass-panel py-3 border-b border-zinc-200/60 dark:border-white/[0.08]'
           : 'bg-transparent py-4 sm:py-5'
       }`}
     >
@@ -97,8 +79,8 @@ export const Navbar: React.FC = () => {
         Skip to main content
       </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        {/* Higgsfield Brand Emblem */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        {/* Brand Logo */}
         <a
           href="#hero"
           onClick={(e) => {
@@ -106,25 +88,20 @@ export const Navbar: React.FC = () => {
             handleNavClick('#hero');
           }}
           className="flex items-center gap-2.5 group shrink-0"
-          aria-label="Kamireddy Nithin Kumar Portfolio Home"
+          aria-label="Kamireddy Nithin Kumar Home"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 dark:bg-none dark:bg-[#d1fe17]/15 dark:border dark:border-[#d1fe17]/45 text-white dark:text-[#d1fe17] flex items-center justify-center font-mono font-bold text-xs tracking-wider shadow-glow-indigo dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)] transition-transform duration-300 group-hover:scale-105">
+          <div className="w-8 h-8 rounded-lg bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center font-mono font-bold text-xs tracking-wider transition-transform duration-200 group-hover:scale-105">
             NK
           </div>
-          <div className="flex flex-col text-left">
-            <span className="font-heading font-bold tracking-tight text-zinc-950 dark:text-white text-sm sm:text-base flex items-center gap-1.5">
-              <span>NITHIN REDDY</span>
-            </span>
-            <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.2em] hidden sm:inline">
-              SWE · Full-Stack · AI
-            </span>
-          </div>
+          <span className="font-heading font-bold tracking-tight text-zinc-950 dark:text-white text-sm sm:text-base">
+            Nithin Kumar
+          </span>
         </a>
 
-        {/* Desktop Monochrome Pill Bar */}
+        {/* Desktop Pill Nav */}
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-zinc-200/60 dark:bg-white/[0.03] border border-zinc-300/60 dark:border-white/[0.08] backdrop-blur-xl"
+          className="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-zinc-200/65 dark:bg-white/[0.04] border border-zinc-300/60 dark:border-white/[0.08] backdrop-blur-xl"
         >
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
@@ -137,9 +114,9 @@ export const Navbar: React.FC = () => {
                   handleNavClick(link.href);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 whitespace-nowrap ${
+                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 whitespace-nowrap ${
                   isActive
-                    ? 'text-white dark:text-[#d1fe17] font-semibold'
+                    ? 'text-white font-semibold'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
@@ -147,7 +124,7 @@ export const Navbar: React.FC = () => {
                   <motion.span
                     layoutId="navbar-active-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-indigo-600 dark:bg-[#d1fe17]/15 dark:border dark:border-[#d1fe17]/45 shadow-glow-indigo dark:shadow-[inset_0_1px_0_rgba(209,254,23,0.25)] -z-10"
+                    className="absolute inset-0 rounded-full bg-indigo-600 dark:bg-indigo-500 -z-10"
                   />
                 )}
                 <span className="relative z-10">{link.label}</span>
@@ -157,31 +134,29 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => {
-              triggerSound('click');
-              toggleTheme();
-            }}
-            className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-zinc-200/60 dark:bg-white/[0.04] border border-zinc-300/60 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-[#d1fe17] transition-colors"
+            onClick={toggleTheme}
+            className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-zinc-200/65 dark:bg-white/[0.05] border border-zinc-300/60 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          <ResumeButtonDropdown
-            variant="nav"
-            onOpenModal={() => setIsResumeModalOpen(true)}
-          />
+          <a
+            href={PERSONAL_INFO.resumeUrl}
+            download="Kamireddy_Nithin_Kumar_Resume.pdf"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Resume</span>
+          </a>
 
           <button
             type="button"
-            onClick={() => {
-              triggerSound('click');
-              setMobileMenuOpen((prev) => !prev);
-            }}
-            className="lg:hidden min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-zinc-200/60 dark:bg-white/[0.04] border border-zinc-300/60 dark:border-white/[0.08] text-zinc-800 dark:text-zinc-200"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-zinc-200/65 dark:bg-white/[0.05] border border-zinc-300/60 dark:border-white/[0.08] text-zinc-800 dark:text-zinc-200"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
@@ -200,19 +175,19 @@ export const Navbar: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="lg:hidden fixed inset-0 top-[68px] bg-black/70 backdrop-blur-sm z-30"
+              className="lg:hidden fixed inset-0 top-[68px] bg-black/60 backdrop-blur-sm z-30"
               aria-hidden="true"
             />
             <motion.nav
               id="mobile-nav-drawer"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden relative z-40 glass-panel border-b border-zinc-200/40 dark:border-white/10 mt-3 mx-3 rounded-2xl px-4 py-5 shadow-2xl max-h-[82dvh] overflow-y-auto"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="lg:hidden relative z-40 glass-panel border border-zinc-200/60 dark:border-white/10 mt-3 mx-3 rounded-2xl px-4 py-4 shadow-xl"
             >
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1">
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.href.substring(1);
                   return (
@@ -223,94 +198,31 @@ export const Navbar: React.FC = () => {
                         e.preventDefault();
                         handleNavClick(link.href);
                       }}
-                      className={`min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition-colors ${
+                      className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium flex items-center justify-between transition-colors ${
                         isActive
-                          ? 'bg-indigo-600 text-white dark:bg-[#d1fe17]/15 dark:text-[#d1fe17] dark:border dark:border-[#d1fe17]/40 font-semibold'
+                          ? 'bg-indigo-600 text-white font-semibold'
                           : 'text-zinc-700 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/5'
                       }`}
                     >
                       <span>{link.label}</span>
-                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-current" />}
                     </a>
                   );
                 })}
 
-                <div className="pt-4 mt-2 border-t border-zinc-200 dark:border-white/10 flex flex-col gap-2.5">
-                  <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 px-1 uppercase tracking-wider text-left">
-                    Download Targeted Resume:
-                  </div>
-
-                  <a
-                    href="/resume-ai-engineer.pdf"
-                    download="Nithin_Kumar_AI_Engineer_Resume.pdf"
-                    onClick={() => {
-                      triggerSound('success');
-                      setMobileMenuOpen(false);
-                    }}
-                    className="min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 text-left text-xs text-zinc-800 dark:text-white"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:bg-[#d1fe17]/15 dark:text-[#d1fe17]">
-                        <Bot className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold">AI Engineer Resume</div>
-                        <div className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
-                          GenAI · RAG · Python
-                        </div>
-                      </div>
-                    </div>
-                    <Download className="w-4 h-4 text-zinc-400" />
-                  </a>
-
-                  <a
-                    href="/resume-software-engineer.pdf"
-                    download="Nithin_Kumar_Software_Engineer_Resume.pdf"
-                    onClick={() => {
-                      triggerSound('success');
-                      setMobileMenuOpen(false);
-                    }}
-                    className="min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 text-left text-xs text-zinc-800 dark:text-white"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 rounded-lg bg-zinc-200 dark:bg-white/10 text-zinc-800 dark:text-white">
-                        <Code2 className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold">Software Engineer Resume</div>
-                        <div className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
-                          React · Next.js · Java · SQL
-                        </div>
-                      </div>
-                    </div>
-                    <Download className="w-4 h-4 text-zinc-400" />
-                  </a>
-
-                  <a
-                    href={PERSONAL_INFO.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] flex items-center justify-center gap-2 w-full py-2.5 mt-1 rounded-xl text-xs font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-200/50 dark:bg-white/[0.04] border border-zinc-300/40 dark:border-white/[0.08]"
-                  >
-                    <Code2 className="w-3.5 h-3.5" />
-                    <span>GitHub Profile (@Nithinreddy44)</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
+                <a
+                  href={PERSONAL_INFO.resumeUrl}
+                  download="Kamireddy_Nithin_Kumar_Resume.pdf"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mt-2 min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download Resume</span>
+                </a>
               </div>
             </motion.nav>
           </>
         )}
       </AnimatePresence>
-
-      {isResumeModalOpen && (
-        <Suspense fallback={null}>
-          <ResumeModal
-            isOpen={isResumeModalOpen}
-            onClose={() => setIsResumeModalOpen(false)}
-          />
-        </Suspense>
-      )}
     </header>
   );
 };
