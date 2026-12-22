@@ -86,7 +86,20 @@ export const Hero3D: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [isPaused]);
 
-  // Illuminated Three.js 3D Crystal Core & Orbital Satellites
+  // Refs to update Three.js palette cleanly without rebuilding WebGL context
+  const themeRefs = useRef<{
+    keyLight?: THREE.DirectionalLight;
+    fillLight?: THREE.PointLight;
+    rimLight?: THREE.PointLight;
+    coreMat?: THREE.MeshStandardMaterial;
+    cageMat?: THREE.MeshBasicMaterial;
+    ring1Mat?: THREE.MeshStandardMaterial;
+    ring2Mat?: THREE.MeshStandardMaterial;
+    satMat1?: THREE.MeshBasicMaterial;
+    satMat2?: THREE.MeshBasicMaterial;
+  }>({});
+
+  // Illuminated Three.js 3D Crystal Core & Orbital Satellites (lazy lifecycle + IntersectionObserver pause)
   useEffect(() => {
     if (!hasWebGL) return;
     const container = mountRef.current;
@@ -117,19 +130,21 @@ export const Hero3D: React.FC = () => {
       return;
     }
 
+    const darkNow = document.documentElement.classList.contains('dark');
+
     // Studio 3-Point Lighting for genuine 3D metallic facet shading
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.15);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(isDark ? 0xd1fe17 : 0x38bdf8, 2.8);
+    const keyLight = new THREE.DirectionalLight(darkNow ? 0xd1fe17 : 0x38bdf8, 2.8);
     keyLight.position.set(4, 5, 5);
     scene.add(keyLight);
 
-    const fillLight = new THREE.PointLight(isDark ? 0xe2ff66 : 0x818cf8, 3.2, 20);
+    const fillLight = new THREE.PointLight(darkNow ? 0xe2ff66 : 0x818cf8, 3.2, 20);
     fillLight.position.set(-4, -3, 3);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(isDark ? 0xa3e635 : 0xa855f7, 2.4, 18);
+    const rimLight = new THREE.PointLight(darkNow ? 0xa3e635 : 0xa855f7, 2.4, 18);
     rimLight.position.set(3, -4, -3);
     scene.add(rimLight);
 
@@ -139,8 +154,8 @@ export const Hero3D: React.FC = () => {
     // 1. Sculpted 3D Faceted Neural Core
     const coreGeom = new THREE.IcosahedronGeometry(1.06, 0);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0x27272a : 0x4f46e5,
-      emissive: isDark ? 0x2f3b0b : 0x2e2a7a,
+      color: darkNow ? 0x27272a : 0x4f46e5,
+      emissive: darkNow ? 0x2f3b0b : 0x2e2a7a,
       emissiveIntensity: 0.72,
       roughness: 0.24,
       metalness: 0.75,
@@ -152,7 +167,7 @@ export const Hero3D: React.FC = () => {
     // 2. Crisp Wireframe Cage around Core
     const cageGeom = new THREE.IcosahedronGeometry(1.26, 0);
     const cageMat = new THREE.MeshBasicMaterial({
-      color: isDark ? 0xd1fe17 : 0x38bdf8,
+      color: darkNow ? 0xd1fe17 : 0x38bdf8,
       wireframe: true,
       transparent: true,
       opacity: 0.55,
@@ -163,8 +178,8 @@ export const Hero3D: React.FC = () => {
     // 3. Tilted 3D Orbital Rings
     const ring1Geom = new THREE.TorusGeometry(1.78, 0.025, 16, 80);
     const ring1Mat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0xd1fe17 : 0x38bdf8,
-      emissive: isDark ? 0xa5ce05 : 0x0ea5e9,
+      color: darkNow ? 0xd1fe17 : 0x38bdf8,
+      emissive: darkNow ? 0xa5ce05 : 0x0ea5e9,
       emissiveIntensity: 0.45,
       metalness: 0.85,
       roughness: 0.2,
@@ -176,8 +191,8 @@ export const Hero3D: React.FC = () => {
 
     const ring2Geom = new THREE.TorusGeometry(2.08, 0.018, 16, 80);
     const ring2Mat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0xd4d4d8 : 0xa855f7,
-      emissive: isDark ? 0x3f3f46 : 0x7e22ce,
+      color: darkNow ? 0xd4d4d8 : 0xa855f7,
+      emissive: darkNow ? 0x3f3f46 : 0x7e22ce,
       emissiveIntensity: 0.35,
       metalness: 0.8,
       roughness: 0.25,
@@ -189,16 +204,21 @@ export const Hero3D: React.FC = () => {
 
     // 4. Orbiting 3D Node Satellites
     const satGeom = new THREE.SphereGeometry(0.085, 16, 16);
-    const satMat1 = new THREE.MeshBasicMaterial({ color: isDark ? 0xd1fe17 : 0x38bdf8 });
-    const satMat2 = new THREE.MeshBasicMaterial({ color: isDark ? 0xfafafa : 0xa5b4fc });
+    const satMat1 = new THREE.MeshBasicMaterial({ color: darkNow ? 0xd1fe17 : 0x38bdf8 });
+    const satMat2 = new THREE.MeshBasicMaterial({ color: darkNow ? 0xfafafa : 0xa5b4fc });
     const sat1 = new THREE.Mesh(satGeom, satMat1);
     const sat2 = new THREE.Mesh(satGeom, satMat2);
     group.add(sat1, sat2);
+
+    themeRefs.current = { keyLight, fillLight, rimLight, coreMat, cageMat, ring1Mat, ring2Mat, satMat1, satMat2 };
 
     let mouseX = 0;
     let mouseY = 0;
     let targetX = 0;
     let targetY = 0;
+    let isVisible = true;
+    let animId: number | null = null;
+    const clock = new THREE.Clock();
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();
@@ -223,10 +243,11 @@ export const Hero3D: React.FC = () => {
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
-    let animId: number;
-    const clock = new THREE.Clock();
-
     const animate = () => {
+      if (!isVisible || document.hidden) {
+        animId = null;
+        return;
+      }
       animId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
       mouseX += (targetX - mouseX) * 0.05;
@@ -245,24 +266,72 @@ export const Hero3D: React.FC = () => {
 
       renderer.render(scene, camera);
     };
+
+    const startIfReady = () => {
+      if (isVisible && !document.hidden && animId === null) {
+        clock.start();
+        animate();
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) startIfReady();
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(container);
+
+    const onVisibility = () => {
+      if (!document.hidden) startIfReady();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     animate();
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId !== null) cancelAnimationFrame(animId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      intersectionObserver.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       resizeObserver.disconnect();
       if (renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
-      renderer.dispose();
       coreGeom.dispose();
+      coreMat.dispose();
       cageGeom.dispose();
+      cageMat.dispose();
       ring1Geom.dispose();
+      ring1Mat.dispose();
       ring2Geom.dispose();
+      ring2Mat.dispose();
       satGeom.dispose();
+      satMat1.dispose();
+      satMat2.dispose();
+      renderer.dispose();
+      themeRefs.current = {};
     };
-  }, [hasWebGL, isDark]);
+  }, [hasWebGL]);
+
+  // Sync light & material colors cleanly in-place when switching Dark/Light themes
+  useEffect(() => {
+    const r = themeRefs.current;
+    r.keyLight?.color.setHex(isDark ? 0xd1fe17 : 0x38bdf8);
+    r.fillLight?.color.setHex(isDark ? 0xe2ff66 : 0x818cf8);
+    r.rimLight?.color.setHex(isDark ? 0xa3e635 : 0xa855f7);
+    r.coreMat?.color.setHex(isDark ? 0x27272a : 0x4f46e5);
+    r.coreMat?.emissive.setHex(isDark ? 0x2f3b0b : 0x2e2a7a);
+    r.cageMat?.color.setHex(isDark ? 0xd1fe17 : 0x38bdf8);
+    r.ring1Mat?.color.setHex(isDark ? 0xd1fe17 : 0x38bdf8);
+    r.ring1Mat?.emissive.setHex(isDark ? 0xa5ce05 : 0x0ea5e9);
+    r.ring2Mat?.color.setHex(isDark ? 0xd4d4d8 : 0xa855f7);
+    r.ring2Mat?.emissive.setHex(isDark ? 0x3f3f46 : 0x7e22ce);
+    r.satMat1?.color.setHex(isDark ? 0xd1fe17 : 0x38bdf8);
+    r.satMat2?.color.setHex(isDark ? 0xfafafa : 0xa5b4fc);
+  }, [isDark]);
 
   const handleStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!stageRef.current) return;

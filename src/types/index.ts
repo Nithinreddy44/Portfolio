@@ -7,6 +7,7 @@ export interface Project {
   stars?: number;
   problem: string;
   solution: string;
+  contribution?: string;
   architecture: string;
   architectureSteps?: {
     step: string;

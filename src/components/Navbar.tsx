@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import { useSound } from '../context/SoundContext';
@@ -14,7 +14,8 @@ import {
   Bot,
 } from 'lucide-react';
 import { ResumeButtonDropdown } from './ResumeButtonDropdown';
-import { ResumeModal } from './ResumeModal';
+
+const ResumeModal = lazy(() => import('./ResumeModal').then((m) => ({ default: m.ResumeModal })));
 
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -27,9 +28,10 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { href: '#hero', label: 'Home' },
     { href: '#about', label: 'About' },
-    { href: '#projects', label: 'Projects' },
     { href: '#skills', label: 'Skills' },
+    { href: '#projects', label: 'Projects' },
     { href: '#experience', label: 'Experience' },
+    { href: '#education', label: 'Education' },
     { href: '#certifications', label: 'Certifications' },
     { href: '#contact', label: 'Contact' },
   ];
@@ -41,9 +43,10 @@ export const Navbar: React.FC = () => {
       const sections = [
         'hero',
         'about',
-        'projects',
         'skills',
+        'projects',
         'experience',
+        'education',
         'certifications',
         'contact',
       ];
@@ -110,10 +113,10 @@ export const Navbar: React.FC = () => {
           </div>
           <div className="flex flex-col text-left">
             <span className="font-heading font-bold tracking-tight text-zinc-950 dark:text-white text-sm sm:text-base flex items-center gap-1.5">
-              <span>NITHIN KUMAR</span>
+              <span>NITHIN REDDY</span>
             </span>
             <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.2em] hidden sm:inline">
-              AI · Software
+              SWE · Full-Stack · AI
             </span>
           </div>
         </a>
@@ -300,10 +303,14 @@ export const Navbar: React.FC = () => {
         )}
       </AnimatePresence>
 
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-      />
+      {isResumeModalOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal
+            isOpen={isResumeModalOpen}
+            onClose={() => setIsResumeModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </header>
   );
 };

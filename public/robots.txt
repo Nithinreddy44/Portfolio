@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfilonew.vercel.app/sitemap.xml
+Sitemap: https://portfolio-nine-beta-kmlq8sxv8o.vercel.app/sitemap.xml

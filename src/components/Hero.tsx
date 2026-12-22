@@ -1,13 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from 'framer-motion';
-import { Hero3D } from './Hero3D';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useSound } from '../context/SoundContext';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { ResumeButtonDropdown } from './ResumeButtonDropdown';
-import { ResumeModal } from './ResumeModal';
 import { AnimatedStatValue, CursorHeading, MagneticWrapper, StaggerWords } from './MotionPrimitives';
+
+const Hero3D = lazy(() => import('./Hero3D').then((m) => ({ default: m.Hero3D })));
+const ResumeModal = lazy(() => import('./ResumeModal').then((m) => ({ default: m.ResumeModal })));
 
 export const Hero: React.FC = () => {
   const { triggerSound } = useSound();
@@ -88,19 +89,37 @@ export const Hero: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Name & Role Signature */}
+            {/* Name, Profile Avatar & Role Signature */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-3"
+              className="mb-3 flex items-center gap-3.5"
             >
-              <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.24em] text-indigo-600 dark:text-[#d1fe17] font-semibold block">
-                KAMIREDDY NITHIN KUMAR
-              </span>
-              <span className="font-mono text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1 block">
-                Software Engineer <span className="mx-1 text-zinc-500">/</span> AI Engineer <span className="mx-1 text-zinc-500">/</span> Full-Stack Developer
-              </span>
+              <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border border-zinc-300/80 dark:border-white/[0.15] bg-zinc-900 shrink-0 shadow-sm">
+                <img
+                  src={PERSONAL_INFO.profileImage}
+                  alt={PERSONAL_INFO.displayName}
+                  width={56}
+                  height={56}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-indigo-600 dark:text-[#d1fe17]">
+                    {PERSONAL_INFO.displayName}
+                  </span>
+                  <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    ({PERSONAL_INFO.name})
+                  </span>
+                </div>
+                <span className="font-mono text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 mt-0.5 block">
+                  Software Engineer <span className="mx-1 text-zinc-400">|</span> Full-Stack Developer <span className="mx-1 text-zinc-400">|</span> AI Enthusiast
+                </span>
+              </div>
             </motion.div>
 
             {/* Display Headline */}
@@ -120,7 +139,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.55, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed mb-6"
             >
-              I'm Kamireddy Nithin Kumar, a Software Engineer passionate about building scalable applications, AI-powered solutions, and beautiful digital products.
+              {PERSONAL_INFO.tagline}
             </motion.p>
 
             {/* Minimalist Core Stack Strip */}
@@ -225,23 +244,37 @@ export const Hero: React.FC = () => {
 
           </div>
 
-          {/* RIGHT: Interactive 3D Neural Stage */}
+          {/* RIGHT: Interactive 3D Neural Stage (Lazy-loaded for fast initial paint) */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 relative flex items-center justify-center"
           >
-            <Hero3D />
+            <Suspense
+              fallback={
+                <div className="w-full h-[410px] rounded-2xl glass-card border border-zinc-200 dark:border-white/[0.08] flex items-center justify-center">
+                  <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                    Loading 3D Architecture Preview...
+                  </span>
+                </div>
+              }
+            >
+              <Hero3D />
+            </Suspense>
           </motion.div>
 
         </div>
       </div>
 
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-      />
+      {isResumeModalOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal
+            isOpen={isResumeModalOpen}
+            onClose={() => setIsResumeModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

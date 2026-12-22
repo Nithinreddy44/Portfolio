@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { PROJECTS } from '../data/portfolioData';
 import type { Project } from '../types';
-import { ProjectCaseStudyModal } from './ProjectCaseStudyModal';
 import { useSound } from '../context/SoundContext';
+
+const ProjectCaseStudyModal = lazy(() =>
+  import('./ProjectCaseStudyModal').then((m) => ({ default: m.ProjectCaseStudyModal }))
+);
 import { GithubIcon } from './Icons';
 import { Reveal, SpotlightCard, CursorHeading } from './MotionPrimitives';
 import {
@@ -564,14 +567,21 @@ export const ProjectsSection: React.FC = () => {
                             </span>
                           </div>
 
-                          {/* Clear Title & 2-line What-It-Does Summary */}
+                          {/* Clear Title & Recruiter 30s Scan Summary */}
                           <h3 className="text-base sm:text-lg font-bold font-heading text-zinc-950 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#d1fe17] transition-colors mb-1.5 leading-snug tracking-tight">
                             {project.title}
                           </h3>
 
-                          <p className="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed">
+                          <p className="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed mb-2.5">
                             {project.tagline}
                           </p>
+
+                          {project.contribution && (
+                            <p className="text-[11px] text-zinc-600 dark:text-zinc-300 line-clamp-2 leading-relaxed pl-2.5 border-l-2 border-indigo-500/40 dark:border-[#d1fe17]/40">
+                              <span className="font-semibold text-zinc-900 dark:text-white">Role: </span>
+                              {project.contribution}
+                            </p>
+                          )}
                         </div>
 
                         <div>
@@ -638,11 +648,15 @@ export const ProjectsSection: React.FC = () => {
 
       </div>
 
-      {/* Case Study Modal Overlay */}
-      <ProjectCaseStudyModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      {/* Case Study Modal Overlay (Lazy-loaded on demand) */}
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <ProjectCaseStudyModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

@@ -1,8 +1,7 @@
 import React from 'react';
-import { PERSONAL_INFO, EDUCATION } from '../data/portfolioData';
+import { PERSONAL_INFO } from '../data/portfolioData';
 import { Reveal, SpotlightCard, CursorHeading } from './MotionPrimitives';
 import {
-  GraduationCap,
   Code,
   Cpu,
   MapPin,
@@ -74,6 +73,8 @@ export const About: React.FC = () => {
                   <img
                     src={PERSONAL_INFO.profileImage}
                     alt={PERSONAL_INFO.name}
+                    width={128}
+                    height={128}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -103,10 +104,10 @@ export const About: React.FC = () => {
                 <div className="grid grid-cols-3 gap-2.5 text-left">
                   <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.07]">
                     <div className="font-heading font-bold text-sm text-indigo-600 dark:text-[#d1fe17]">
-                      8.3 / 10
+                      8.5 / 10
                     </div>
                     <div className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
-                      B.E. CGPA
+                      B.Tech CGPA
                     </div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.07]">
@@ -158,32 +159,21 @@ export const About: React.FC = () => {
                 </div>
               </div>
 
-              {/* Education & Research Track */}
+              {/* Target Roles Track */}
               <div className="relative z-10 w-full pt-5 border-t border-zinc-200 dark:border-white/[0.08] text-left">
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <div className="flex items-center gap-2 text-zinc-950 dark:text-white font-semibold text-sm">
-                    <GraduationCap className="w-4 h-4 text-indigo-600 dark:text-[#d1fe17]" />
-                    <span>Education &amp; Research</span>
-                  </div>
-                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300">
-                    {EDUCATION.period}
-                  </span>
+                <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">
+                  Target Engineering Roles
                 </div>
-                <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                  {EDUCATION.degree}
-                </h4>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  {EDUCATION.institution} · {EDUCATION.location}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {EDUCATION.highlights.map((h, i) => (
-                    <li key={i} className="text-xs text-zinc-600 dark:text-zinc-400 flex items-start gap-2 leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-[#d1fe17] mt-1.5 flex-shrink-0" />
-                      <span>{h}</span>
-                    </li>
+                <div className="flex flex-wrap gap-1.5">
+                  {['Software Engineer', 'Full-Stack Developer', 'Frontend Developer', 'Backend Developer', 'Junior AI Engineer'].map((role) => (
+                    <span
+                      key={role}
+                      className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.07]"
+                    >
+                      {role}
+                    </span>
                   ))}
-                </ul>
+                </div>
               </div>
             </SpotlightCard>
           </Reveal>
@@ -204,10 +194,10 @@ export const About: React.FC = () => {
 
                   <div className="space-y-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
                     <p>
-                      I'm a Computer Science Engineering student (2022–2026) and <strong className="text-zinc-950 dark:text-white font-semibold">AI Full-Stack Engineer Intern at LexonIT Solutions</strong>. Over the past few years, I've focused on turning ideas into deployed production applications—from multi-portal job automation platforms and real-time salon management SaaS to AI-powered developer inspection suites and interactive coaching tools.
+                      I'm a final-year B.Tech Computer Science &amp; Engineering student at <strong className="text-zinc-950 dark:text-white font-semibold">Saveetha School of Engineering (2022–2026, CGPA 8.5/10)</strong> and worked as an <strong className="text-zinc-950 dark:text-white font-semibold">AI Full-Stack Intern at LexonIT Solutions (5 June – 7 December 2026)</strong>. I enjoy shipping production software end-to-end—spanning job automation platforms, real-time salon booking SaaS, AI code inspection tools, and voice agents.
                     </p>
                     <p>
-                      My engineering workflow spans the full stack: structuring clean <strong className="text-zinc-950 dark:text-white font-semibold">React and Next.js interfaces</strong> with responsive UI/UX execution, orchestrating scalable <strong className="text-zinc-950 dark:text-white font-semibold">Python, FastAPI, Node.js, and REST API backends</strong>, and embedding practical <strong className="text-zinc-950 dark:text-white font-semibold">Generative AI, LLMs, and RAG</strong> workflows backed by SQL and cloud infrastructure.
+                      My workflow covers the entire product lifecycle: responsive <strong className="text-zinc-950 dark:text-white font-semibold">React, Next.js, and TypeScript frontends</strong>, clean <strong className="text-zinc-950 dark:text-white font-semibold">Python, FastAPI, Node.js, and REST API backends</strong>, and grounded <strong className="text-zinc-950 dark:text-white font-semibold">ML, LLM, and RAG pipelines</strong> backed by SQL and cloud deployments.
                     </p>
                   </div>
                 </div>

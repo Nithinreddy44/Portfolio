@@ -9,6 +9,7 @@ import { About } from './components/About';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
+import { EducationSection } from './components/EducationSection';
 import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -36,9 +37,10 @@ function App() {
             <main id="main-content" tabIndex={-1} className="relative z-10">
               <Hero />
               <About />
-              <ProjectsSection />
               <SkillsSection />
+              <ProjectsSection />
               <ExperienceTimeline />
+              <EducationSection />
               <CertificationsSection />
               <ContactSection />
             </main>

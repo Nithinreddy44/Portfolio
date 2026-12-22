@@ -33,11 +33,15 @@ export const ContactSection: React.FC = () => {
     message: touched.message && formData.message.trim().length < 5 ? 'Please include a short message (at least 5 characters).' : '',
   };
 
-  const handleCopyEmail = () => {
+  const handleCopyEmail = async () => {
     triggerSound('success');
-    navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setEmailCopied(true);
-    setTimeout(() => setEmailCopied(false), 2200);
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${PERSONAL_INFO.email}`;
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {

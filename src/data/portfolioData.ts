@@ -31,11 +31,11 @@ export const RESUME_PROFILES: ResumeProfile[] = [
 
 export const PERSONAL_INFO = {
   name: 'Kamireddy Nithin Kumar',
-  displayName: 'Nithin Kumar',
-  role: 'AI Engineer • Full-Stack Developer • Software Engineer',
-  tagline: 'Building intelligent software, AI-powered applications, and scalable digital products.',
-  bio: 'Computer Science Engineer focused on building AI-powered applications, full-stack products, intelligent automation, and practical software solutions. Specializing in Python, PyTorch, Enterprise RAG, FastAPI, Next.js, and Java Spring Boot.',
-  availability: 'Available for Software Engineering & AI Opportunities',
+  displayName: 'Nithin Reddy',
+  role: 'Software Engineer | Full-Stack Developer | AI Enthusiast',
+  tagline: 'Building fast, accessible full-stack web apps, scalable backend APIs, and practical AI systems.',
+  bio: 'Final-year B.Tech CSE student (Saveetha School of Engineering, 2026) and former AI Full-Stack Intern at Lexon IT with hands-on experience shipping React, Next.js, TypeScript, Python, FastAPI, and RAG-powered products.',
+  availability: 'Open to Software Engineer, Full-Stack & Junior AI Roles',
   email: 'nithinreddy5181@gmail.com',
   phone: '+91 6303695181',
   location: 'Hyderabad, India',
@@ -69,6 +69,7 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/Nithinreddy44/Tripora',
     problem: 'Modern travel planning forces users to bounce between disconnected map apps, weather forecasts, budget spreadsheets, and generic chatbots without spatial 3D discovery or grounded itinerary synthesis.',
     solution: 'Architected TRIPORA as a production full-stack monorepo combining a Next.js App Router customer interface (React Three Fiber 3D Journey Portal, GSAP scroll storytelling, MapLibre GL interactive maps, and Smart Trip Planner) with a FastAPI modular monolith backend, SQLAlchemy async ORM, and an RBAC-protected Admin Control Center.',
+    contribution: 'Designed and implemented the Next.js + React Three Fiber frontend, MapLibre GL integration, FastAPI backend endpoints, SQLAlchemy async persistence, and production Vercel deployment.',
     architecture: 'Next.js 19 App Router (R3F + MapLibre GL + GSAP) -> Typed API Client (CSRF + Zod) -> FastAPI Modular Monolith -> RAG Knowledge Companion + SQLAlchemy 2 Async / PostgreSQL -> Vercel Edge.',
     architectureSteps: [
       { step: '01', title: '3D Journey Discovery', desc: 'Interactive lazy-loaded React Three Fiber 3D globe portal and GSAP storytelling for exploring global destinations.' },
@@ -108,6 +109,7 @@ export const PROJECTS: Project[] = [
     badge: 'Live Production SaaS',
     problem: 'Customers face unpredictable wait times at local salons and barbershops without visibility into current chair occupancy or service queues.',
     solution: 'Engineered an end-to-end booking platform with real-time chair tracking, barber station availability, dynamic pricing catalogs, and multi-shop discovery deployed live at black-box-peach.vercel.app.',
+    contribution: 'Built the client and merchant booking flows, live chair-occupancy state management, responsive UI architecture, and Vercel production deployment.',
     architecture: 'React / Next.js / Expo Web Frontend -> Real-time Station State Engine -> Slot Reservation & Booking Pipeline -> Vercel Edge Global CDN.',
     architectureSteps: [
       { step: '01', title: 'Geo Discovery', desc: 'Browse verified local salons, barbershop lounges, customer reviews, and curated service pricing.' },
@@ -171,6 +173,7 @@ export function evaluateStationAvailability(chairs: BarberChair[]): {
     badge: 'Infosys Internship Project',
     problem: 'Industrial machinery experiences unexpected component downtime and sensor anomalies, causing production bottlenecks without prior telemetry warnings.',
     solution: 'Engineered an end-to-end predictive maintenance ML pipeline processing 5,000 sensor telemetry records across 25 machines. Evaluated Logistic Regression, Random Forest, and XGBoost classifiers with automated feature engineering, correlation matrices, and real-time failure trend dashboards.',
+    contribution: 'Built the Python telemetry preprocessing pipeline, evaluated classification models (XGBoost & Random Forest), and created the Chart.js diagnostic dashboard deployed on Netlify.',
     architecture: 'Sensor Telemetry Stream -> Data Cleaning & Imputation (Pandas/NumPy) -> Feature Extraction & Scaling -> Multi-Model Classifier (XGBoost / Random Forest) -> Real-time Failure Risk Scoring Dashboard.',
     architectureSteps: [
       { step: '01', title: 'Data Ingestion', desc: 'Preprocesses 5,000 multi-sensor telemetry rows handling 5,699 missing values across 25 machines.' },
@@ -249,6 +252,7 @@ print(f"XGBoost F1-Score: {f1_score(y_test, y_pred):.4f}")`
     badge: 'Generative AI | Python | LLM',
     problem: 'Developers and engineering teams spend excessive time understanding complex codebases, architecture styles, and technology stacks in legacy and unfamiliar repositories.',
     solution: 'Developed an AI-powered platform for analyzing software projects and generating structured insights about codebases, technologies, project domains, and application architecture. Designed workflows accepting project repositories or source directories for developer-oriented insights and productivity.',
+    contribution: 'Engineered the asynchronous FastAPI multi-detector engine (tech, domain, security, and architecture analysis), SQLite persistence layer, and React/TypeScript reporting UI.',
     architecture: 'Zip/Folder Upload -> FastAPI Async Engine -> Specialized Detectors (Domain, Tech, Architecture, Security) -> SQLite Result Cache -> React/Vite UI with visual report rendering.',
     architectureSteps: [
       { step: '01', title: 'AST & Token Scanning', desc: 'Parses directory trees and file tokens across JavaScript, TypeScript, Python, and Java.' },
@@ -318,6 +322,7 @@ async def run_full_codebase_audit(project_path: str, progress_cb=None):
     badge: 'Next.js | Webhooks | SaaS',
     problem: 'Marketing and sales teams lose high-intent Meta Ads leads when campaign webhook payloads are delayed or scattered across ad accounts.',
     solution: 'Built Meta Lead Center with Next.js and TypeScript to capture instant Meta Lead Gen webhook events, validate payloads, track campaign conversions, and unify incoming CRM leads.',
+    contribution: 'Implemented Next.js App Router webhook handlers, payload signature verification, TypeScript normalization schemas, and the live campaign lead dashboard.',
     architecture: 'Meta Graph Webhooks -> Next.js API Route Handlers -> Payload Verification & Normalization -> Lead Pipeline Store -> Real-Time Dashboard.',
     architectureSteps: [
       { step: '01', title: 'Webhook Verification', desc: 'Validates Meta Graph API challenge tokens and incoming webhook signatures in real time.' },
@@ -351,6 +356,7 @@ async def run_full_codebase_audit(project_path: str, progress_cb=None):
     badge: 'Generative AI',
     problem: 'Traditional interactive voice response (IVR) systems are rigid, robotic, and cannot handle dynamic conversational context or real-time intent classification.',
     solution: 'Engineered an AI-powered voice agent in Next.js and TypeScript utilizing OpenAI LLM endpoints, structured prompt workflows, dynamic conversational state tracking, and audio stream processing.',
+    contribution: 'Built the Next.js and TypeScript client experience, OpenAI conversational turn-taking orchestration, intent routing prompts, and real-time audio visualizer interface.',
     architecture: 'Audio Input -> Speech-to-Text Transcriber -> Contextual Intent Engine -> LLM Generation Pipeline -> Text-to-Speech Synthesizer -> Low-latency Audio Stream.',
     architectureSteps: [
       { step: '01', title: 'Speech Capture', desc: 'Captures and buffers real-time audio streams with noise suppression filters.' },
@@ -387,6 +393,7 @@ async def run_full_codebase_audit(project_path: str, progress_cb=None):
     badge: 'Enterprise Product',
     problem: 'Organizations struggle with fragmented employee records, manual leave approval delays, and disparate department payroll spreadsheets.',
     solution: 'Developed a comprehensive enterprise HRM web application with Next.js, TypeScript, and Tailwind CSS featuring role-based access control, employee directory, leave management, and automated departmental payroll calculations.',
+    contribution: 'Architected the Next.js TypeScript frontend, role-based access control flows (Admin, HR, Employee), attendance/leave UI, and payroll summary workflows.',
     architecture: 'Next.js App Router -> TypeScript Middleware (RBAC) -> REST API Endpoints -> Relational Data Models -> Responsive Tailwind UI Components.',
     technologies: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'PostCSS', 'REST APIs'],
     keyFeatures: [
@@ -419,6 +426,7 @@ async def run_full_codebase_audit(project_path: str, progress_cb=None):
     githubUrl: 'https://github.com/Nithinreddy44',
     problem: 'Applying to jobs is repetitive and slow. Candidates spend hours copying and pasting identical profile information across disparate company portals, leading to tracking disorganization and missed interview opportunities.',
     solution: 'Engineered a multi-portal job-application platform: students build a profile and master resume once, and the Auto Apply engine and Chrome extension fill applications and track the status of each one. Ships with a student portal, a secure admin console, a referral program, and Gmail-based company-reply alerts.',
+    contribution: 'Built the student portal, Chrome Extension DOM autofill engine, Cloudflare Workers edge routes, and application status tracker during my Lexon IT internship.',
     architecture: 'Next.js App Router -> Cloudflare Workers Edge API -> Clerk Authentication -> PostgreSQL Database -> Chrome Extension DOM Engine -> Render.',
     architectureSteps: [
       {
@@ -480,6 +488,7 @@ async def run_full_codebase_audit(project_path: str, progress_cb=None):
     githubUrl: 'https://github.com/Nithinreddy44/SpeakingGym',
     problem: 'Freshers, engineering graduates, and job seekers frequently freeze during technical and HR interviews, struggling with spoken English fluency, speech pacing, and filler words due to a lack of safe, interactive daily practice environments.',
     solution: 'Engineered Speaking Gym, a full-stack mobile-first web application deployed live on Vercel with Next.js, TypeScript, and Tailwind CSS. Features guided practice routines, real-time audio recording, pacing guidance (target 130–150 WPM), and confidence-building interview drills.',
+    contribution: 'Built the mobile-first Next.js application, Web Audio API capture flow, speech cadence WPM calculator, Prisma data layer, and Vercel deployment.',
     architecture: 'Next.js App Router -> Web Audio Capture Engine -> Speech Telemetry & WPM Analyzer -> Prisma Data Layer -> Responsive Mobile-First Tailwind UI -> Vercel Edge.',
     architectureSteps: [
       {
@@ -579,6 +588,7 @@ export function analyzeSpeechPacing(transcript: string, durationSeconds: number)
     githubUrl: 'https://github.com/Nithinreddy44',
     problem: 'Indian students and young working professionals lack structured, diagnostic-driven communication coaching tailored to their specific speech weaknesses (grammar, pronunciation, confidence, vocabulary).',
     solution: 'Architected and built SpeakSkool, an interactive communication coaching platform offering an 8-parameter diagnostic assessment, dynamic weekly workbooks, and dedicated weekend live coaching workflows.',
+    contribution: 'Designed and developed the React 18 + Vite web app, 8-parameter diagnostic UI, weekly workbook flow, and responsive Vercel edge deployment.',
     architecture: 'React 18 SPA (Vite) -> TypeScript -> Modular Diagnostic Assessment Engine -> Responsive Tailwind Design System -> Vercel Edge CDN.',
     architectureSteps: [
       {
@@ -672,6 +682,7 @@ export function computeReadinessIndex(profile: AssessmentProfile): number {
     badge: 'Financial Analytics',
     problem: 'Individuals lack clear visual analytics to track dynamic income streams, category expenditures, and monthly budget thresholds.',
     solution: 'Built a responsive financial analytics web application featuring categorized transaction management, automated monthly summary calculations, and interactive spending charts.',
+    contribution: 'Created the vanilla JavaScript transaction state engine, LocalStorage persistence, category breakdown logic, and Chart.js visualizations.',
     architecture: 'Client UI -> Transaction Manager Engine -> Category Aggregator -> LocalStorage/API Persistence -> Chart.js Visualizer.',
     technologies: ['JavaScript', 'HTML5', 'CSS3', 'Chart.js', 'LocalStorage API'],
     keyFeatures: [
@@ -729,8 +740,8 @@ export const EXPERIENCES: Experience[] = [
     role: 'AI Full-Stack Engineer Intern',
     company: 'LexonIT Solutions',
     companyType: 'AI & Enterprise Solutions',
-    period: '2026 — Present',
-    badge: 'Active Internship',
+    period: '5 Jun — 7 Dec 2026',
+    badge: '6-Month Internship',
     badgeType: 'active',
     liveUrl: 'https://app.autohiru.workers.dev/',
     description: 'Engineering end-to-end full-stack & AI web applications—spanning frontend UI implementation, backend REST/FastAPI integrations, RAG pipelines, testing, debugging, and live cloud deployment improvements.',
@@ -782,7 +793,7 @@ export const EDUCATION: Education = {
   period: '2022 — 2026',
   focus: 'Artificial Intelligence, Machine Learning, RAG Systems, Full-Stack Development & Software Engineering',
   highlights: [
-    'Saveetha School of Engineering, Chennai (2026) — B.E. / B.Tech. Computer Science Engineering • CGPA: 8.3/10',
+    'Saveetha School of Engineering, Chennai (2026) — B.E. / B.Tech. Computer Science Engineering • CGPA: 8.5/10',
     'Narayana Junior College (2022) — Intermediate (MPC) • 89.3%',
     'Published 9 research papers focused on classification accuracy and machine learning model performance.',
     'Received Best Performance Award for technical project work involving AI, IoT, robotics, and intelligent systems.',
