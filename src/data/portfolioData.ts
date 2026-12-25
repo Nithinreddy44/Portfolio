@@ -793,7 +793,7 @@ export const EDUCATION: Education = {
   period: '2022 — 2026',
   focus: 'Artificial Intelligence, Machine Learning, RAG Systems, Full-Stack Development & Software Engineering',
   highlights: [
-    'Saveetha School of Engineering, Chennai (2026) — B.E. / B.Tech. Computer Science Engineering • CGPA: 8.5/10',
+    'Saveetha School of Engineering, Chennai (2026) — B.E. / B.Tech. Computer Science Engineering • CGPA: 8.3/10',
     'Narayana Junior College (2022) — Intermediate (MPC) • 89.3%',
     'Published 9 research papers focused on classification accuracy and machine learning model performance.',
     'Received Best Performance Award for technical project work involving AI, IoT, robotics, and intelligent systems.',

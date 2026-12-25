@@ -37,7 +37,7 @@ export const EducationSection: React.FC = () => {
                     <span>{EDUCATION.period}</span>
                   </span>
                   <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/[0.1]">
-                    CGPA: 8.5 / 10
+                    CGPA: 8.3 / 10
                   </span>
                 </div>
 

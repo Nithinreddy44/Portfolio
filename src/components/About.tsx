@@ -104,7 +104,7 @@ export const About: React.FC = () => {
                 <div className="grid grid-cols-3 gap-2.5 text-left">
                   <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.07]">
                     <div className="font-heading font-bold text-sm text-indigo-600 dark:text-[#d1fe17]">
-                      8.5 / 10
+                      8.3 / 10
                     </div>
                     <div className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
                       B.Tech CGPA
@@ -194,7 +194,7 @@ export const About: React.FC = () => {
 
                   <div className="space-y-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
                     <p>
-                      I'm a final-year B.Tech Computer Science &amp; Engineering student at <strong className="text-zinc-950 dark:text-white font-semibold">Saveetha School of Engineering (2022–2026, CGPA 8.5/10)</strong> and worked as an <strong className="text-zinc-950 dark:text-white font-semibold">AI Full-Stack Intern at LexonIT Solutions (5 June – 7 December 2026)</strong>. I enjoy shipping production software end-to-end—spanning job automation platforms, real-time salon booking SaaS, AI code inspection tools, and voice agents.
+                      I'm a final-year B.Tech Computer Science &amp; Engineering student at <strong className="text-zinc-950 dark:text-white font-semibold">Saveetha School of Engineering (2022–2026, CGPA 8.3/10)</strong> and worked as an <strong className="text-zinc-950 dark:text-white font-semibold">AI Full-Stack Intern at LexonIT Solutions (5 June – 7 December 2026)</strong>. I enjoy shipping production software end-to-end—spanning job automation platforms, real-time salon booking SaaS, AI code inspection tools, and voice agents.
                     </p>
                     <p>
                       My workflow covers the entire product lifecycle: responsive <strong className="text-zinc-950 dark:text-white font-semibold">React, Next.js, and TypeScript frontends</strong>, clean <strong className="text-zinc-950 dark:text-white font-semibold">Python, FastAPI, Node.js, and REST API backends</strong>, and grounded <strong className="text-zinc-950 dark:text-white font-semibold">ML, LLM, and RAG pipelines</strong> backed by SQL and cloud deployments.
